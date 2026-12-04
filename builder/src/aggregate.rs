@@ -233,7 +233,6 @@ pub struct TrendPoint {
     pub date: String,
     pub confirmed: usize,
     pub pq_confirmed: usize,
-    pub method_note: Option<String>,
 }
 
 /// Confirmed counts per snapshot, oldest first. `snapshots` must be in date order.
@@ -246,7 +245,6 @@ pub fn trend(snapshots: &[Snapshot]) -> Vec<TrendPoint> {
                 date: s.meta.date.clone(),
                 confirmed: h.confirmed,
                 pq_confirmed: h.pq_confirmed,
-                method_note: s.meta.method_note.clone(),
             }
         })
         .collect()

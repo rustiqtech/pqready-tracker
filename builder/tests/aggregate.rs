@@ -22,10 +22,6 @@ fn snapshots_load_oldest_first() {
         s.iter().map(|s| s.meta.date.as_str()).collect::<Vec<_>>(),
         ["2026-11-01", "2026-12-01"]
     );
-    assert_eq!(
-        s[1].meta.method_note.as_deref(),
-        Some("Precompile rules replace byte matches")
-    );
 }
 
 #[test]
@@ -117,21 +113,11 @@ fn who_can_migrate() {
 #[test]
 fn trend_across_snapshots() {
     let t = trend(&snapshots());
-    let got: Vec<(&str, usize, usize, bool)> = t
+    let got: Vec<(&str, usize, usize)> = t
         .iter()
-        .map(|p| {
-            (
-                p.date.as_str(),
-                p.confirmed,
-                p.pq_confirmed,
-                p.method_note.is_some(),
-            )
-        })
+        .map(|p| (p.date.as_str(), p.confirmed, p.pq_confirmed))
         .collect();
-    assert_eq!(
-        got,
-        [("2026-11-01", 3, 0, false), ("2026-12-01", 5, 2, true)]
-    );
+    assert_eq!(got, [("2026-11-01", 3, 0), ("2026-12-01", 5, 2)]);
 }
 
 #[test]

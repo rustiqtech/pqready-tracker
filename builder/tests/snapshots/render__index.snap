@@ -144,9 +144,6 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <line class="grid" x1="40" y1="20" x2="590" y2="20"></line>
 <text class="tick" x="34" y="24" text-anchor="end">5</text>
 <text class="tick" x="34" y="174" text-anchor="end">0</text>
-
-<line class="marker" x1="590.0" y1="20" x2="590.0" y2="170"><title>Precompile rules replace byte matches</title></line>
-
 <polyline class="line-vulnerable" points="40.0,80.0 590.0,20.0"></polyline>
 <polyline class="line-pq" points="40.0,170.0 590.0,110.0"></polyline>
 <text class="tick" x="40" y="192">2026-11-01</text>
@@ -156,7 +153,6 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <li><span class="swatch swatch-line"></span>Confirmed vulnerable</li>
 <li><span class="swatch swatch-line-pq"></span>Confirmed PQ</li>
 </ul>
-<p class="sub">Method change: Precompile rules replace byte matches</p>
 
 </section>
 

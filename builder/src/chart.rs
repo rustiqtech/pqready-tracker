@@ -28,8 +28,6 @@ pub struct TrendChart {
     /// SVG polyline points for confirmed vulnerable and confirmed PQ programs.
     pub vulnerable: String,
     pub pq: String,
-    /// Snapshots whose snapshot.json has a method note.
-    pub markers: Vec<Marker>,
     /// The value of the top grid line.
     pub max: usize,
     pub first_date: String,
@@ -62,16 +60,18 @@ fn points(values: &[usize], max: usize) -> String {
 /// Geometry for the trend chart; None when there are no snapshots.
 pub fn trend_chart(trend: &[TrendPoint]) -> Option<TrendChart> {
     let (first, last) = (trend.first()?, trend.last()?);
-    let max = trend.iter().map(|t| t.confirmed.max(t.pq_confirmed)).max().unwrap_or(0).max(1);
-    let n = trend.len();
+    let max = trend
+        .iter()
+        .map(|t| t.confirmed.max(t.pq_confirmed))
+        .max()
+        .unwrap_or(0)
+        .max(1);
     Some(TrendChart {
         vulnerable: points(&trend.iter().map(|t| t.confirmed).collect::<Vec<_>>(), max),
-        pq: points(&trend.iter().map(|t| t.pq_confirmed).collect::<Vec<_>>(), max),
-        markers: trend
-            .iter()
-            .enumerate()
-            .filter_map(|(i, t)| t.method_note.as_ref().map(|label| Marker { x: x_at(i, n), label: label.clone() }))
-            .collect(),
+        pq: points(
+            &trend.iter().map(|t| t.pq_confirmed).collect::<Vec<_>>(),
+            max,
+        ),
         max,
         first_date: first.date.clone(),
         last_date: last.date.clone(),
@@ -82,8 +82,12 @@ pub fn trend_chart(trend: &[TrendPoint]) -> Option<TrendChart> {
 mod tests {
     use super::*;
 
-    fn point(confirmed: usize, pq: usize, note: Option<&str>) -> TrendPoint {
-        TrendPoint { date: "d".into(), confirmed, pq_confirmed: pq, method_note: note.map(String::from) }
+    fn point(confirmed: usize, pq: usize) -> TrendPoint {
+        TrendPoint {
+            date: "d".into(),
+            confirmed,
+            pq_confirmed: pq,
+        }
     }
 
     #[test]
@@ -95,13 +99,15 @@ mod tests {
 
     #[test]
     fn trend_geometry() {
-        let c = trend_chart(&[point(2, 0, None), point(4, 1, Some("rules"))]).unwrap();
+        let c = trend_chart(&[point(2, 0), point(4, 1)]).unwrap();
         assert_eq!(c.max, 4);
         assert_eq!(c.vulnerable, "40.0,95.0 590.0,20.0");
         assert_eq!(c.pq, "40.0,170.0 590.0,132.5");
-        assert_eq!(c.markers, vec![Marker { x: 590.0, label: "rules".into() }]);
         assert!(trend_chart(&[]).is_none());
         // One snapshot: a single point in the middle, not a division by zero.
-        assert_eq!(trend_chart(&[point(0, 0, None)]).unwrap().vulnerable, "315.0,170.0");
+        assert_eq!(
+            trend_chart(&[point(0, 0)]).unwrap().vulnerable,
+            "315.0,170.0"
+        );
     }
 }

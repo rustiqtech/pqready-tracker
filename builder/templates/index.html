@@ -80,9 +80,6 @@
 <line class="grid" x1="40" y1="20" x2="590" y2="20"></line>
 <text class="tick" x="34" y="24" text-anchor="end">{{ trend.max }}</text>
 <text class="tick" x="34" y="174" text-anchor="end">0</text>
-{% for m in trend.markers %}
-<line class="marker" x1="{{ m.x }}" y1="20" x2="{{ m.x }}" y2="170"><title>{{ m.label }}</title></line>
-{% endfor %}
 <polyline class="line-vulnerable" points="{{ trend.vulnerable }}"></polyline>
 <polyline class="line-pq" points="{{ trend.pq }}"></polyline>
 <text class="tick" x="40" y="192">{{ trend.first_date }}</text>
@@ -92,7 +89,6 @@
 <li><span class="swatch swatch-line"></span>Confirmed vulnerable</li>
 <li><span class="swatch swatch-line-pq"></span>Confirmed PQ</li>
 </ul>
-{% for m in trend.markers %}<p class="sub">Method change: {{ m.label }}</p>{% endfor %}
 {% endif %}
 </section>
 

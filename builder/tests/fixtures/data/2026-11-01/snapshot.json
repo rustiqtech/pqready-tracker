@@ -1,5 +1,6 @@
 {
   "date": "2026-11-01",
   "slot": 430000000,
-  "pqready_commit": "aaaa111"
+  "pqready_commit": "aaaa111",
+  "schema_version": 1
 }

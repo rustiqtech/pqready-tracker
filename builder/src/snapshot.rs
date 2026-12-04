@@ -16,9 +16,7 @@ pub struct Meta {
     pub date: String,
     pub slot: u64,
     pub pqready_commit: String,
-    /// Set by hand when a pqready change alters the counts.
-    #[serde(default)]
-    pub method_note: Option<String>,
+    pub schema_version: u32,
 }
 
 /// One profile.csv row: only columns pqready computes. The columns `profile`
@@ -135,6 +133,14 @@ pub fn read_snapshot(dir: &Path) -> Result<RawSnapshot> {
         &fs::read(&meta_path).with_context(|| format!("reading {}", meta_path.display()))?,
     )
     .with_context(|| format!("parsing {}", meta_path.display()))?;
+    if meta.schema_version != pqready_schema::SCHEMA_VERSION {
+        bail!(
+            "{}: schema_version {} but the builder reads {}; upgrade this snapshot",
+            dir.display(),
+            meta.schema_version,
+            pqready_schema::SCHEMA_VERSION
+        );
+    }
     let profile_path = dir.join("profile.csv");
     Ok(RawSnapshot {
         dir: dir.to_path_buf(),

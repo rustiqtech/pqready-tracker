@@ -1,5 +1,6 @@
 {
   "date": "2026-12-02",
   "slot": 476721278,
-  "pqready_commit": "f2f3d3624e9ef81f54b7bbd86aa73f492386de24"
+  "pqready_commit": "f2f3d3624e9ef81f54b7bbd86aa73f492386de24",
+  "schema_version": 1
 }

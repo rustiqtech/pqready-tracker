@@ -7,7 +7,7 @@ Snapshots of [pqready](https://github.com/rustiqtech/pqready) scans and the stat
 - `data/<date>/`: one snapshot per directory, as pqready writes it, plus `snapshot.json`:
   ```json
   {"date": "2026-12-01", "slot": 433000000, "pqready_commit": "<full commit hash>",
-   "method_note": "optional: set when a pqready change alters the counts"}
+   "schema_version": 1}
   ```
   Files: `scan_summary.csv`, `vulnerable.csv`, `pq.csv`, and optionally `profile.csv` and `authorities.csv`.
   Sort rows by `program_id` before committing, so each snapshot is a small diff.
