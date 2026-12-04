@@ -1,0 +1,257 @@
+---
+source: tests/render.rs
+expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana PQ Readiness Tracker</title>
+<link rel="stylesheet" href="static/site.css">
+</head>
+<body>
+<div class="page">
+<nav class="site-nav" aria-label="Site">
+<a class="brand" href="index.html">pqready</a>
+<ul>
+
+<li><a href="index.html" aria-current="page">Overview</a></li>
+
+<li><span class="pending">Programs</span></li>
+
+<li><span class="pending">Authorities</span></li>
+
+<li><span class="pending">Post-quantum</span></li>
+
+<li><span class="pending">Method</span></li>
+
+<li><span class="pending">Changelog</span></li>
+
+</ul>
+</nav>
+<main>
+
+<header class="page-head">
+<div>
+<h1>Solana PQ Readiness Tracker</h1>
+<p class="lead">On-chain programs that use quantum-vulnerable cryptography, and those already shipping post-quantum code · snapshot 2026-12-01 · slot 433,000,000</p>
+</div>
+
+<details class="downloads">
+<summary>Snapshot data</summary>
+<ul>
+<li><a href="data&#x2f;2026-12-01&#x2f;snapshot.json">snapshot.json</a></li><li><a href="data&#x2f;2026-12-01&#x2f;scan_summary.csv">scan_summary.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;vulnerable.csv">vulnerable.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;pq.csv">pq.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;profile.csv">profile.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;authorities.csv">authorities.csv</a></li>
+</ul>
+</details>
+
+</header>
+
+<section class="scope" aria-label="Scope">
+<span class="tag tag-warn">Scope</span>
+<p>These counts cover crypto that programs use themselves. Every account and upgrade authority is also an Ed25519 key checked by the runtime, which needs a protocol change, so the program census is a lower bound on exposure.</p>
+</section>
+
+<section class="metrics" aria-label="Headline counts">
+<div class="metric"><h2>Programs scanned</h2><p class="value">10</p><p class="note">9 parsed</p></div>
+<div class="metric"><h2>Confirmed vulnerable</h2><p class="value">5</p><p class="note">operation found in reachable code</p></div>
+<div class="metric"><h2>Needs review</h2><p class="value">1</p><p class="note">primitive present, use not established</p></div>
+<div class="metric"><h2>Confirmed PQ implementations</h2><p class="value value-pq">2</p><p class="note">1 of them also vulnerable</p></div>
+<div class="metric"><h2>Immutable &amp; vulnerable</h2><p class="value value-warn">1</p><p class="note">can only migrate by redeploying</p></div>
+<div class="metric"><h2>Single-key upgrade authority</h2><p class="value">67%</p><p class="note">of 3 upgradeable vulnerable programs with a known authority</p></div>
+</section>
+
+<div class="panels">
+<section class="panel">
+<h2>Vulnerable evidence by primitive</h2>
+<p class="sub">Programs per syscall or precompile, by confidence</p>
+<ul class="legend">
+<li><span class="swatch swatch-confirmed"></span>confirmed</li>
+<li><span class="swatch swatch-review"></span>review</li>
+</ul>
+<table class="bars">
+<thead><tr><th scope="col">Primitive</th><th scope="col"><span class="visually-hidden">Share</span></th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Review</th></tr></thead>
+<tbody>
+
+<tr>
+<th scope="row"><code>Ed25519 precompile</code></th>
+<td class="bar-cell"><div class="bar" aria-hidden="true"><span class="bar-confirmed" style="width: 50.0%"></span><span class="bar-review" style="width: 50.0%"></span></div></td>
+<td class="num">1</td>
+<td class="num">1</td>
+</tr>
+
+<tr>
+<th scope="row"><code>alt_bn128</code></th>
+<td class="bar-cell"><div class="bar" aria-hidden="true"><span class="bar-confirmed" style="width: 50.0%"></span><span class="bar-review" style="width: 0.0%"></span></div></td>
+<td class="num">1</td>
+<td class="num">0</td>
+</tr>
+
+<tr>
+<th scope="row"><code>curve syscalls</code></th>
+<td class="bar-cell"><div class="bar" aria-hidden="true"><span class="bar-confirmed" style="width: 50.0%"></span><span class="bar-review" style="width: 0.0%"></span></div></td>
+<td class="num">1</td>
+<td class="num">0</td>
+</tr>
+
+<tr>
+<th scope="row"><code>secp256k1_recover</code></th>
+<td class="bar-cell"><div class="bar" aria-hidden="true"><span class="bar-confirmed" style="width: 50.0%"></span><span class="bar-review" style="width: 0.0%"></span></div></td>
+<td class="num">1</td>
+<td class="num">0</td>
+</tr>
+
+<tr>
+<th scope="row"><code>secp256r1 precompile</code></th>
+<td class="bar-cell"><div class="bar" aria-hidden="true"><span class="bar-confirmed" style="width: 50.0%"></span><span class="bar-review" style="width: 0.0%"></span></div></td>
+<td class="num">1</td>
+<td class="num">0</td>
+</tr>
+
+</tbody>
+</table>
+</section>
+
+<section class="panel">
+<h2>Post-quantum implementations</h2>
+<p class="sub">Programs with a scheme's constant tables in data</p>
+<table>
+<thead><tr><th scope="col">Scheme</th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Also vulnerable</th><th scope="col" class="num">Weak leads</th></tr></thead>
+<tbody>
+
+<tr><th scope="row">ML-DSA (FIPS 204)</th><td class="num">1</td><td class="num">1</td><td class="num muted">0</td></tr>
+
+<tr><th scope="row">ML-KEM (FIPS 203)</th><td class="num">1</td><td class="num">0</td><td class="num muted">1</td></tr>
+
+<tr><th scope="row">FN-DSA (Falcon)</th><td class="num">0</td><td class="num">0</td><td class="num muted">0</td></tr>
+
+<tr><th scope="row">STARK fields</th><td class="num">0</td><td class="num">0</td><td class="num muted">0</td></tr>
+
+</tbody>
+</table>
+<p class="sub">Weak leads are constants seen only as instruction operands, listed for review and never counted. "Also vulnerable" programs may be hybrid, mid-migration, or using the two for different features.</p>
+</section>
+</div>
+
+<div class="panels">
+<section class="panel">
+<h2>Confirmed counts across snapshots</h2>
+<p class="sub">Programs per snapshot; dashed lines mark method changes</p>
+
+<svg class="chart" viewBox="0 0 600 200" role="img" aria-labelledby="trend-desc">
+<desc id="trend-desc">Confirmed vulnerable and confirmed post-quantum programs per snapshot, from 2026-11-01 to 2026-12-01. 2026-11-01: 3 vulnerable, 0 post-quantum. 2026-12-01: 5 vulnerable, 2 post-quantum.</desc>
+<line class="axis" x1="40" y1="170" x2="590" y2="170"></line>
+<line class="grid" x1="40" y1="20" x2="590" y2="20"></line>
+<text class="tick" x="34" y="24" text-anchor="end">5</text>
+<text class="tick" x="34" y="174" text-anchor="end">0</text>
+
+<line class="marker" x1="590.0" y1="20" x2="590.0" y2="170"><title>Precompile rules replace byte matches</title></line>
+
+<polyline class="line-vulnerable" points="40.0,80.0 590.0,20.0"></polyline>
+<polyline class="line-pq" points="40.0,170.0 590.0,110.0"></polyline>
+<text class="tick" x="40" y="192">2026-11-01</text>
+<text class="tick" x="590" y="192" text-anchor="end">2026-12-01</text>
+</svg>
+<ul class="legend">
+<li><span class="swatch swatch-line"></span>Confirmed vulnerable</li>
+<li><span class="swatch swatch-line-pq"></span>Confirmed PQ</li>
+</ul>
+<p class="sub">Method change: Precompile rules replace byte matches</p>
+
+</section>
+
+<section class="panel">
+<h2>Who can migrate</h2>
+<p class="sub">Confirmed vulnerable programs by upgrade authority</p>
+<div class="stack" aria-hidden="true">
+<span class="stack-key" style="flex: 2 1 0"></span>
+<span class="stack-pda" style="flex: 1 1 0"></span>
+<span class="stack-immutable" style="flex: 1 1 0"></span>
+<span class="stack-unknown" style="flex: 1 1 0"></span>
+</div>
+<ul class="keyed">
+<li><span class="swatch stack-key"></span><span><strong>Single key</strong> — one Ed25519 key can upgrade the program</span><span class="num">2</span></li>
+<li><span class="swatch stack-pda"></span><span><strong>PDA</strong> — a program-derived address: no private key; another program decides</span><span class="num">1</span></li>
+<li><span class="swatch stack-immutable"></span><span><strong>Immutable</strong> — no authority; only a redeployment can migrate</span><span class="num">1</span></li>
+<li><span class="swatch stack-unknown"></span><span><strong>Not profiled</strong> — upgradeable, authority not looked up</span><span class="num">1</span></li>
+</ul>
+</section>
+</div>
+
+<section class="panel">
+<h2>Programs</h2>
+<p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing 7 of 7 · names are the programs' own, from their security.txt or IDL</p>
+<div class="table-scroll">
+<table class="programs">
+<thead><tr><th scope="col">Program</th><th scope="col">Primitives</th><th scope="col">Confidence</th><th scope="col">PQ</th><th scope="col">Upgrade authority</th></tr></thead>
+<tbody>
+
+<tr>
+<td>Alpha <span class="muted source">(security.txt)</span><div class="id"><code>P01</code></div></td>
+<td><code>alt_bn128</code></td>
+<td>Confirmed</td>
+<td><span class="muted">—</span></td>
+<td>PDA</td>
+</tr>
+
+<tr>
+<td>Bravo <span class="muted source">(security.txt)</span><div class="id"><code>P02</code></div></td>
+<td><code>secp256k1_recover</code></td>
+<td>Confirmed</td>
+<td><span class="muted">—</span></td>
+<td>Single key</td>
+</tr>
+
+<tr>
+<td>Charlie <span class="muted source">(security.txt)</span><div class="id"><code>P03</code></div></td>
+<td><code>Ed25519 precompile</code></td>
+<td>Confirmed</td>
+<td><span class="muted">—</span></td>
+<td><strong class="warn">None (immutable)</strong></td>
+</tr>
+
+<tr>
+<td><code>P04</code></td>
+<td><code>secp256r1 precompile</code></td>
+<td>Confirmed</td>
+<td><span class="tag tag-pq">ML-DSA</span> </td>
+<td>Single key</td>
+</tr>
+
+<tr>
+<td><code>P10</code></td>
+<td><code>curve syscalls</code></td>
+<td>Confirmed</td>
+<td><span class="muted">—</span></td>
+<td><span class="muted">Not profiled</span></td>
+</tr>
+
+<tr>
+<td>Echo <span class="muted source">(security.txt)</span><div class="id"><code>P05</code></div></td>
+<td><code>Ed25519 precompile</code></td>
+<td>Review</td>
+<td><span class="muted">—</span></td>
+<td>Single key</td>
+</tr>
+
+<tr>
+<td>Foxtrot <span class="muted source">(security.txt)</span><div class="id"><code>P06</code></div></td>
+<td><span class="muted">—</span></td>
+<td><span class="muted">—</span></td>
+<td><span class="tag tag-pq">ML-KEM</span> </td>
+<td>PDA</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<p>Snapshot 2026-12-01 · pqready <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready&#x2f;tree&#x2f;bbbb222"><code>bbbb222</code></a> · slot 433,000,000</p>
+<p>Exposure, not exploitability: nothing listed here is attackable today.</p>
+</footer>
+</div>
+</body>
+</html>

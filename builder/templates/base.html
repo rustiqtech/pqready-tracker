@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Solana PQ Readiness Tracker{% endblock %}</title>
+<link rel="stylesheet" href="{{ root }}static/site.css">
+</head>
+<body>
+<div class="page">
+<nav class="site-nav" aria-label="Site">
+<a class="brand" href="{{ root }}index.html">pqready</a>
+<ul>
+{% for item in nav %}
+<li>{% if item.href %}<a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% else %}<span class="pending">{{ item.label }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+</nav>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+<p>Snapshot {{ meta.date }} · pqready {% if commit_href %}<a href="{{ commit_href }}"><code>{{ meta.pqready_commit[:7] }}</code></a>{% else %}<code>{{ meta.pqready_commit[:7] }}</code>{% endif %} · slot {{ meta.slot | thousands }}</p>
+<p>Exposure, not exploitability: nothing listed here is attackable today.</p>
+</footer>
+</div>
+</body>
+</html>

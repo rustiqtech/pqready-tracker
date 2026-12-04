@@ -1,0 +1,322 @@
+//! The numbers the pages show, computed from joined snapshots. Pure functions:
+//! everything here is tested on the fixture snapshots.
+
+use crate::model::{Program, Snapshot};
+use pqready_schema::{Class, Confidence, PqKind, VulnerableKind};
+use serde::Serialize;
+use std::collections::{BTreeMap, BTreeSet};
+
+/// The overview's headline counts. All counts are programs.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Headline {
+    pub scanned: usize,
+    pub parsed: usize,
+    pub confirmed: usize,
+    pub review: usize,
+    pub pq_confirmed: usize,
+    pub pq_and_vulnerable: usize,
+    pub immutable_confirmed: usize,
+    /// Confirmed vulnerable programs that can be upgraded.
+    pub upgradeable_confirmed: usize,
+    /// Of those, how many have a single-key authority, and how many have a known kind.
+    pub single_key: usize,
+    pub authority_known: usize,
+    /// single_key / authority_known, in whole percent; None when no kind is known.
+    pub single_key_percent: Option<u32>,
+}
+
+fn is(c: Option<Confidence>, want: Confidence) -> bool {
+    c == Some(want)
+}
+
+pub fn headline(s: &Snapshot) -> Headline {
+    let ps = || s.programs.values();
+    let confirmed = || ps().filter(|p| is(p.vulnerable, Confidence::Confirmed));
+    let upgradeable: Vec<&Program> = confirmed().filter(|p| p.upgradeable).collect();
+    let single_key = upgradeable
+        .iter()
+        .filter(|p| p.authority() == "key")
+        .count();
+    let authority_known = upgradeable
+        .iter()
+        .filter(|p| matches!(p.authority(), "key" | "pda"))
+        .count();
+    Headline {
+        scanned: s.programs.len(),
+        parsed: ps().filter(|p| p.parse_ok).count(),
+        confirmed: confirmed().count(),
+        review: ps()
+            .filter(|p| is(p.vulnerable, Confidence::Review))
+            .count(),
+        pq_confirmed: ps()
+            .filter(|p| is(p.post_quantum, Confidence::Confirmed))
+            .count(),
+        pq_and_vulnerable: confirmed()
+            .filter(|p| is(p.post_quantum, Confidence::Confirmed))
+            .count(),
+        immutable_confirmed: confirmed().filter(|p| !p.upgradeable).count(),
+        upgradeable_confirmed: upgradeable.len(),
+        single_key,
+        authority_known,
+        single_key_percent: (authority_known > 0)
+            .then(|| ((single_key * 100 + authority_known / 2) / authority_known) as u32),
+    }
+}
+
+/// The primitive a vulnerable row stands for, as shown on the site; None for
+/// rows that are not a primitive (the sysvar, Poseidon, unknown syscalls).
+pub fn primitive(kind: VulnerableKind, name: &str) -> Option<&'static str> {
+    Some(match (kind, name) {
+        (VulnerableKind::Syscall, "sol_alt_bn128_group_op" | "sol_alt_bn128_compression") => {
+            "alt_bn128"
+        }
+        (VulnerableKind::Syscall, "sol_secp256k1_recover") => "secp256k1_recover",
+        (VulnerableKind::Syscall, n) if n.starts_with("sol_curve_") => "curve syscalls",
+        (VulnerableKind::Syscall, "sol_big_mod_exp") => "big_mod_exp",
+        (VulnerableKind::PrecompileRef, "ed25519_precompile") => "Ed25519 precompile",
+        (VulnerableKind::PrecompileRef, "secp256k1_precompile") => "secp256k1 precompile",
+        (VulnerableKind::PrecompileRef, "secp256r1_precompile") => "secp256r1 precompile",
+        (VulnerableKind::PrecompileRef, "zk_elgamal_proof_program") => "ZK ElGamal program",
+        _ => return None,
+    })
+}
+
+/// Each primitive a program uses, with the strongest confidence of its rows.
+/// Weak rows and rows of other classes don't count.
+pub fn program_primitives(p: &Program) -> BTreeMap<&'static str, Confidence> {
+    let mut out: BTreeMap<&'static str, Confidence> = BTreeMap::new();
+    for r in &p.vulnerable_rows {
+        if r.class != Class::QuantumVulnerable || r.confidence == Confidence::Weak {
+            continue;
+        }
+        if let Some(prim) = primitive(r.kind, &r.name) {
+            let c = out.entry(prim).or_insert(r.confidence);
+            *c = (*c).min(r.confidence);
+        }
+    }
+    out
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct PrimitiveCount {
+    pub label: &'static str,
+    pub confirmed: usize,
+    pub review: usize,
+}
+
+/// Programs per primitive, by confidence; largest first.
+pub fn by_primitive(s: &Snapshot) -> Vec<PrimitiveCount> {
+    let mut counts: BTreeMap<&'static str, (usize, usize)> = BTreeMap::new();
+    for p in s.programs.values() {
+        for (prim, c) in program_primitives(p) {
+            let e = counts.entry(prim).or_default();
+            match c {
+                Confidence::Confirmed => e.0 += 1,
+                Confidence::Review => e.1 += 1,
+                Confidence::Weak => {}
+            }
+        }
+    }
+    let mut out: Vec<PrimitiveCount> = counts
+        .into_iter()
+        .map(|(label, (confirmed, review))| PrimitiveCount {
+            label,
+            confirmed,
+            review,
+        })
+        .collect();
+    out.sort_by(|a, b| (b.confirmed, b.review, a.label).cmp(&(a.confirmed, a.review, b.label)));
+    out
+}
+
+/// The PQ scheme a pq.csv row is evidence of. Tables name their scheme;
+/// constants are named "<scheme> <constant>".
+pub fn pq_scheme(kind: PqKind, scheme: &str) -> Option<&'static str> {
+    let first = if kind == PqKind::Constant {
+        scheme.split_whitespace().next().unwrap_or("")
+    } else {
+        scheme
+    };
+    Some(match first {
+        "ml-dsa" => "ml-dsa",
+        "ml-kem" => "ml-kem",
+        "falcon" | "fn-dsa" => "fn-dsa",
+        "babybear" | "koalabear" | "goldilocks" => "stark",
+        _ => return None,
+    })
+}
+
+const PQ_SCHEMES: [(&str, &str); 4] = [
+    ("ml-dsa", "ML-DSA (FIPS 204)"),
+    ("ml-kem", "ML-KEM (FIPS 203)"),
+    ("fn-dsa", "FN-DSA (Falcon)"),
+    ("stark", "STARK fields"),
+];
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct PqSchemeCount {
+    pub label: &'static str,
+    /// Programs with the scheme's tables in data.
+    pub confirmed: usize,
+    /// Of those, programs that also have confirmed vulnerable evidence.
+    pub also_vulnerable: usize,
+    /// Programs with only weak evidence of the scheme.
+    pub weak_leads: usize,
+}
+
+/// Programs per PQ scheme, in a fixed order.
+pub fn pq_schemes(s: &Snapshot) -> Vec<PqSchemeCount> {
+    PQ_SCHEMES
+        .iter()
+        .map(|&(key, label)| {
+            let mut out = PqSchemeCount {
+                label,
+                confirmed: 0,
+                also_vulnerable: 0,
+                weak_leads: 0,
+            };
+            for p in s.programs.values() {
+                let best = p
+                    .pq_rows
+                    .iter()
+                    .filter(|r| pq_scheme(r.kind, &r.scheme) == Some(key))
+                    .map(|r| r.confidence)
+                    .min();
+                match best {
+                    Some(Confidence::Confirmed) => {
+                        out.confirmed += 1;
+                        out.also_vulnerable += usize::from(is(p.vulnerable, Confidence::Confirmed));
+                    }
+                    Some(Confidence::Weak) => out.weak_leads += 1,
+                    _ => {}
+                }
+            }
+            out
+        })
+        .collect()
+}
+
+/// Confirmed vulnerable programs by who can upgrade them.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct AuthoritySplit {
+    pub key: usize,
+    pub pda: usize,
+    pub immutable: usize,
+    /// Upgradeable, but the authority's kind is not in profile.csv.
+    pub unknown: usize,
+}
+
+pub fn authority_split(s: &Snapshot) -> AuthoritySplit {
+    let mut out = AuthoritySplit {
+        key: 0,
+        pda: 0,
+        immutable: 0,
+        unknown: 0,
+    };
+    for p in s
+        .programs
+        .values()
+        .filter(|p| is(p.vulnerable, Confidence::Confirmed))
+    {
+        match p.authority() {
+            "key" => out.key += 1,
+            "pda" => out.pda += 1,
+            "immutable" => out.immutable += 1,
+            _ => out.unknown += 1,
+        }
+    }
+    out
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct TrendPoint {
+    pub date: String,
+    pub confirmed: usize,
+    pub pq_confirmed: usize,
+    pub method_note: Option<String>,
+}
+
+/// Confirmed counts per snapshot, oldest first. `snapshots` must be in date order.
+pub fn trend(snapshots: &[Snapshot]) -> Vec<TrendPoint> {
+    snapshots
+        .iter()
+        .map(|s| {
+            let h = headline(s);
+            TrendPoint {
+                date: s.meta.date.clone(),
+                confirmed: h.confirmed,
+                pq_confirmed: h.pq_confirmed,
+                method_note: s.meta.method_note.clone(),
+            }
+        })
+        .collect()
+}
+
+/// One row of a program table.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct ProgramSummary {
+    pub id: String,
+    /// The program's own name from its security.txt or IDL; empty when it declares none.
+    pub name: String,
+    /// "security.txt" or "IDL"; empty when there is no name.
+    pub name_source: &'static str,
+    pub primitives: Vec<&'static str>,
+    pub vulnerable: Option<Confidence>,
+    pub pq: Vec<&'static str>,
+    pub authority: String,
+}
+
+/// Programs with confirmed or review vulnerable evidence, or confirmed PQ:
+/// confirmed vulnerable first, then review, then PQ only; within each, named
+/// programs by name, then the rest by ID.
+pub fn program_summaries(s: &Snapshot) -> Vec<ProgramSummary> {
+    let mut rows: Vec<ProgramSummary> = s
+        .programs
+        .values()
+        .filter(|p| {
+            matches!(
+                p.vulnerable,
+                Some(Confidence::Confirmed | Confidence::Review)
+            ) || is(p.post_quantum, Confidence::Confirmed)
+        })
+        .map(|p| {
+            let pq: BTreeSet<&'static str> = p
+                .pq_rows
+                .iter()
+                .filter(|r| r.confidence == Confidence::Confirmed)
+                .filter_map(|r| pq_scheme(r.kind, &r.scheme))
+                .collect();
+            ProgramSummary {
+                id: p.id.clone(),
+                name: p
+                    .profile
+                    .as_ref()
+                    .map(|r| r.name.clone())
+                    .unwrap_or_default(),
+                name_source: match p.profile.as_ref().map(|r| r.name_source.as_str()) {
+                    Some("security_txt") => "security.txt",
+                    Some("anchor_idl_account" | "program_metadata") => "IDL",
+                    _ => "",
+                },
+                primitives: program_primitives(p).into_keys().collect(),
+                vulnerable: p.vulnerable.filter(|c| *c != Confidence::Weak),
+                pq: pq.into_iter().collect(),
+                authority: p.authority().to_string(),
+            }
+        })
+        .collect();
+    // None sorts after Some, so PQ-only programs come last.
+    rows.sort_by(|a, b| {
+        let key = |r: &ProgramSummary| {
+            (
+                r.vulnerable.is_none(),
+                r.vulnerable,
+                r.name.is_empty(),
+                r.name.clone(),
+                r.id.clone(),
+            )
+        };
+        key(a).cmp(&key(b))
+    });
+    rows
+}

@@ -1,0 +1,4 @@
+program_id,kind,scheme,class,confidence,form,address,windows_matched,windows_tried,code_refs,matched,count
+P04,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x1a20,32,32,1,,
+P06,table,ml-kem,pq_implementation,confirmed,"bitrev,mont16,2B",0x2040,16,16,2,,
+P07,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,3

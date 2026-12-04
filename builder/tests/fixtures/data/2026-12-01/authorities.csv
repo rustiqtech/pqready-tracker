@@ -1,0 +1,3 @@
+upgrade_authority,kind,programs,flagged_programs,label
+Auth01,pda,1,1,Hand-made label
+Auth02,key,1,1,

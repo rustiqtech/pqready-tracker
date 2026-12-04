@@ -1,0 +1,7 @@
+program_id,name,name_source,project_url,source_code,contacts,idl_name,idl_version,idl_source,idl_address,idl_url,idl_error,vulnerable,post_quantum,uses,crypto_roles,pq_implementations,loader,upgradeable,upgrade_authority,upgrade_authority_kind,authority_programs,authority_flagged_programs,label_matched_by,label,review_verdict,activity_calls
+P01,Alpha,security_txt,https://example.org/p01,,,,,,,,,,,zk_proof_verification,BN254 G1 arithmetic;BN254 pairing,,,,Auth01,pda,,,authority,Hand-made label,,1200
+P02,Bravo,security_txt,https://example.org/p02,,,,,,,,,,,ethereum_signatures,secp256k1 ECDSA public-key recovery,,,,Auth02,key,,,,,,
+P03,Charlie,security_txt,https://example.org/p03,,,,,,,,,,,ed25519_signatures,Ed25519 signature precompile [id_compared+sysvar_compared],,,,,,,,,,looks real,
+P04,,,,,,,,,,,,,,passkey_signatures,secp256r1 signature precompile [id_compared+sysvar_compared],,,,Auth04,key,,,,,,
+P05,Echo,security_txt,https://example.org/p05,,,,,,,,,,,,,,,,Auth05,key,,,,,,
+P06,Foxtrot,security_txt,https://example.org/p06,,,,,,,,,,,,,,,,Auth06,pda,,,,,,

@@ -1,0 +1,239 @@
+//! The built site, from the fixture snapshots: the rendered overview (as a
+//! golden file), determinism, internal links, and template strictness.
+
+use pqready_tracker_builder::site::{self, Config};
+use std::fs;
+use std::path::{Path, PathBuf};
+
+fn manifest() -> &'static Path {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+}
+
+fn config() -> Config {
+    Config {
+        templates: manifest().join("templates"),
+        static_dir: manifest().join("static"),
+        pqready_repo: Some("https://github.com/OWNER/pqready".into()),
+    }
+}
+
+/// A fresh directory under the system temp directory, unique per test.
+fn scratch(name: &str) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("tracker-build-{}-{name}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+fn build(name: &str) -> PathBuf {
+    let out = scratch(name);
+    site::build(&manifest().join("tests/fixtures/data"), &out, &config()).unwrap();
+    out
+}
+
+#[test]
+fn overview_page() {
+    let out = build("golden");
+    insta::assert_snapshot!("index", fs::read_to_string(out.join("index.html")).unwrap());
+}
+
+#[test]
+fn builds_are_identical() {
+    let (a, b) = (build("det-a"), build("det-b"));
+    let files = |d: &Path| -> Vec<(PathBuf, Vec<u8>)> {
+        let mut v: Vec<_> = walk(d)
+            .into_iter()
+            .map(|p| {
+                (
+                    p.strip_prefix(d).unwrap().to_path_buf(),
+                    fs::read(&p).unwrap(),
+                )
+            })
+            .collect();
+        v.sort();
+        v
+    };
+    assert_eq!(files(&a), files(&b));
+}
+
+fn walk(dir: &Path) -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    for e in fs::read_dir(dir).unwrap() {
+        let p = e.unwrap().path();
+        if p.is_dir() {
+            out.extend(walk(&p));
+        } else {
+            out.push(p);
+        }
+    }
+    out
+}
+
+/// Every href and src in every page that points inside the site resolves to a file.
+#[test]
+fn internal_links_resolve() {
+    let out = build("links");
+    let mut checked = 0;
+    for page in walk(&out)
+        .into_iter()
+        .filter(|p| p.extension().is_some_and(|e| e == "html"))
+    {
+        let html = fs::read_to_string(&page).unwrap();
+        for attr in ["href=\"", "src=\""] {
+            for (i, _) in html.match_indices(attr) {
+                let rest = &html[i + attr.len()..];
+                // Attribute values are HTML-escaped (minijinja writes / as &#x2f;).
+                let target = unescape(&rest[..rest.find('"').unwrap()]);
+                let target = target.as_str();
+                if target.starts_with("http://")
+                    || target.starts_with("https://")
+                    || target.starts_with('#')
+                    || target.starts_with("mailto:")
+                {
+                    continue;
+                }
+                let path = page
+                    .parent()
+                    .unwrap()
+                    .join(target.split('#').next().unwrap());
+                let path = if path.is_dir() {
+                    path.join("index.html")
+                } else {
+                    path
+                };
+                assert!(
+                    path.is_file(),
+                    "{}: link to {target} has no file",
+                    page.display()
+                );
+                checked += 1;
+            }
+        }
+    }
+    assert!(
+        checked >= 8,
+        "expected the stylesheet, nav and downloads to be checked, got {checked}"
+    );
+}
+
+fn unescape(s: &str) -> String {
+    s.replace("&#x2f;", "/")
+        .replace("&#x27;", "'")
+        .replace("&quot;", "\"")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&amp;", "&")
+}
+
+/// A template that uses a value the context lacks fails, instead of printing nothing.
+#[test]
+fn missing_values_are_errors() {
+    let dir = scratch("strict");
+    fs::write(dir.join("t.html"), "{{ headline.confimed }}").unwrap();
+    let env = site::environment(&dir);
+    let err = env
+        .get_template("t.html")
+        .unwrap()
+        .render(minijinja::context!(headline => minijinja::context!(confirmed => 1)));
+    assert!(err.is_err());
+}
+
+/// A snapshot without profile.csv still builds; authorities are then unknown.
+#[test]
+fn snapshot_without_profile() {
+    let data = scratch("noprofile-data");
+    let src = manifest().join("tests/fixtures/data/2026-12-01");
+    fs::create_dir_all(data.join("2026-12-01")).unwrap();
+    for f in [
+        "snapshot.json",
+        "scan_summary.csv",
+        "vulnerable.csv",
+        "pq.csv",
+    ] {
+        fs::copy(src.join(f), data.join("2026-12-01").join(f)).unwrap();
+    }
+    let out = scratch("noprofile-out");
+    site::build(&data, &out, &config()).unwrap();
+    let snaps = site::load_snapshots(&data).unwrap();
+    assert!(!snaps[0].has_profile);
+    let split = pqready_tracker_builder::aggregate::authority_split(&snaps[0]);
+    assert_eq!(
+        (split.key, split.pda, split.immutable, split.unknown),
+        (0, 0, 1, 4)
+    );
+    assert!(
+        !out.join("data/2026-12-01/profile.csv").exists(),
+        "only files that exist are offered"
+    );
+}
+
+/// Columns copied in from hand-made inputs (labels, reviews, activity) are not
+/// pqready output: they are neither shown nor published.
+#[test]
+fn hand_made_columns_are_not_published() {
+    let out = build("handmade");
+    let page = fs::read_to_string(out.join("index.html")).unwrap();
+    for text in ["Hand-made label", "looks real", "1200"] {
+        assert!(!page.contains(text), "page shows {text:?}");
+    }
+    for file in ["profile.csv", "authorities.csv"] {
+        let published = fs::read_to_string(out.join("data/2026-12-01").join(file)).unwrap();
+        let header = published.lines().next().unwrap();
+        assert!(
+            header
+                .split(',')
+                .all(|c| !pqready_tracker_builder::snapshot::is_hand_made(c)),
+            "{file} publishes a hand-made column: {header}"
+        );
+        assert!(
+            !published.contains("Hand-made label") && !published.contains("looks real"),
+            "{file}"
+        );
+    }
+    let profile = fs::read_to_string(out.join("data/2026-12-01/profile.csv")).unwrap();
+    assert!(
+        profile
+            .lines()
+            .next()
+            .unwrap()
+            .ends_with("authority_flagged_programs"),
+        "pqready's own columns are kept"
+    );
+    // Files without such columns are published byte for byte.
+    let src = manifest().join("tests/fixtures/data/2026-12-01/vulnerable.csv");
+    assert_eq!(
+        fs::read(out.join("data/2026-12-01/vulnerable.csv")).unwrap(),
+        fs::read(src).unwrap()
+    );
+}
+
+#[test]
+fn hand_made_column_names() {
+    use pqready_tracker_builder::snapshot::is_hand_made;
+    for c in [
+        "label",
+        "label_matched_by",
+        "label_team",
+        "review_verdict",
+        "activity_calls",
+    ] {
+        assert!(is_hand_made(c), "{c}");
+    }
+    for c in [
+        "name",
+        "name_source",
+        "upgrade_authority_kind",
+        "labels_x",
+        "reviewed",
+    ] {
+        assert!(!is_hand_made(c), "{c}");
+    }
+}
+
+#[test]
+fn thousands_separators() {
+    assert_eq!(site::thousands(0), "0");
+    assert_eq!(site::thousands(999), "999");
+    assert_eq!(site::thousands(25080), "25,080");
+    assert_eq!(site::thousands(433000000), "433,000,000");
+}

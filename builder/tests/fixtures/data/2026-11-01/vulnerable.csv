@@ -1,0 +1,5 @@
+program_id,kind,name,class,confidence,evidence,count,selectors,unknown_selector_sites,unknown_argument_sites,unreachable_sites,matched
+P01,syscall,sol_alt_bn128_group_op,quantum_vulnerable,confirmed,relocation,4,0;3,0,0,0,
+P02,syscall,sol_secp256k1_recover,quantum_vulnerable,confirmed,relocation,1,,0,0,0,
+P03,precompile_ref,ed25519_precompile,quantum_vulnerable,confirmed,id_compared+sysvar_compared,5,,0,0,0,
+P05,precompile_ref,ed25519_precompile,quantum_vulnerable,review,id_passed,1,,0,0,0,

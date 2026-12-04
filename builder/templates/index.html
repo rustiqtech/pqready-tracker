@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head">
+<div>
+<h1>Solana PQ Readiness Tracker</h1>
+<p class="lead">On-chain programs that use quantum-vulnerable cryptography, and those already shipping post-quantum code · snapshot {{ meta.date }} · slot {{ meta.slot | thousands }}</p>
+</div>
+{% if downloads %}
+<details class="downloads">
+<summary>Snapshot data</summary>
+<ul>
+{% for d in downloads %}<li><a href="{{ root }}{{ d.href }}">{{ d.name }}</a></li>{% endfor %}
+</ul>
+</details>
+{% endif %}
+</header>
+
+<section class="scope" aria-label="Scope">
+<span class="tag tag-warn">Scope</span>
+<p>These counts cover crypto that programs use themselves. Every account and upgrade authority is also an Ed25519 key checked by the runtime, which needs a protocol change, so the program census is a lower bound on exposure.</p>
+</section>
+
+<section class="metrics" aria-label="Headline counts">
+<div class="metric"><h2>Programs scanned</h2><p class="value">{{ headline.scanned | thousands }}</p><p class="note">{{ headline.parsed | thousands }} parsed</p></div>
+<div class="metric"><h2>Confirmed vulnerable</h2><p class="value">{{ headline.confirmed | thousands }}</p><p class="note">operation found in reachable code</p></div>
+<div class="metric"><h2>Needs review</h2><p class="value">{{ headline.review | thousands }}</p><p class="note">primitive present, use not established</p></div>
+<div class="metric"><h2>Confirmed PQ implementations</h2><p class="value value-pq">{{ headline.pq_confirmed | thousands }}</p><p class="note">{{ headline.pq_and_vulnerable | thousands }} of them also vulnerable</p></div>
+<div class="metric"><h2>Immutable &amp; vulnerable</h2><p class="value value-warn">{{ headline.immutable_confirmed | thousands }}</p><p class="note">can only migrate by redeploying</p></div>
+<div class="metric"><h2>Single-key upgrade authority</h2><p class="value">{% if headline.single_key_percent is none %}–{% else %}{{ headline.single_key_percent }}%{% endif %}</p><p class="note">of {{ headline.authority_known | thousands }} upgradeable vulnerable programs with a known authority</p></div>
+</section>
+
+<div class="panels">
+<section class="panel">
+<h2>Vulnerable evidence by primitive</h2>
+<p class="sub">Programs per syscall or precompile, by confidence</p>
+<ul class="legend">
+<li><span class="swatch swatch-confirmed"></span>confirmed</li>
+<li><span class="swatch swatch-review"></span>review</li>
+</ul>
+<table class="bars">
+<thead><tr><th scope="col">Primitive</th><th scope="col"><span class="visually-hidden">Share</span></th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Review</th></tr></thead>
+<tbody>
+{% for p in primitives %}
+<tr>
+<th scope="row"><code>{{ p.label }}</code></th>
+<td class="bar-cell"><div class="bar" aria-hidden="true"><span class="bar-confirmed" style="width: {{ p.confirmed_width }}%"></span><span class="bar-review" style="width: {{ p.review_width }}%"></span></div></td>
+<td class="num">{{ p.confirmed | thousands }}</td>
+<td class="num">{{ p.review | thousands }}</td>
+</tr>
+{% else %}
+<tr><td colspan="4">No vulnerable evidence in this snapshot.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+
+<section class="panel">
+<h2>Post-quantum implementations</h2>
+<p class="sub">Programs with a scheme's constant tables in data</p>
+<table>
+<thead><tr><th scope="col">Scheme</th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Also vulnerable</th><th scope="col" class="num">Weak leads</th></tr></thead>
+<tbody>
+{% for s in pq %}
+<tr><th scope="row">{{ s.label }}</th><td class="num">{{ s.confirmed | thousands }}</td><td class="num">{{ s.also_vulnerable | thousands }}</td><td class="num muted">{{ s.weak_leads | thousands }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<p class="sub">Weak leads are constants seen only as instruction operands, listed for review and never counted. "Also vulnerable" programs may be hybrid, mid-migration, or using the two for different features.</p>
+</section>
+</div>
+
+<div class="panels">
+<section class="panel">
+<h2>Confirmed counts across snapshots</h2>
+<p class="sub">Programs per snapshot; dashed lines mark method changes</p>
+{% if trend %}
+<svg class="chart" viewBox="0 0 600 200" role="img" aria-labelledby="trend-desc">
+<desc id="trend-desc">Confirmed vulnerable and confirmed post-quantum programs per snapshot, from {{ trend.first_date }} to {{ trend.last_date }}.{% for t in trend_points %} {{ t.date }}: {{ t.confirmed }} vulnerable, {{ t.pq_confirmed }} post-quantum.{% endfor %}</desc>
+<line class="axis" x1="40" y1="170" x2="590" y2="170"></line>
+<line class="grid" x1="40" y1="20" x2="590" y2="20"></line>
+<text class="tick" x="34" y="24" text-anchor="end">{{ trend.max }}</text>
+<text class="tick" x="34" y="174" text-anchor="end">0</text>
+{% for m in trend.markers %}
+<line class="marker" x1="{{ m.x }}" y1="20" x2="{{ m.x }}" y2="170"><title>{{ m.label }}</title></line>
+{% endfor %}
+<polyline class="line-vulnerable" points="{{ trend.vulnerable }}"></polyline>
+<polyline class="line-pq" points="{{ trend.pq }}"></polyline>
+<text class="tick" x="40" y="192">{{ trend.first_date }}</text>
+<text class="tick" x="590" y="192" text-anchor="end">{{ trend.last_date }}</text>
+</svg>
+<ul class="legend">
+<li><span class="swatch swatch-line"></span>Confirmed vulnerable</li>
+<li><span class="swatch swatch-line-pq"></span>Confirmed PQ</li>
+</ul>
+{% for m in trend.markers %}<p class="sub">Method change: {{ m.label }}</p>{% endfor %}
+{% endif %}
+</section>
+
+<section class="panel">
+<h2>Who can migrate</h2>
+<p class="sub">Confirmed vulnerable programs by upgrade authority</p>
+<div class="stack" aria-hidden="true">
+<span class="stack-key" style="flex: {{ authority.key }} 1 0"></span>
+<span class="stack-pda" style="flex: {{ authority.pda }} 1 0"></span>
+<span class="stack-immutable" style="flex: {{ authority.immutable }} 1 0"></span>
+<span class="stack-unknown" style="flex: {{ authority.unknown }} 1 0"></span>
+</div>
+<ul class="keyed">
+<li><span class="swatch stack-key"></span><span><strong>Single key</strong> — one Ed25519 key can upgrade the program</span><span class="num">{{ authority.key | thousands }}</span></li>
+<li><span class="swatch stack-pda"></span><span><strong>PDA</strong> — a program-derived address: no private key; another program decides</span><span class="num">{{ authority.pda | thousands }}</span></li>
+<li><span class="swatch stack-immutable"></span><span><strong>Immutable</strong> — no authority; only a redeployment can migrate</span><span class="num">{{ authority.immutable | thousands }}</span></li>
+{% if authority.unknown %}<li><span class="swatch stack-unknown"></span><span><strong>Not profiled</strong> — upgradeable, authority not looked up</span><span class="num">{{ authority.unknown | thousands }}</span></li>{% endif %}
+</ul>
+</section>
+</div>
+
+<section class="panel">
+<h2>Programs</h2>
+<p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing {{ programs | length }} of {{ programs_total | thousands }} · names are the programs' own, from their security.txt or IDL</p>
+<div class="table-scroll">
+<table class="programs">
+<thead><tr><th scope="col">Program</th><th scope="col">Primitives</th><th scope="col">Confidence</th><th scope="col">PQ</th><th scope="col">Upgrade authority</th></tr></thead>
+<tbody>
+{% for p in programs %}
+<tr>
+<td>{% if p.name %}{{ p.name }} <span class="muted source">({{ p.name_source }})</span><div class="id"><code>{{ p.id }}</code></div>{% else %}<code>{{ p.id }}</code>{% endif %}</td>
+<td>{% for prim in p.primitives %}<code>{{ prim }}</code>{% if not loop.last %}, {% endif %}{% else %}<span class="muted">—</span>{% endfor %}</td>
+<td>{% if p.vulnerable is none %}<span class="muted">—</span>{% else %}{{ p.vulnerable | title }}{% endif %}</td>
+<td>{% for s in p.pq %}<span class="tag tag-pq">{{ s | upper }}</span> {% else %}<span class="muted">—</span>{% endfor %}</td>
+<td>{% if p.authority == "key" %}Single key{% elif p.authority == "pda" %}PDA{% elif p.authority == "immutable" %}<strong class="warn">None (immutable)</strong>{% else %}<span class="muted">Not profiled</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endblock %}

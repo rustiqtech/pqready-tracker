@@ -1,0 +1,8 @@
+/public/
+/public-fixture/
+/builder/target/
+
+# Emacs backups
+*~
+\#*#
+.#*

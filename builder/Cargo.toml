@@ -1,0 +1,17 @@
+[package]
+name = "pqready-tracker-builder"
+version = "0.1.0"
+license = "Apache-2.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+csv = "1.4.0"
+minijinja = { version = "3.1.0", features = ["serde"] }
+pqready-schema = { git = "https://github.com/rustiqtech/pqready", rev = "6d3fb58" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[dev-dependencies]
+insta = "1.49.0"
