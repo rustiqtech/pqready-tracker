@@ -56,7 +56,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <div class="metric"><h2>Programs scanned</h2><p class="value">10</p><p class="note">9 parsed</p></div>
 <div class="metric"><h2>Confirmed vulnerable</h2><p class="value">5</p><p class="note">operation found in reachable code</p></div>
 <div class="metric"><h2>Needs review</h2><p class="value">1</p><p class="note">primitive present, use not established</p></div>
-<div class="metric"><h2>Confirmed PQ implementations</h2><p class="value value-pq">2</p><p class="note">1 of them also vulnerable</p></div>
+<div class="metric"><h2>Confirmed PQ implementations</h2><p class="value value-pq">3</p><p class="note">1 of them also vulnerable</p></div>
 <div class="metric"><h2>Immutable &amp; vulnerable</h2><p class="value value-warn">1</p><p class="note">can only migrate by redeploying</p></div>
 <div class="metric"><h2>Single-key upgrade authority</h2><p class="value">67%</p><p class="note">of 3 upgradeable vulnerable programs with a known authority</p></div>
 </section>
@@ -114,38 +114,40 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 
 <section class="panel">
 <h2>Post-quantum implementations</h2>
-<p class="sub">Programs with a scheme's constant tables in data</p>
+<p class="sub">Programs with a scheme's constant tables in data, or its hash chains in code</p>
 <table>
-<thead><tr><th scope="col">Scheme</th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Also vulnerable</th><th scope="col" class="num">Weak leads</th></tr></thead>
+<thead><tr><th scope="col">Scheme</th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Also vulnerable</th><th scope="col" class="num">Review</th><th scope="col" class="num">Weak leads</th></tr></thead>
 <tbody>
 
-<tr><th scope="row">ML-DSA (FIPS 204)</th><td class="num">1</td><td class="num">1</td><td class="num muted">0</td></tr>
+<tr><th scope="row">ML-DSA (FIPS 204)</th><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num muted">0</td></tr>
 
-<tr><th scope="row">ML-KEM (FIPS 203)</th><td class="num">1</td><td class="num">0</td><td class="num muted">1</td></tr>
+<tr><th scope="row">ML-KEM (FIPS 203)</th><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num muted">1</td></tr>
 
-<tr><th scope="row">FN-DSA (Falcon)</th><td class="num">0</td><td class="num">0</td><td class="num muted">0</td></tr>
+<tr><th scope="row">FN-DSA (Falcon)</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num muted">0</td></tr>
 
-<tr><th scope="row">STARK fields</th><td class="num">0</td><td class="num">0</td><td class="num muted">0</td></tr>
+<tr><th scope="row">Winternitz hash chains</th><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num muted">0</td></tr>
+
+<tr><th scope="row">STARK fields</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num muted">0</td></tr>
 
 </tbody>
 </table>
-<p class="sub">Weak leads are constants seen only as instruction operands, listed for review and never counted. "Also vulnerable" programs may be hybrid, mid-migration, or using the two for different features.</p>
+<p class="sub">Review counts a single loop of iterated hashing, which can have uses besides signatures. Weak leads are constants seen only as instruction operands, listed for review and never counted. "Also vulnerable" programs may be hybrid, mid-migration, or using the two for different features.</p>
 </section>
 </div>
 
 <div class="panels">
 <section class="panel">
 <h2>Confirmed counts across snapshots</h2>
-<p class="sub">Programs per snapshot; dashed lines mark method changes</p>
+<p class="sub">Programs per snapshot</p>
 
 <svg class="chart" viewBox="0 0 600 200" role="img" aria-labelledby="trend-desc">
-<desc id="trend-desc">Confirmed vulnerable and confirmed post-quantum programs per snapshot, from 2026-11-01 to 2026-12-01. 2026-11-01: 3 vulnerable, 0 post-quantum. 2026-12-01: 5 vulnerable, 2 post-quantum.</desc>
+<desc id="trend-desc">Confirmed vulnerable and confirmed post-quantum programs per snapshot, from 2026-11-01 to 2026-12-01. 2026-11-01: 3 vulnerable, 0 post-quantum. 2026-12-01: 5 vulnerable, 3 post-quantum.</desc>
 <line class="axis" x1="40" y1="170" x2="590" y2="170"></line>
 <line class="grid" x1="40" y1="20" x2="590" y2="20"></line>
 <text class="tick" x="34" y="24" text-anchor="end">5</text>
 <text class="tick" x="34" y="174" text-anchor="end">0</text>
 <polyline class="line-vulnerable" points="40.0,80.0 590.0,20.0"></polyline>
-<polyline class="line-pq" points="40.0,170.0 590.0,110.0"></polyline>
+<polyline class="line-pq" points="40.0,170.0 590.0,80.0"></polyline>
 <text class="tick" x="40" y="192">2026-11-01</text>
 <text class="tick" x="590" y="192" text-anchor="end">2026-12-01</text>
 </svg>
@@ -176,7 +178,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 
 <section class="panel">
 <h2>Programs</h2>
-<p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing 7 of 7 · names are the programs' own, from their security.txt or IDL</p>
+<p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing 8 of 8 · names are the programs' own, from their security.txt or IDL</p>
 <div class="table-scroll">
 <table class="programs">
 <thead><tr><th scope="col">Program</th><th scope="col">Primitives</th><th scope="col">Confidence</th><th scope="col">PQ</th><th scope="col">Upgrade authority</th></tr></thead>
@@ -236,6 +238,14 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <td><span class="muted">—</span></td>
 <td><span class="tag tag-pq">ML-KEM</span> </td>
 <td>PDA</td>
+</tr>
+
+<tr>
+<td><code>P08</code></td>
+<td><span class="muted">—</span></td>
+<td><span class="muted">—</span></td>
+<td><span class="tag tag-pq">WINTERNITZ</span> </td>
+<td><strong class="warn">None (immutable)</strong></td>
 </tr>
 
 </tbody>

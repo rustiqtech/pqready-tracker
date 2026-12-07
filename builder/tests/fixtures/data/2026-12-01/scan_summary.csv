@@ -1,11 +1,11 @@
 program_id,loader,upgradeable,e_machine,e_flags,parse_ok,error,parse_note,vulnerable,post_quantum,instructions_sysvar_compared,precompile_ids_unused,keccak_table,keccak_constants_inline,unresolved_static_hashes,indirect_calls,roots_found,unknown_imports
 P01,v3,true,263,0,true,,,confirmed,,false,,false,0,0,0,true,
-P02,v3,true,263,0,true,,,confirmed,,false,,false,0,0,0,true,
+P02,v3,true,263,0,true,,,confirmed,review,false,,false,0,0,0,true,
 P03,v3,false,263,0,true,,,confirmed,,true,,false,0,0,0,true,
 P04,v3,true,263,0,true,,,confirmed,confirmed,true,,false,0,0,0,true,
 P05,v3,true,263,0,true,,,review,,false,,false,0,0,0,true,
 P06,v3,true,263,0,true,,,,confirmed,false,,false,0,0,0,true,
 P07,v3,true,263,0,true,,,weak,weak,false,,false,0,0,0,true,
-P08,v2,false,263,0,true,,,,,false,,false,0,0,0,true,
+P08,v2,false,263,0,true,,,,confirmed,false,,false,0,0,0,true,
 P09,v3,true,,,false,ELF parse: bad input,,,,false,,false,0,0,0,false,
 P10,v3,true,263,0,true,,,confirmed,,false,,false,0,0,0,true,sol_custom_thing

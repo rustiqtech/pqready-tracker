@@ -34,7 +34,7 @@ fn headline_counts() {
             parsed: 9,              // P09 failed to parse
             confirmed: 5,           // P01 P02 P03 P04 P10
             review: 1,              // P05; P07 (weak only) is not counted
-            pq_confirmed: 2,        // P04, P06
+            pq_confirmed: 3,        // P04, P06, P08
             pq_and_vulnerable: 1,   // P04
             immutable_confirmed: 1, // P03
             upgradeable_confirmed: 4,
@@ -70,17 +70,26 @@ fn primitives_by_confidence() {
 
 #[test]
 fn pq_scheme_counts() {
-    let got: Vec<(&str, usize, usize, usize)> = pq_schemes(&latest())
+    let got: Vec<(&str, usize, usize, usize, usize)> = pq_schemes(&latest())
         .iter()
-        .map(|s| (s.label, s.confirmed, s.also_vulnerable, s.weak_leads))
+        .map(|s| {
+            (
+                s.label,
+                s.confirmed,
+                s.also_vulnerable,
+                s.review,
+                s.weak_leads,
+            )
+        })
         .collect();
     assert_eq!(
         got,
         [
-            ("ML-DSA (FIPS 204)", 1, 1, 0), // P04, also vulnerable
-            ("ML-KEM (FIPS 203)", 1, 0, 1), // P06 confirmed; P07 only a weak constant
-            ("FN-DSA (Falcon)", 0, 0, 0),
-            ("STARK fields", 0, 0, 0),
+            ("ML-DSA (FIPS 204)", 1, 1, 0, 0), // P04, also vulnerable
+            ("ML-KEM (FIPS 203)", 1, 0, 0, 1), // P06 confirmed; P07 only a weak constant
+            ("FN-DSA (Falcon)", 0, 0, 0, 0),
+            ("Winternitz hash chains", 1, 0, 1, 0), // P08 confirmed; P02 a single loop
+            ("STARK fields", 0, 0, 0, 0),
         ]
     );
 }
@@ -95,6 +104,10 @@ fn scheme_names_from_tables_and_constants() {
     );
     assert_eq!(pq_scheme(PqKind::Constant, "goldilocks p"), Some("stark"));
     assert_eq!(pq_scheme(PqKind::Table, "keccak-f1600"), None);
+    assert_eq!(
+        pq_scheme(PqKind::HashChain, "winternitz"),
+        Some("winternitz")
+    );
 }
 
 #[test]
@@ -117,7 +130,7 @@ fn trend_across_snapshots() {
         .iter()
         .map(|p| (p.date.as_str(), p.confirmed, p.pq_confirmed))
         .collect();
-    assert_eq!(got, [("2026-11-01", 3, 0), ("2026-12-01", 5, 2)]);
+    assert_eq!(got, [("2026-11-01", 3, 0), ("2026-12-01", 5, 3)]);
 }
 
 #[test]
@@ -126,7 +139,10 @@ fn program_table_order_and_contents() {
     let order: Vec<&str> = rows.iter().map(|r| r.id.as_str()).collect();
     // Confirmed: named programs by name (Alpha, Bravo, Charlie), then unnamed by ID;
     // then review; then PQ only.
-    assert_eq!(order, ["P01", "P02", "P03", "P04", "P10", "P05", "P06"]);
+    assert_eq!(
+        order,
+        ["P01", "P02", "P03", "P04", "P10", "P05", "P06", "P08"]
+    );
     let alpha = rows.iter().find(|r| r.id == "P01").unwrap();
     assert_eq!(
         (alpha.name.as_str(), alpha.name_source),
@@ -142,8 +158,15 @@ fn program_table_order_and_contents() {
     assert_eq!(wallet.authority, "key");
     let claims = rows.iter().find(|r| r.id == "P05").unwrap();
     assert_eq!(claims.vulnerable, Some(Confidence::Review));
+    let chains = rows.iter().find(|r| r.id == "P08").unwrap();
+    assert_eq!(chains.pq, ["winternitz"]);
+    let bravo = rows.iter().find(|r| r.id == "P02").unwrap();
     assert!(
-        rows.iter().all(|r| r.id != "P07" && r.id != "P08"),
+        bravo.pq.is_empty(),
+        "PQ evidence under review is not a scheme tag"
+    );
+    assert!(
+        rows.iter().all(|r| r.id != "P07" && r.id != "P09"),
         "weak-only and clean programs are not listed"
     );
 }

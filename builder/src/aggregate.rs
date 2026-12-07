@@ -129,27 +129,28 @@ pub fn by_primitive(s: &Snapshot) -> Vec<PrimitiveCount> {
     out
 }
 
-/// The PQ scheme a pq.csv row is evidence of. Tables name their scheme;
+/// The PQ scheme a pq.csv row is evidence of. Tables and hash chains name their scheme;
 /// constants are named "<scheme> <constant>".
 pub fn pq_scheme(kind: PqKind, scheme: &str) -> Option<&'static str> {
-    let first = if kind == PqKind::Constant {
-        scheme.split_whitespace().next().unwrap_or("")
-    } else {
-        scheme
+    let first = match kind {
+        PqKind::Constant => scheme.split_whitespace().next().unwrap_or(""),
+        PqKind::Table | PqKind::HashChain => scheme,
     };
     Some(match first {
         "ml-dsa" => "ml-dsa",
         "ml-kem" => "ml-kem",
         "falcon" | "fn-dsa" => "fn-dsa",
         "babybear" | "koalabear" | "goldilocks" => "stark",
+        "winternitz" => "winternitz",
         _ => return None,
     })
 }
 
-const PQ_SCHEMES: [(&str, &str); 4] = [
+const PQ_SCHEMES: [(&str, &str); 5] = [
     ("ml-dsa", "ML-DSA (FIPS 204)"),
     ("ml-kem", "ML-KEM (FIPS 203)"),
     ("fn-dsa", "FN-DSA (Falcon)"),
+    ("winternitz", "Winternitz hash chains"),
     ("stark", "STARK fields"),
 ];
 
@@ -160,6 +161,8 @@ pub struct PqSchemeCount {
     pub confirmed: usize,
     /// Of those, programs that also have confirmed vulnerable evidence.
     pub also_vulnerable: usize,
+    /// Programs whose best evidence of the scheme needs review.
+    pub review: usize,
     /// Programs with only weak evidence of the scheme.
     pub weak_leads: usize,
 }
@@ -173,6 +176,7 @@ pub fn pq_schemes(s: &Snapshot) -> Vec<PqSchemeCount> {
                 label,
                 confirmed: 0,
                 also_vulnerable: 0,
+                review: 0,
                 weak_leads: 0,
             };
             for p in s.programs.values() {
@@ -188,7 +192,8 @@ pub fn pq_schemes(s: &Snapshot) -> Vec<PqSchemeCount> {
                         out.also_vulnerable += usize::from(is(p.vulnerable, Confidence::Confirmed));
                     }
                     Some(Confidence::Weak) => out.weak_leads += 1,
-                    _ => {}
+                    Some(Confidence::Review) => out.review += 1,
+                    None => {}
                 }
             }
             out

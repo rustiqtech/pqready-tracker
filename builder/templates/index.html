@@ -56,23 +56,23 @@
 
 <section class="panel">
 <h2>Post-quantum implementations</h2>
-<p class="sub">Programs with a scheme's constant tables in data</p>
+<p class="sub">Programs with a scheme's constant tables in data, or its hash chains in code</p>
 <table>
-<thead><tr><th scope="col">Scheme</th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Also vulnerable</th><th scope="col" class="num">Weak leads</th></tr></thead>
+<thead><tr><th scope="col">Scheme</th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Also vulnerable</th><th scope="col" class="num">Review</th><th scope="col" class="num">Weak leads</th></tr></thead>
 <tbody>
 {% for s in pq %}
-<tr><th scope="row">{{ s.label }}</th><td class="num">{{ s.confirmed | thousands }}</td><td class="num">{{ s.also_vulnerable | thousands }}</td><td class="num muted">{{ s.weak_leads | thousands }}</td></tr>
+<tr><th scope="row">{{ s.label }}</th><td class="num">{{ s.confirmed | thousands }}</td><td class="num">{{ s.also_vulnerable | thousands }}</td><td class="num">{{ s.review | thousands }}</td><td class="num muted">{{ s.weak_leads | thousands }}</td></tr>
 {% endfor %}
 </tbody>
 </table>
-<p class="sub">Weak leads are constants seen only as instruction operands, listed for review and never counted. "Also vulnerable" programs may be hybrid, mid-migration, or using the two for different features.</p>
+<p class="sub">Review counts a single loop of iterated hashing, which can have uses besides signatures. Weak leads are constants seen only as instruction operands, listed for review and never counted. "Also vulnerable" programs may be hybrid, mid-migration, or using the two for different features.</p>
 </section>
 </div>
 
 <div class="panels">
 <section class="panel">
 <h2>Confirmed counts across snapshots</h2>
-<p class="sub">Programs per snapshot; dashed lines mark method changes</p>
+<p class="sub">Programs per snapshot</p>
 {% if trend %}
 <svg class="chart" viewBox="0 0 600 200" role="img" aria-labelledby="trend-desc">
 <desc id="trend-desc">Confirmed vulnerable and confirmed post-quantum programs per snapshot, from {{ trend.first_date }} to {{ trend.last_date }}.{% for t in trend_points %} {{ t.date }}: {{ t.confirmed }} vulnerable, {{ t.pq_confirmed }} post-quantum.{% endfor %}</desc>
