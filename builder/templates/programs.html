@@ -14,11 +14,11 @@
 <label>Show <select name="evidence">
 <option value="all">All</option>
 <option value="confirmed">Confirmed vulnerable</option>
-<option value="review">Review</option>
+<option value="review">Review vulnerable</option>
 <option value="pq">Post-quantum</option>
 </select></label>
 </form>
-<p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing <span id="shown">{{ programs | length | thousands }}</span> of {{ programs | length | thousands }} · names are the programs' own, from their security.txt or IDL</p>
+<p class="sub">Confirmed vulnerable first, then review vulnerable, then confirmed post-quantum · showing <span id="shown">{{ programs | length | thousands }}</span> of {{ programs | length | thousands }} · names are the programs' own, from their security.txt or IDL</p>
 {% include "_programs.html" %}
 </section>
 <script src="{{ root }}static/programs.js" defer></script>

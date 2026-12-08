@@ -186,7 +186,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing 8 of 8 · names are the programs' own, from their security.txt or IDL</p>
 <div class="table-scroll">
 <table class="programs">
-<thead><tr><th scope="col">Program</th><th scope="col">Primitives</th><th scope="col">Confidence</th><th scope="col">PQ</th><th scope="col">Upgrade authority</th></tr></thead>
+<thead><tr><th scope="col">Program</th><th scope="col">Vulnerable primitives</th><th scope="col">Vulnerable evidence</th><th scope="col">Post-quantum (confirmed)</th><th scope="col">Upgrade authority</th></tr></thead>
 <tbody>
 
 <tr data-kind="confirmed" data-search="alpha p01 alt_bn128">
@@ -240,7 +240,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <tr data-kind="pq" data-search="foxtrot p06">
 <td>Foxtrot <span class="muted source">(security.txt)</span><div class="id"><code>P06</code></div></td>
 <td><span class="muted">—</span></td>
-<td><span class="muted">—</span></td>
+<td><span class="muted">None found</span></td>
 <td><span class="tag tag-pq">ML-KEM</span> </td>
 <td>PDA</td>
 </tr>
@@ -248,7 +248,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <tr data-kind="pq" data-search="p08">
 <td><code>P08</code></td>
 <td><span class="muted">—</span></td>
-<td><span class="muted">—</span></td>
+<td><span class="muted">None found</span></td>
 <td><span class="tag tag-pq">WINTERNITZ</span> </td>
 <td><strong class="warn">None (immutable)</strong></td>
 </tr>
