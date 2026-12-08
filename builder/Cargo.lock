@@ -253,7 +253,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 [[package]]
 name = "pqready-schema"
 version = "0.1.0"
-source = "git+https://github.com/rustiqtech/pqready?rev=c4bd6a9#c4bd6a900d9754ba9da3ec3d421a8765e0f1b61a"
+source = "git+https://github.com/rustiqtech/pqready?rev=c446891#c4468919d9705cc53ca5170669a2e44e9deaca4a"
 dependencies = [
  "serde",
 ]

@@ -18,6 +18,9 @@ pub struct Config {
     pub static_dir: PathBuf,
     /// Base URL of the pqready repository, to link the commit of each snapshot.
     pub pqready_repo: Option<String>,
+    /// Base URL of this tracker's repository, to link its source, licences and each snapshot's
+    /// data folder.
+    pub tracker_repo: Option<String>,
 }
 
 /// How many programs the overview's table shows.
@@ -30,7 +33,10 @@ pub fn load_snapshots(data: &Path) -> Result<Vec<Snapshot>> {
         out.push(Snapshot::from_raw(snapshot::read_snapshot(&dir)?)?);
     }
     if out.is_empty() {
-        bail!("no snapshot directories (with a snapshot.json) under {}", data.display());
+        bail!(
+            "no snapshot directories (with a snapshot.json) under {}",
+            data.display()
+        );
     }
     out.sort_by(|a, b| a.meta.date.cmp(&b.meta.date));
     Ok(out)
@@ -68,7 +74,11 @@ struct NavItem {
 }
 
 fn nav(root: &str, current: &str) -> Vec<NavItem> {
-    let item = |label, href: Option<&str>| NavItem { label, href: href.map(|h| format!("{root}{h}")), current: label == current };
+    let item = |label, href: Option<&str>| NavItem {
+        label,
+        href: href.map(|h| format!("{root}{h}")),
+        current: label == current,
+    };
     vec![
         item("Overview", Some("index.html")),
         item("Programs", None),
@@ -100,6 +110,7 @@ struct IndexPage {
     nav: Vec<NavItem>,
     meta: Meta,
     commit_href: Option<String>,
+    tracker: Option<Repo>,
     headline: Headline,
     primitives: Vec<PrimitiveBar>,
     pq: Vec<PqSchemeCount>,
@@ -109,6 +120,31 @@ struct IndexPage {
     programs: Vec<ProgramSummary>,
     programs_total: usize,
     downloads: Vec<Download>,
+}
+
+/// This tracker's repository, as the page links it.
+#[derive(Debug, Serialize)]
+struct Repo {
+    href: String,
+    /// `owner/name`, from the URL's last two path segments.
+    name: String,
+    /// The latest snapshot's folder.
+    data_href: String,
+}
+
+impl Repo {
+    fn new(url: &str, date: &str) -> Repo {
+        let href = url.trim_end_matches('/').to_string();
+        let mut segments = href.rsplit('/');
+        let repo = segments.next().unwrap_or_default();
+        let owner = segments.next().unwrap_or_default();
+        Repo {
+            // HEAD: the default branch, whatever it is called.
+            data_href: format!("{href}/tree/HEAD/data/{date}"),
+            name: format!("{owner}/{repo}"),
+            href,
+        }
+    }
 }
 
 /// What a build wrote, relative to the output directory.
@@ -135,7 +171,9 @@ pub fn publishable_csv(path: &Path) -> Result<Vec<u8>> {
     let bytes = fs::read(path).with_context(|| format!("reading {}", path.display()))?;
     let mut reader = csv::Reader::from_reader(bytes.as_slice());
     let headers = reader.headers()?.clone();
-    let keep: Vec<usize> = (0..headers.len()).filter(|&i| !snapshot::is_hand_made(&headers[i])).collect();
+    let keep: Vec<usize> = (0..headers.len())
+        .filter(|&i| !snapshot::is_hand_made(&headers[i]))
+        .collect();
     if keep.len() == headers.len() {
         return Ok(bytes);
     }
@@ -152,7 +190,9 @@ pub fn publishable_csv(path: &Path) -> Result<Vec<u8>> {
 /// overwritten one by one; `out` is not cleared first.
 pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
     let snapshots = load_snapshots(data)?;
-    let latest = snapshots.last().expect("load_snapshots returns at least one");
+    let latest = snapshots
+        .last()
+        .expect("load_snapshots returns at least one");
     let env = environment(&config.templates);
     let mut report = Report::default();
 
@@ -162,7 +202,11 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         let src = latest.dir.join(name);
         if src.is_file() {
             let rel = format!("data/{}/{name}", latest.meta.date);
-            let bytes = if name.ends_with(".csv") { publishable_csv(&src)? } else { fs::read(&src)? };
+            let bytes = if name.ends_with(".csv") {
+                publishable_csv(&src)?
+            } else {
+                fs::read(&src)?
+            };
             report.write(out, &rel, &bytes)?;
             downloads.push(Download { name, href: rel });
         }
@@ -170,7 +214,11 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
 
     let headline = aggregate::headline(latest);
     let counts = aggregate::by_primitive(latest);
-    let max = counts.iter().map(|c| c.confirmed + c.review).max().unwrap_or(0);
+    let max = counts
+        .iter()
+        .map(|c| c.confirmed + c.review)
+        .max()
+        .unwrap_or(0);
     let primitives = counts
         .into_iter()
         .map(|c| PrimitiveBar {
@@ -186,7 +234,17 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
     let page = IndexPage {
         root: "",
         nav: nav("", "Overview"),
-        commit_href: config.pqready_repo.as_ref().map(|r| format!("{}/tree/{}", r.trim_end_matches('/'), latest.meta.pqready_commit)),
+        commit_href: config.pqready_repo.as_ref().map(|r| {
+            format!(
+                "{}/tree/{}",
+                r.trim_end_matches('/'),
+                latest.meta.pqready_commit
+            )
+        }),
+        tracker: config
+            .tracker_repo
+            .as_deref()
+            .map(|r| Repo::new(r, &latest.meta.date)),
         meta: latest.meta.clone(),
         headline,
         primitives,
@@ -198,7 +256,10 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         programs: all_programs.into_iter().take(OVERVIEW_PROGRAMS).collect(),
         downloads,
     };
-    let html = env.get_template("index.html")?.render(minijinja::value::Serde(&page)).context("rendering index.html")?;
+    let html = env
+        .get_template("index.html")?
+        .render(minijinja::value::Serde(&page))
+        .context("rendering index.html")?;
     report.write(out, "index.html", html.as_bytes())?;
 
     // Static files: a flat directory, copied as is.
@@ -208,7 +269,11 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         .collect::<Result<_, _>>()?;
     statics.sort();
     for src in statics.into_iter().filter(|p| p.is_file()) {
-        let name = src.file_name().and_then(|n| n.to_str()).context("static file name")?.to_string();
+        let name = src
+            .file_name()
+            .and_then(|n| n.to_str())
+            .context("static file name")?
+            .to_string();
         report.write(out, &format!("static/{name}"), &fs::read(&src)?)?;
     }
 

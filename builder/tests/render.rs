@@ -2,6 +2,7 @@
 //! golden file), determinism, internal links, and template strictness.
 
 use pqready_tracker_builder::site::{self, Config};
+use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -14,6 +15,7 @@ fn config() -> Config {
         templates: manifest().join("templates"),
         static_dir: manifest().join("static"),
         pqready_repo: Some("https://github.com/OWNER/pqready".into()),
+        tracker_repo: Some("https://github.com/OWNER/pqready-tracker/".into()),
     }
 }
 
@@ -236,4 +238,37 @@ fn thousands_separators() {
     assert_eq!(site::thousands(999), "999");
     assert_eq!(site::thousands(25080), "25,080");
     assert_eq!(site::thousands(433000000), "433,000,000");
+}
+
+fn hrefs(html: &str) -> BTreeSet<String> {
+    html.match_indices("href=\"")
+        .map(|(i, m)| {
+            let rest = &html[i + m.len()..];
+            unescape(&rest[..rest.find('"').unwrap()])
+        })
+        .collect()
+}
+
+#[test]
+fn repository_links() {
+    let repo = "https://github.com/OWNER/pqready-tracker";
+    let links = hrefs(&fs::read_to_string(build("repo").join("index.html")).unwrap());
+    for target in [
+        repo.to_string(),
+        format!("{repo}/blob/HEAD/LICENSE-APACHE"),
+        format!("{repo}/blob/HEAD/LICENSE-CC"),
+        format!("{repo}/tree/HEAD/data/2026-12-01"),
+    ] {
+        assert!(links.contains(&target), "no link to {target}");
+    }
+
+    // Built without the repository: nothing links into it.
+    let out = scratch("no-repo");
+    let config = Config {
+        tracker_repo: None,
+        ..config()
+    };
+    site::build(&manifest().join("tests/fixtures/data"), &out, &config).unwrap();
+    let links_without = hrefs(&fs::read_to_string(out.join("index.html")).unwrap());
+    assert!(links_without.iter().all(|l| !l.starts_with(repo)));
 }

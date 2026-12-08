@@ -10,6 +10,7 @@
 <summary>Snapshot data</summary>
 <ul>
 {% for d in downloads %}<li><a href="{{ root }}{{ d.href }}">{{ d.name }}</a></li>{% endfor %}
+{% if tracker %}<li><a href="{{ tracker.data_href }}">All files for this snapshot on GitHub</a></li>{% endif %}
 </ul>
 </details>
 {% endif %}

@@ -30,11 +30,9 @@ jobs:
       - name: Test the builder
         run: cargo test --manifest-path builder/Cargo.toml --locked
       - name: Build the site
-        # PQREADY_REPO (a repository variable, optional) links each snapshot's pqready commit.
         run: >
           cargo run --release --locked --manifest-path builder/Cargo.toml --
           build --data data --out public
-          ${{ vars.PQREADY_REPO && format('--pqready-repo {0}', vars.PQREADY_REPO) || '' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

@@ -23,9 +23,6 @@ enum Cmd {
         templates: PathBuf,
         #[arg(long = "static", default_value = concat!(env!("CARGO_MANIFEST_DIR"), "/static"))]
         static_dir: PathBuf,
-        /// Base URL of the pqready repository, to link each snapshot's commit.
-        #[arg(long)]
-        pqready_repo: Option<String>,
     },
 }
 
@@ -36,7 +33,6 @@ fn main() -> Result<()> {
             out,
             templates,
             static_dir,
-            pqready_repo,
         } => {
             let report = site::build(
                 &data,
@@ -44,7 +40,10 @@ fn main() -> Result<()> {
                 &site::Config {
                     templates,
                     static_dir,
-                    pqready_repo,
+                    pqready_repo: Some(pqready_schema::REPOSITORY.to_string())
+                        .filter(|r| !r.is_empty()),
+                    tracker_repo: Some(env!("CARGO_PKG_REPOSITORY").to_string())
+                        .filter(|r| !r.is_empty()),
                 },
             )?;
             eprintln!("wrote {} files to {}", report.files.len(), out.display());
