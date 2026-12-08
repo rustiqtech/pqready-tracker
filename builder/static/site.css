@@ -118,6 +118,13 @@ tbody th { font-weight: 400; }
 
 .table-scroll { overflow-x: auto; }
 .programs { min-width: 860px; }
+.programs tr[hidden] { display: none; }
+.more { margin-top: 12px; font-size: 14px; }
+.filter { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 12px; font-size: 14px; }
+.filter label { display: flex; align-items: center; gap: 8px; }
+.filter input, .filter select { min-height: 36px; padding: 0 10px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.filter input { width: min(320px, 70vw); }
+.filter[hidden] { display: none; }
 .programs .id { font-size: 11.5px; color: var(--muted); }
 
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #4A4D53; }

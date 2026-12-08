@@ -81,7 +81,7 @@ fn nav(root: &str, current: &str) -> Vec<NavItem> {
     };
     vec![
         item("Overview", Some("index.html")),
-        item("Programs", None),
+        item("Programs", Some("programs.html")),
         item("Authorities", None),
         item("Post-quantum", None),
         item("Method", None),
@@ -145,6 +145,16 @@ impl Repo {
             href,
         }
     }
+}
+
+#[derive(Debug, Serialize)]
+struct ProgramsPage {
+    root: &'static str,
+    nav: Vec<NavItem>,
+    meta: Meta,
+    commit_href: Option<String>,
+    tracker: Option<Repo>,
+    programs: Vec<ProgramSummary>,
 }
 
 /// What a build wrote, relative to the output directory.
@@ -231,20 +241,39 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         .collect();
     let trend_points = aggregate::trend(&snapshots);
     let all_programs = aggregate::program_summaries(latest);
+    let commit_href = config.pqready_repo.as_ref().map(|r| {
+        format!(
+            "{}/tree/{}",
+            r.trim_end_matches('/'),
+            latest.meta.pqready_commit
+        )
+    });
+    let tracker = || {
+        config
+            .tracker_repo
+            .as_deref()
+            .map(|r| Repo::new(r, &latest.meta.date))
+    };
+
+    let page = ProgramsPage {
+        root: "",
+        nav: nav("", "Programs"),
+        meta: latest.meta.clone(),
+        commit_href: commit_href.clone(),
+        tracker: tracker(),
+        programs: all_programs.clone(),
+    };
+    let html = env
+        .get_template("programs.html")?
+        .render(minijinja::value::Serde(&page))
+        .context("rendering programs.html")?;
+    report.write(out, "programs.html", html.as_bytes())?;
+
     let page = IndexPage {
         root: "",
         nav: nav("", "Overview"),
-        commit_href: config.pqready_repo.as_ref().map(|r| {
-            format!(
-                "{}/tree/{}",
-                r.trim_end_matches('/'),
-                latest.meta.pqready_commit
-            )
-        }),
-        tracker: config
-            .tracker_repo
-            .as_deref()
-            .map(|r| Repo::new(r, &latest.meta.date)),
+        commit_href,
+        tracker: tracker(),
         meta: latest.meta.clone(),
         headline,
         primitives,

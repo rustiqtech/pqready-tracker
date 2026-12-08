@@ -1,5 +1,7 @@
 # Solana PQ Readiness Tracker
 
+[![publish](https://github.com/rustiqtech/pqready-tracker/actions/workflows/publish.yml/badge.svg)](https://github.com/rustiqtech/pqready-tracker/actions/workflows/publish.yml)
+
 Snapshots of [pqready](https://github.com/rustiqtech/pqready) scans and the static site built from them.
 
 ## Layout

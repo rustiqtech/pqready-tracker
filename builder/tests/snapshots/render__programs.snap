@@ -1,0 +1,142 @@
+---
+source: tests/render.rs
+expression: html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programs · Solana PQ Readiness Tracker</title>
+<link rel="stylesheet" href="static/site.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="page">
+<nav class="site-nav" aria-label="Site">
+<a class="brand" href="index.html">pqready</a>
+<ul>
+
+<li><a href="index.html">Overview</a></li>
+
+<li><a href="programs.html" aria-current="page">Programs</a></li>
+
+<li><span class="pending">Authorities</span></li>
+
+<li><span class="pending">Post-quantum</span></li>
+
+<li><span class="pending">Method</span></li>
+
+<li><span class="pending">Changelog</span></li>
+
+</ul>
+
+<a class="repo" href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker" aria-label="Source and data on GitHub" title="Source and data on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a>
+
+</nav>
+<main>
+
+<header class="page-head">
+<div>
+<h1>Programs</h1>
+<p class="lead">Every program with confirmed or review quantum-vulnerable evidence, or a confirmed post-quantum implementation · snapshot 2026-12-01</p>
+</div>
+</header>
+
+<section class="panel">
+<form id="filter" class="filter" role="search" hidden>
+<label>Search <input type="search" name="q" placeholder="Name, program ID or primitive" autocomplete="off"></label>
+<label>Show <select name="evidence">
+<option value="all">All</option>
+<option value="confirmed">Confirmed vulnerable</option>
+<option value="review">Review</option>
+<option value="pq">Post-quantum</option>
+</select></label>
+</form>
+<p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing <span id="shown">8</span> of 8 · names are the programs' own, from their security.txt or IDL</p>
+<div class="table-scroll">
+<table class="programs">
+<thead><tr><th scope="col">Program</th><th scope="col">Primitives</th><th scope="col">Confidence</th><th scope="col">PQ</th><th scope="col">Upgrade authority</th></tr></thead>
+<tbody>
+
+<tr data-kind="confirmed" data-search="alpha p01 alt_bn128">
+<td>Alpha <span class="muted source">(security.txt)</span><div class="id"><code>P01</code></div></td>
+<td><code>alt_bn128</code></td>
+<td>Confirmed</td>
+<td><span class="muted">—</span></td>
+<td>PDA</td>
+</tr>
+
+<tr data-kind="confirmed" data-search="bravo p02 secp256k1_recover">
+<td>Bravo <span class="muted source">(security.txt)</span><div class="id"><code>P02</code></div></td>
+<td><code>secp256k1_recover</code></td>
+<td>Confirmed</td>
+<td><span class="muted">—</span></td>
+<td>Single key</td>
+</tr>
+
+<tr data-kind="confirmed" data-search="charlie p03 ed25519 precompile">
+<td>Charlie <span class="muted source">(security.txt)</span><div class="id"><code>P03</code></div></td>
+<td><code>Ed25519 precompile</code></td>
+<td>Confirmed</td>
+<td><span class="muted">—</span></td>
+<td><strong class="warn">None (immutable)</strong></td>
+</tr>
+
+<tr data-kind="confirmed pq" data-search="p04 secp256r1 precompile">
+<td><code>P04</code></td>
+<td><code>secp256r1 precompile</code></td>
+<td>Confirmed</td>
+<td><span class="tag tag-pq">ML-DSA</span> </td>
+<td>Single key</td>
+</tr>
+
+<tr data-kind="confirmed" data-search="p10 curve syscalls">
+<td><code>P10</code></td>
+<td><code>curve syscalls</code></td>
+<td>Confirmed</td>
+<td><span class="muted">—</span></td>
+<td><span class="muted">Not profiled</span></td>
+</tr>
+
+<tr data-kind="review" data-search="echo p05 ed25519 precompile">
+<td>Echo <span class="muted source">(security.txt)</span><div class="id"><code>P05</code></div></td>
+<td><code>Ed25519 precompile</code></td>
+<td>Review</td>
+<td><span class="muted">—</span></td>
+<td>Single key</td>
+</tr>
+
+<tr data-kind="pq" data-search="foxtrot p06">
+<td>Foxtrot <span class="muted source">(security.txt)</span><div class="id"><code>P06</code></div></td>
+<td><span class="muted">—</span></td>
+<td><span class="muted">—</span></td>
+<td><span class="tag tag-pq">ML-KEM</span> </td>
+<td>PDA</td>
+</tr>
+
+<tr data-kind="pq" data-search="p08">
+<td><code>P08</code></td>
+<td><span class="muted">—</span></td>
+<td><span class="muted">—</span></td>
+<td><span class="tag tag-pq">WINTERNITZ</span> </td>
+<td><strong class="warn">None (immutable)</strong></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</section>
+<script src="static/programs.js" defer></script>
+
+</main>
+<footer class="site-footer">
+<p>Snapshot 2026-12-01 · pqready <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready&#x2f;tree&#x2f;bbbb222"><code>bbbb222</code></a> · slot 433,000,000</p>
+<p>Exposure, not exploitability: nothing listed here is attackable today.</p>
+
+<p>Source and data: <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker">OWNER&#x2f;pqready-tracker</a> · code <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker/blob/HEAD/LICENSE-APACHE">Apache-2.0</a> · data <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker/blob/HEAD/LICENSE-CC">CC BY 4.0</a></p>
+
+</footer>
+</div>
+</body>
+</html>

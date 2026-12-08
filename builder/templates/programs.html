@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Programs · Solana PQ Readiness Tracker{% endblock %}
+{% block content %}
+<header class="page-head">
+<div>
+<h1>Programs</h1>
+<p class="lead">Every program with confirmed or review quantum-vulnerable evidence, or a confirmed post-quantum implementation · snapshot {{ meta.date }}</p>
+</div>
+</header>
+
+<section class="panel">
+<form id="filter" class="filter" role="search" hidden>
+<label>Search <input type="search" name="q" placeholder="Name, program ID or primitive" autocomplete="off"></label>
+<label>Show <select name="evidence">
+<option value="all">All</option>
+<option value="confirmed">Confirmed vulnerable</option>
+<option value="review">Review</option>
+<option value="pq">Post-quantum</option>
+</select></label>
+</form>
+<p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing <span id="shown">{{ programs | length | thousands }}</span> of {{ programs | length | thousands }} · names are the programs' own, from their security.txt or IDL</p>
+{% include "_programs.html" %}
+</section>
+<script src="{{ root }}static/programs.js" defer></script>
+{% endblock %}

@@ -114,21 +114,9 @@
 <section class="panel">
 <h2>Programs</h2>
 <p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing {{ programs | length }} of {{ programs_total | thousands }} · names are the programs' own, from their security.txt or IDL</p>
-<div class="table-scroll">
-<table class="programs">
-<thead><tr><th scope="col">Program</th><th scope="col">Primitives</th><th scope="col">Confidence</th><th scope="col">PQ</th><th scope="col">Upgrade authority</th></tr></thead>
-<tbody>
-{% for p in programs %}
-<tr>
-<td>{% if p.name %}{{ p.name }} <span class="muted source">({{ p.name_source }})</span><div class="id"><code>{{ p.id }}</code></div>{% else %}<code>{{ p.id }}</code>{% endif %}</td>
-<td>{% for prim in p.primitives %}<code>{{ prim }}</code>{% if not loop.last %}, {% endif %}{% else %}<span class="muted">—</span>{% endfor %}</td>
-<td>{% if p.vulnerable is none %}<span class="muted">—</span>{% else %}{{ p.vulnerable | title }}{% endif %}</td>
-<td>{% for s in p.pq %}<span class="tag tag-pq">{{ s | upper }}</span> {% else %}<span class="muted">—</span>{% endfor %}</td>
-<td>{% if p.authority == "key" %}Single key{% elif p.authority == "pda" %}PDA{% elif p.authority == "immutable" %}<strong class="warn">None (immutable)</strong>{% else %}<span class="muted">Not profiled</span>{% endif %}</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
+{% include "_programs.html" %}
+{%- if programs_total > programs | length %}
+<p class="more"><a href="{{ root }}programs.html">All {{ programs_total | thousands }} programs</a></p>
+{% endif %}
 </section>
 {% endblock %}

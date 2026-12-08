@@ -1,6 +1,7 @@
-//! The built site, from the fixture snapshots: the rendered overview (as a
-//! golden file), determinism, internal links, and template strictness.
+//! The built site, from the fixture snapshots: the rendered overview and programs pages (as golden
+//! files), determinism, internal links, and template strictness.
 
+use pqready_tracker_builder::aggregate;
 use pqready_tracker_builder::site::{self, Config};
 use std::collections::BTreeSet;
 use std::fs;
@@ -271,4 +272,23 @@ fn repository_links() {
     site::build(&manifest().join("tests/fixtures/data"), &out, &config).unwrap();
     let links_without = hrefs(&fs::read_to_string(out.join("index.html")).unwrap());
     assert!(links_without.iter().all(|l| !l.starts_with(repo)));
+}
+
+#[test]
+fn programs_page() {
+    let out = build("programs");
+    let html = fs::read_to_string(out.join("programs.html")).unwrap();
+    insta::assert_snapshot!("programs", html);
+
+    // One row per program the summaries list, not just the overview's first few.
+    let snapshots = site::load_snapshots(&manifest().join("tests/fixtures/data")).unwrap();
+    let programs = aggregate::program_summaries(snapshots.last().unwrap());
+    assert_eq!(html.matches("<tr data-kind=").count(), programs.len());
+    for p in &programs {
+        assert!(
+            html.contains(&format!("<code>{}</code>", p.id)),
+            "{} missing",
+            p.id
+        );
+    }
 }

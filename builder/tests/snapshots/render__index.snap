@@ -9,6 +9,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solana PQ Readiness Tracker</title>
 <link rel="stylesheet" href="static/site.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="page">
@@ -18,7 +19,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 
 <li><a href="index.html" aria-current="page">Overview</a></li>
 
-<li><span class="pending">Programs</span></li>
+<li><a href="programs.html">Programs</a></li>
 
 <li><span class="pending">Authorities</span></li>
 
@@ -188,7 +189,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <thead><tr><th scope="col">Program</th><th scope="col">Primitives</th><th scope="col">Confidence</th><th scope="col">PQ</th><th scope="col">Upgrade authority</th></tr></thead>
 <tbody>
 
-<tr>
+<tr data-kind="confirmed" data-search="alpha p01 alt_bn128">
 <td>Alpha <span class="muted source">(security.txt)</span><div class="id"><code>P01</code></div></td>
 <td><code>alt_bn128</code></td>
 <td>Confirmed</td>
@@ -196,7 +197,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <td>PDA</td>
 </tr>
 
-<tr>
+<tr data-kind="confirmed" data-search="bravo p02 secp256k1_recover">
 <td>Bravo <span class="muted source">(security.txt)</span><div class="id"><code>P02</code></div></td>
 <td><code>secp256k1_recover</code></td>
 <td>Confirmed</td>
@@ -204,7 +205,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <td>Single key</td>
 </tr>
 
-<tr>
+<tr data-kind="confirmed" data-search="charlie p03 ed25519 precompile">
 <td>Charlie <span class="muted source">(security.txt)</span><div class="id"><code>P03</code></div></td>
 <td><code>Ed25519 precompile</code></td>
 <td>Confirmed</td>
@@ -212,7 +213,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <td><strong class="warn">None (immutable)</strong></td>
 </tr>
 
-<tr>
+<tr data-kind="confirmed pq" data-search="p04 secp256r1 precompile">
 <td><code>P04</code></td>
 <td><code>secp256r1 precompile</code></td>
 <td>Confirmed</td>
@@ -220,7 +221,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <td>Single key</td>
 </tr>
 
-<tr>
+<tr data-kind="confirmed" data-search="p10 curve syscalls">
 <td><code>P10</code></td>
 <td><code>curve syscalls</code></td>
 <td>Confirmed</td>
@@ -228,7 +229,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <td><span class="muted">Not profiled</span></td>
 </tr>
 
-<tr>
+<tr data-kind="review" data-search="echo p05 ed25519 precompile">
 <td>Echo <span class="muted source">(security.txt)</span><div class="id"><code>P05</code></div></td>
 <td><code>Ed25519 precompile</code></td>
 <td>Review</td>
@@ -236,7 +237,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <td>Single key</td>
 </tr>
 
-<tr>
+<tr data-kind="pq" data-search="foxtrot p06">
 <td>Foxtrot <span class="muted source">(security.txt)</span><div class="id"><code>P06</code></div></td>
 <td><span class="muted">—</span></td>
 <td><span class="muted">—</span></td>
@@ -244,7 +245,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <td>PDA</td>
 </tr>
 
-<tr>
+<tr data-kind="pq" data-search="p08">
 <td><code>P08</code></td>
 <td><span class="muted">—</span></td>
 <td><span class="muted">—</span></td>
