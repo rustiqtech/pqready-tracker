@@ -283,7 +283,7 @@ fn programs_page() {
     // One row per program the summaries list, not just the overview's first few.
     let snapshots = site::load_snapshots(&manifest().join("tests/fixtures/data")).unwrap();
     let programs = aggregate::program_summaries(snapshots.last().unwrap());
-    assert_eq!(html.matches("<tr data-kind=").count(), programs.len());
+    assert_eq!(html.matches("<tr data-vulnerable=").count(), programs.len());
     for p in &programs {
         assert!(
             html.contains(&format!("<code>{}</code>", p.id)),

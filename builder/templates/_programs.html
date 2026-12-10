@@ -1,15 +1,18 @@
-{#- The programs table: `programs`, one row each; the overview shows the first few, the
-    programs page all of them. -#}
+{#- The programs table: `programs`, one row each; the overview shows the first few, the programs
+    page all of them. -#}
+{%- macro badge(b, kind) -%}
+<span class="ev ev-{{ kind }}{% if b.confidence == "review" %} review{% endif %}">{{ b.label }}{% if b.confidence == "review" %}<span class="visually-hidden"> (review)</span>{% endif %}</span>
+{%- endmacro -%}
+<p class="sub legend">Evidence: <span class="ev ev-key">confirmed</span> <span class="ev ev-key review">review</span></p>
 <div class="table-scroll">
 <table class="programs">
-<thead><tr><th scope="col">Program</th><th scope="col">Vulnerable primitives</th><th scope="col">Vulnerable evidence</th><th scope="col">Post-quantum (confirmed)</th><th scope="col">Upgrade authority</th></tr></thead>
+<thead><tr><th scope="col">Program</th><th scope="col">Quantum-vulnerable</th><th scope="col">Post-quantum</th><th scope="col">Upgrade authority</th></tr></thead>
 <tbody>
 {% for p in programs %}
-<tr data-kind="{{ ([p.vulnerable] + (["pq"] if p.pq else [])) | select | join(" ") }}" data-search="{{ ([p.name, p.id] + p.primitives) | select | join(" ") | lower }}">
+<tr data-vulnerable="{{ p.primitives | map(attribute="confidence") | unique | join(" ") }}" data-pq="{{ p.pq | map(attribute="confidence") | unique | join(" ") }}" data-search="{{ ([p.name, p.id] + (p.primitives + p.pq) | map(attribute="label") | list) | select | join(" ") | lower }}">
 <td>{% if p.name %}{{ p.name }} <span class="muted source">({{ p.name_source }})</span><div class="id"><code>{{ p.id }}</code></div>{% else %}<code>{{ p.id }}</code>{% endif %}</td>
-<td>{% for prim in p.primitives %}<code>{{ prim }}</code>{% if not loop.last %}, {% endif %}{% else %}<span class="muted">—</span>{% endfor %}</td>
-<td>{% if p.vulnerable is none %}<span class="muted">None found</span>{% else %}{{ p.vulnerable | title }}{% endif %}</td>
-<td>{% for s in p.pq %}<span class="tag tag-pq">{{ s | upper }}</span> {% else %}<span class="muted">—</span>{% endfor %}</td>
+<td>{% for b in p.primitives %}{{ badge(b, "v") }} {% else %}<span class="muted">—</span>{% endfor %}</td>
+<td>{% for b in p.pq %}{{ badge(b, "pq") }} {% else %}<span class="muted">—</span>{% endfor %}</td>
 <td>{% if p.authority == "key" %}Single key{% elif p.authority == "pda" %}PDA{% elif p.authority == "immutable" %}<strong class="warn">None (immutable)</strong>{% else %}<span class="muted">Not profiled</span>{% endif %}</td>
 </tr>
 {% endfor %}

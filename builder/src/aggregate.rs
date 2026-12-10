@@ -4,7 +4,7 @@
 use crate::model::{Program, Snapshot};
 use pqready_schema::{Class, Confidence, PqKind, VulnerableKind};
 use serde::Serialize;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 /// The overview's headline counts. All counts are programs.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -79,6 +79,60 @@ pub fn primitive(kind: VulnerableKind, name: &str) -> Option<&'static str> {
         (VulnerableKind::PrecompileRef, "zk_elgamal_proof_program") => "ZK ElGamal program",
         _ => return None,
     })
+}
+
+/// A primitive or post-quantum scheme, at the strongest confidence of its rows.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Badge {
+    pub label: String,
+    pub confidence: Confidence,
+}
+
+/// One badge per label, at the strongest confidence among its rows; Weak rows don't
+/// count. Confirmed badges first, then review, each by label.
+fn badges(rows: impl IntoIterator<Item = (String, Confidence)>) -> Vec<Badge> {
+    let mut best: BTreeMap<String, Confidence> = BTreeMap::new();
+    for (label, c) in rows.into_iter().filter(|&(_, c)| c != Confidence::Weak) {
+        best.entry(label)
+            .and_modify(|b| *b = (*b).min(c))
+            .or_insert(c);
+    }
+    let mut out: Vec<Badge> = best
+        .into_iter()
+        .map(|(label, confidence)| Badge { label, confidence })
+        .collect();
+    out.sort_by_key(|b| b.confidence);
+    out
+}
+
+/// The program's quantum-vulnerable primitives. A name `primitive` doesn't know is shown
+/// as pqready wrote it.
+pub fn vulnerable_badges(p: &Program) -> Vec<Badge> {
+    badges(
+        p.vulnerable_rows
+            .iter()
+            .filter(|r| r.class == Class::QuantumVulnerable)
+            .map(|r| {
+                let label =
+                    primitive(r.kind, &r.name).map_or_else(|| r.name.clone(), str::to_string);
+                (label, r.confidence)
+            }),
+    )
+}
+
+/// The program's post-quantum schemes. A scheme `pq_scheme` doesn't know is shown as
+/// pqready wrote it.
+pub fn pq_badges(p: &Program) -> Vec<Badge> {
+    badges(
+        p.pq_rows
+            .iter()
+            .filter(|r| r.class == Class::PqImplementation)
+            .map(|r| {
+                let label =
+                    pq_scheme(r.kind, &r.scheme).map_or_else(|| r.scheme.clone(), str::to_string);
+                (label, r.confidence)
+            }),
+    )
 }
 
 /// Each primitive a program uses, with the strongest confidence of its rows.
@@ -263,33 +317,23 @@ pub struct ProgramSummary {
     pub name: String,
     /// "security.txt" or "IDL"; empty when there is no name.
     pub name_source: &'static str,
-    pub primitives: Vec<&'static str>,
-    pub vulnerable: Option<Confidence>,
-    pub pq: Vec<&'static str>,
+    pub primitives: Vec<Badge>,
+    pub pq: Vec<Badge>,
     pub authority: String,
 }
 
-/// Programs with confirmed or review vulnerable evidence, or confirmed PQ:
-/// confirmed vulnerable first, then review, then PQ only; within each, named
-/// programs by name, then the rest by ID.
+/// Programs with confirmed or review evidence.
 pub fn program_summaries(s: &Snapshot) -> Vec<ProgramSummary> {
     let mut rows: Vec<ProgramSummary> = s
         .programs
         .values()
-        .filter(|p| {
-            matches!(
-                p.vulnerable,
-                Some(Confidence::Confirmed | Confidence::Review)
-            ) || is(p.post_quantum, Confidence::Confirmed)
-        })
-        .map(|p| {
-            let pq: BTreeSet<&'static str> = p
-                .pq_rows
-                .iter()
-                .filter(|r| r.confidence == Confidence::Confirmed)
-                .filter_map(|r| pq_scheme(r.kind, &r.scheme))
-                .collect();
-            ProgramSummary {
+        .filter_map(|p| {
+            let primitives = vulnerable_badges(p);
+            let pq = pq_badges(p);
+            if primitives.is_empty() && pq.is_empty() {
+                return None;
+            }
+            Some(ProgramSummary {
                 id: p.id.clone(),
                 name: p
                     .profile
@@ -301,19 +345,21 @@ pub fn program_summaries(s: &Snapshot) -> Vec<ProgramSummary> {
                     Some("anchor_idl_account" | "program_metadata") => "IDL",
                     _ => "",
                 },
-                primitives: program_primitives(p).into_keys().collect(),
-                vulnerable: p.vulnerable.filter(|c| *c != Confidence::Weak),
-                pq: pq.into_iter().collect(),
+                primitives,
+                pq,
                 authority: p.authority().to_string(),
-            }
+            })
         })
         .collect();
-    // None sorts after Some, so PQ-only programs come last.
+    // Badges come strongest first. PQ-only programs come last.
+    let level = |b: &[Badge]| b.first().map(|b| b.confidence);
     rows.sort_by(|a, b| {
         let key = |r: &ProgramSummary| {
+            let vulnerable = level(&r.primitives);
             (
-                r.vulnerable.is_none(),
-                r.vulnerable,
+                vulnerable.is_none(),
+                vulnerable,
+                vulnerable.is_none().then(|| level(&r.pq)),
                 r.name.is_empty(),
                 r.name.clone(),
                 r.id.clone(),

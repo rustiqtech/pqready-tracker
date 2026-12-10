@@ -15,6 +15,13 @@ fn latest() -> Snapshot {
     snapshots().pop().unwrap()
 }
 
+fn labels(badges: &[Badge]) -> Vec<(&str, Confidence)> {
+    badges
+        .iter()
+        .map(|b| (b.label.as_str(), b.confidence))
+        .collect()
+}
+
 #[test]
 fn snapshots_load_oldest_first() {
     let s = snapshots();
@@ -154,16 +161,20 @@ fn program_table_order_and_contents() {
         ("", ""),
         "no declared name: none is shown"
     );
-    assert_eq!(wallet.pq, ["ml-dsa"]);
+    assert_eq!(labels(&wallet.pq), [("ml-dsa", Confidence::Confirmed)]);
     assert_eq!(wallet.authority, "key");
     let claims = rows.iter().find(|r| r.id == "P05").unwrap();
-    assert_eq!(claims.vulnerable, Some(Confidence::Review));
+    assert_eq!(
+        labels(&claims.primitives),
+        [("Ed25519 precompile", Confidence::Review)]
+    );
     let chains = rows.iter().find(|r| r.id == "P08").unwrap();
-    assert_eq!(chains.pq, ["winternitz"]);
+    assert_eq!(labels(&chains.pq), [("winternitz", Confidence::Confirmed)]);
     let bravo = rows.iter().find(|r| r.id == "P02").unwrap();
-    assert!(
-        bravo.pq.is_empty(),
-        "PQ evidence under review is not a scheme tag"
+    assert_eq!(
+        labels(&bravo.pq),
+        [("winternitz", Confidence::Review)],
+        "then PQ only, confirmed before review"
     );
     assert!(
         rows.iter().all(|r| r.id != "P07" && r.id != "P09"),

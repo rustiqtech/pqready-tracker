@@ -61,6 +61,15 @@ main { display: flex; flex-direction: column; gap: 24px; }
 .tag-warn { background: var(--warn-bg); color: var(--warn-ink); }
 .tag-pq { background: var(--pq-bg); color: var(--pq-ink); font-weight: 500; }
 
+/* Evidence badges */
+.ev { display: inline-block; margin: 0 4px 4px 0; padding: 2px 9px; border: 1px solid transparent; border-radius: 999px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.ev.review { background: transparent; border: 1px dashed currentColor; }
+.ev-v { background: #E3ECFB; color: var(--accent-ink); }
+.ev-pq { background: var(--pq-bg); color: var(--pq-ink); text-transform: uppercase; letter-spacing: .02em; }
+.ev-key { background: var(--line-2); color: var(--ink-2); }
+.legend { margin-bottom: 4px; }
+.legend .ev { margin-bottom: 0; }
+
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .metric h2 { font-size: 13px; font-weight: 400; color: #4A4D53; }
