@@ -136,6 +136,9 @@ tbody th { font-weight: 400; }
 .filter[hidden] { display: none; }
 .programs .id { font-size: 11.5px; color: var(--muted); }
 
+a.addr { color: inherit; text-decoration-color: var(--line); text-underline-offset: 2px; }
+a.addr:hover { text-decoration-color: currentColor; }
+
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #4A4D53; }
 
 .bars th, .bars td { vertical-align: middle; }

@@ -32,7 +32,7 @@
 {#- Base58 addresses are URL-safe, so the links need no encoding. #}
 {% for a in authorities %}
 <tr data-kind="{{ a.kind }}" data-search="{{ a.address | lower }}">
-<td><code>{{ a.address }}</code></td>
+<td><a class="addr" href="{{ explorer }}{{ a.address }}"><code>{{ a.address }}</code></a></td>
 <td>{{ "Key" if a.kind == "key" else "PDA" }}</td>
 <td class="num"><a href="{{ root }}programs.html?q={{ a.address }}">{{ a.listed | thousands }}</a></td>
 <td class="num">{% if a.programs is none %}<span class="muted">—</span>{% else %}{{ a.programs | thousands }}{% endif %}</td>

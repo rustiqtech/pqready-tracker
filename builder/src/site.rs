@@ -49,8 +49,12 @@ pub fn environment(dir: &Path) -> Environment<'static> {
     env.set_loader(path_loader(dir));
     env.set_undefined_behavior(UndefinedBehavior::Strict);
     env.add_filter("thousands", thousands);
+    env.add_global("explorer", EXPLORER);
     env
 }
+
+/// Where program and authority addresses link: an explorer page for the address.
+pub const EXPLORER: &str = "https://solscan.io/account/";
 
 /// 25080 → "25,080".
 pub fn thousands(v: u64) -> String {

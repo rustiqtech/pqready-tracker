@@ -56,6 +56,11 @@ fn authorities_page() {
             "{} has no link to its programs",
             a.address
         );
+        assert!(
+            unescape(&html).contains(&format!(r#"href="{}{}""#, site::EXPLORER, a.address)),
+            "{} has no explorer link",
+            a.address
+        );
     }
 }
 
@@ -305,8 +310,8 @@ fn programs_page() {
     assert_eq!(html.matches("<tr data-authority=").count(), programs.len());
     for p in &programs {
         assert!(
-            html.contains(&format!("<code>{}</code>", p.id)),
-            "{} missing",
+            unescape(&html).contains(&format!(r#"href="{}{}""#, site::EXPLORER, p.id)),
+            "{} missing, or not linked to the explorer",
             p.id
         );
     }

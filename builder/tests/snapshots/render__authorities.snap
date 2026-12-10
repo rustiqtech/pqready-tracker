@@ -60,21 +60,21 @@ expression: html
 <tbody>
 
 <tr data-kind="key" data-search="auth02">
-<td><code>Auth02</code></td>
+<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth02"><code>Auth02</code></a></td>
 <td>Key</td>
 <td class="num"><a href="programs.html?q=Auth02">3</a></td>
 <td class="num">5</td>
 </tr>
 
 <tr data-kind="pda" data-search="auth01">
-<td><code>Auth01</code></td>
+<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth01"><code>Auth01</code></a></td>
 <td>PDA</td>
 <td class="num"><a href="programs.html?q=Auth01">1</a></td>
 <td class="num">1</td>
 </tr>
 
 <tr data-kind="pda" data-search="auth06">
-<td><code>Auth06</code></td>
+<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth06"><code>Auth06</code></a></td>
 <td>PDA</td>
 <td class="num"><a href="programs.html?q=Auth06">1</a></td>
 <td class="num"><span class="muted">—</span></td>

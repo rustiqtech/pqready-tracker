@@ -185,56 +185,56 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <tbody>
 
 <tr data-authority="pda" data-vulnerable="confirmed" data-pq="" data-search="alpha p01 auth01 alt_bn128">
-<td>Alpha <span class="muted source">(security.txt)</span><div class="id"><code>P01</code></div></td>
+<td>Alpha <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P01"><code>P01</code></a></div></td>
 <td><span class="ev ev-v">alt_bn128</span> </td>
 <td><span class="muted">—</span></td>
-<td>PDA<div class="id"><code>Auth01</code></div></td>
+<td>PDA<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth01"><code>Auth01</code></a></div></td>
 </tr>
 
 <tr data-authority="key" data-vulnerable="confirmed" data-pq="review" data-search="bravo p02 auth02 secp256k1_recover winternitz">
-<td>Bravo <span class="muted source">(security.txt)</span><div class="id"><code>P02</code></div></td>
+<td>Bravo <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P02"><code>P02</code></a></div></td>
 <td><span class="ev ev-v">secp256k1_recover</span> </td>
 <td><span class="ev ev-pq review">winternitz<span class="visually-hidden"> (review)</span></span> </td>
-<td>Key<div class="id"><code>Auth02</code></div></td>
+<td>Key<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth02"><code>Auth02</code></a></div></td>
 </tr>
 
 <tr data-authority="immutable" data-vulnerable="confirmed" data-pq="" data-search="charlie p03 ed25519 precompile">
-<td>Charlie <span class="muted source">(security.txt)</span><div class="id"><code>P03</code></div></td>
+<td>Charlie <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P03"><code>P03</code></a></div></td>
 <td><span class="ev ev-v">Ed25519 precompile</span> </td>
 <td><span class="muted">—</span></td>
 <td><strong class="warn">Immutable</strong></td>
 </tr>
 
 <tr data-authority="key" data-vulnerable="confirmed" data-pq="confirmed" data-search="p04 auth02 secp256r1 precompile ml-dsa">
-<td><code>P04</code></td>
+<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P04"><code>P04</code></a></td>
 <td><span class="ev ev-v">secp256r1 precompile</span> </td>
 <td><span class="ev ev-pq">ml-dsa</span> </td>
-<td>Key<div class="id"><code>Auth02</code></div></td>
+<td>Key<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth02"><code>Auth02</code></a></div></td>
 </tr>
 
 <tr data-authority="unknown" data-vulnerable="confirmed" data-pq="" data-search="p10 curve syscalls">
-<td><code>P10</code></td>
+<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P10"><code>P10</code></a></td>
 <td><span class="ev ev-v">curve syscalls</span> </td>
 <td><span class="muted">—</span></td>
 <td><span class="muted">Not profiled</span></td>
 </tr>
 
 <tr data-authority="key" data-vulnerable="review" data-pq="" data-search="echo p05 auth02 ed25519 precompile">
-<td>Echo <span class="muted source">(security.txt)</span><div class="id"><code>P05</code></div></td>
+<td>Echo <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P05"><code>P05</code></a></div></td>
 <td><span class="ev ev-v review">Ed25519 precompile<span class="visually-hidden"> (review)</span></span> </td>
 <td><span class="muted">—</span></td>
-<td>Key<div class="id"><code>Auth02</code></div></td>
+<td>Key<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth02"><code>Auth02</code></a></div></td>
 </tr>
 
 <tr data-authority="pda" data-vulnerable="" data-pq="confirmed" data-search="foxtrot p06 auth06 ml-kem">
-<td>Foxtrot <span class="muted source">(security.txt)</span><div class="id"><code>P06</code></div></td>
+<td>Foxtrot <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P06"><code>P06</code></a></div></td>
 <td><span class="muted">—</span></td>
 <td><span class="ev ev-pq">ml-kem</span> </td>
-<td>PDA<div class="id"><code>Auth06</code></div></td>
+<td>PDA<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth06"><code>Auth06</code></a></div></td>
 </tr>
 
 <tr data-authority="immutable" data-vulnerable="" data-pq="confirmed" data-search="p08 winternitz">
-<td><code>P08</code></td>
+<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P08"><code>P08</code></a></td>
 <td><span class="muted">—</span></td>
 <td><span class="ev ev-pq">winternitz</span> </td>
 <td><strong class="warn">Immutable</strong></td>
