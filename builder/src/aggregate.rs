@@ -320,6 +320,8 @@ pub struct ProgramSummary {
     pub primitives: Vec<Badge>,
     pub pq: Vec<Badge>,
     pub authority: String,
+    /// The upgrade authority's address; empty when immutable or not profiled.
+    pub upgrade_authority: String,
 }
 
 /// Programs with confirmed or review evidence.
@@ -348,6 +350,11 @@ pub fn program_summaries(s: &Snapshot) -> Vec<ProgramSummary> {
                 primitives,
                 pq,
                 authority: p.authority().to_string(),
+                upgrade_authority: p
+                    .profile
+                    .as_ref()
+                    .map(|r| r.upgrade_authority.clone())
+                    .unwrap_or_default(),
             })
         })
         .collect();
@@ -368,4 +375,74 @@ pub fn program_summaries(s: &Snapshot) -> Vec<ProgramSummary> {
         key(a).cmp(&key(b))
     });
     rows
+}
+
+/// One upgrade authority that controls listed programs.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct AuthoritySummary {
+    pub address: String,
+    /// "key" or "pda".
+    pub kind: String,
+    /// Its programs in [`program_summaries`].
+    pub listed: usize,
+    /// Every program it controls, listed or not; None when profile.csv leaves it blank.
+    pub programs: Option<usize>,
+}
+
+/// The upgrade authorities of the listed programs: most listed programs first, then
+/// single keys before PDAs, then by address.
+pub fn authority_summaries(s: &Snapshot) -> Vec<AuthoritySummary> {
+    let mut by_address: BTreeMap<String, AuthoritySummary> = BTreeMap::new();
+    for row in program_summaries(s) {
+        if !matches!(row.authority.as_str(), "key" | "pda") {
+            continue;
+        }
+        let programs = s.programs[&row.id]
+            .profile
+            .as_ref()
+            .and_then(|p| p.authority_programs);
+        by_address
+            .entry(row.upgrade_authority.clone())
+            .or_insert_with(|| AuthoritySummary {
+                address: row.upgrade_authority,
+                kind: row.authority,
+                listed: 0,
+                programs,
+            })
+            .listed += 1;
+    }
+    let mut out: Vec<AuthoritySummary> = by_address.into_values().collect();
+    out.sort_by(|a, b| {
+        let key = |r: &AuthoritySummary| (std::cmp::Reverse(r.listed), r.kind != "key");
+        key(a).cmp(&key(b)).then_with(|| a.address.cmp(&b.address))
+    });
+    out
+}
+
+/// Headline counts over [`authority_summaries`].
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct AuthorityCounts {
+    pub authorities: usize,
+    pub keys: usize,
+    pub key_programs: usize,
+    pub pdas: usize,
+    pub pda_programs: usize,
+    /// Single keys that control more than one listed program, and those programs.
+    pub shared_keys: usize,
+    pub shared_key_programs: usize,
+}
+
+pub fn authority_counts(authorities: &[AuthoritySummary]) -> AuthorityCounts {
+    let keys = || authorities.iter().filter(|a| a.kind == "key");
+    let pdas = || authorities.iter().filter(|a| a.kind == "pda");
+    let shared = || keys().filter(|a| a.listed > 1);
+    AuthorityCounts {
+        authorities: authorities.len(),
+        keys: keys().count(),
+        key_programs: keys().map(|a| a.listed).sum(),
+        pdas: pdas().count(),
+        pda_programs: pdas().map(|a| a.listed).sum(),
+        shared_keys: shared().count(),
+        shared_key_programs: shared().map(|a| a.listed).sum(),
+    }
 }

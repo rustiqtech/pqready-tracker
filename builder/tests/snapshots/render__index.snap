@@ -21,13 +21,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 
 <li><a href="programs.html">Programs</a></li>
 
-<li><span class="pending">Authorities</span></li>
-
-<li><span class="pending">Post-quantum</span></li>
-
-<li><span class="pending">Method</span></li>
-
-<li><span class="pending">Changelog</span></li>
+<li><a href="authorities.html">Authorities</a></li>
 
 </ul>
 
@@ -186,64 +180,64 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <p class="sub">Confirmed vulnerable first, then review, then post-quantum only · showing 8 of 8 · names are the programs' own, from their security.txt or IDL</p>
 <p class="sub legend">Evidence: <span class="ev ev-key">confirmed</span> <span class="ev ev-key review">review</span></p>
 <div class="table-scroll">
-<table class="programs">
+<table class="programs filtered">
 <thead><tr><th scope="col">Program</th><th scope="col">Quantum-vulnerable</th><th scope="col">Post-quantum</th><th scope="col">Upgrade authority</th></tr></thead>
 <tbody>
 
-<tr data-vulnerable="confirmed" data-pq="" data-search="alpha p01 alt_bn128">
+<tr data-authority="pda" data-vulnerable="confirmed" data-pq="" data-search="alpha p01 auth01 alt_bn128">
 <td>Alpha <span class="muted source">(security.txt)</span><div class="id"><code>P01</code></div></td>
 <td><span class="ev ev-v">alt_bn128</span> </td>
 <td><span class="muted">—</span></td>
-<td>PDA</td>
+<td>PDA<div class="id"><code>Auth01</code></div></td>
 </tr>
 
-<tr data-vulnerable="confirmed" data-pq="review" data-search="bravo p02 secp256k1_recover winternitz">
+<tr data-authority="key" data-vulnerable="confirmed" data-pq="review" data-search="bravo p02 auth02 secp256k1_recover winternitz">
 <td>Bravo <span class="muted source">(security.txt)</span><div class="id"><code>P02</code></div></td>
 <td><span class="ev ev-v">secp256k1_recover</span> </td>
 <td><span class="ev ev-pq review">winternitz<span class="visually-hidden"> (review)</span></span> </td>
-<td>Single key</td>
+<td>Key<div class="id"><code>Auth02</code></div></td>
 </tr>
 
-<tr data-vulnerable="confirmed" data-pq="" data-search="charlie p03 ed25519 precompile">
+<tr data-authority="immutable" data-vulnerable="confirmed" data-pq="" data-search="charlie p03 ed25519 precompile">
 <td>Charlie <span class="muted source">(security.txt)</span><div class="id"><code>P03</code></div></td>
 <td><span class="ev ev-v">Ed25519 precompile</span> </td>
 <td><span class="muted">—</span></td>
-<td><strong class="warn">None (immutable)</strong></td>
+<td><strong class="warn">Immutable</strong></td>
 </tr>
 
-<tr data-vulnerable="confirmed" data-pq="confirmed" data-search="p04 secp256r1 precompile ml-dsa">
+<tr data-authority="key" data-vulnerable="confirmed" data-pq="confirmed" data-search="p04 auth02 secp256r1 precompile ml-dsa">
 <td><code>P04</code></td>
 <td><span class="ev ev-v">secp256r1 precompile</span> </td>
 <td><span class="ev ev-pq">ml-dsa</span> </td>
-<td>Single key</td>
+<td>Key<div class="id"><code>Auth02</code></div></td>
 </tr>
 
-<tr data-vulnerable="confirmed" data-pq="" data-search="p10 curve syscalls">
+<tr data-authority="unknown" data-vulnerable="confirmed" data-pq="" data-search="p10 curve syscalls">
 <td><code>P10</code></td>
 <td><span class="ev ev-v">curve syscalls</span> </td>
 <td><span class="muted">—</span></td>
 <td><span class="muted">Not profiled</span></td>
 </tr>
 
-<tr data-vulnerable="review" data-pq="" data-search="echo p05 ed25519 precompile">
+<tr data-authority="key" data-vulnerable="review" data-pq="" data-search="echo p05 auth02 ed25519 precompile">
 <td>Echo <span class="muted source">(security.txt)</span><div class="id"><code>P05</code></div></td>
 <td><span class="ev ev-v review">Ed25519 precompile<span class="visually-hidden"> (review)</span></span> </td>
 <td><span class="muted">—</span></td>
-<td>Single key</td>
+<td>Key<div class="id"><code>Auth02</code></div></td>
 </tr>
 
-<tr data-vulnerable="" data-pq="confirmed" data-search="foxtrot p06 ml-kem">
+<tr data-authority="pda" data-vulnerable="" data-pq="confirmed" data-search="foxtrot p06 auth06 ml-kem">
 <td>Foxtrot <span class="muted source">(security.txt)</span><div class="id"><code>P06</code></div></td>
 <td><span class="muted">—</span></td>
 <td><span class="ev ev-pq">ml-kem</span> </td>
-<td>PDA</td>
+<td>PDA<div class="id"><code>Auth06</code></div></td>
 </tr>
 
-<tr data-vulnerable="" data-pq="confirmed" data-search="p08 winternitz">
+<tr data-authority="immutable" data-vulnerable="" data-pq="confirmed" data-search="p08 winternitz">
 <td><code>P08</code></td>
 <td><span class="muted">—</span></td>
 <td><span class="ev ev-pq">winternitz</span> </td>
-<td><strong class="warn">None (immutable)</strong></td>
+<td><strong class="warn">Immutable</strong></td>
 </tr>
 
 </tbody>

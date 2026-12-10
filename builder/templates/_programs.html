@@ -5,15 +5,15 @@
 {%- endmacro -%}
 <p class="sub legend">Evidence: <span class="ev ev-key">confirmed</span> <span class="ev ev-key review">review</span></p>
 <div class="table-scroll">
-<table class="programs">
+<table class="programs filtered">
 <thead><tr><th scope="col">Program</th><th scope="col">Quantum-vulnerable</th><th scope="col">Post-quantum</th><th scope="col">Upgrade authority</th></tr></thead>
 <tbody>
 {% for p in programs %}
-<tr data-vulnerable="{{ p.primitives | map(attribute="confidence") | unique | join(" ") }}" data-pq="{{ p.pq | map(attribute="confidence") | unique | join(" ") }}" data-search="{{ ([p.name, p.id] + (p.primitives + p.pq) | map(attribute="label") | list) | select | join(" ") | lower }}">
+<tr data-authority="{{ p.authority }}" data-vulnerable="{{ p.primitives | map(attribute="confidence") | unique | join(" ") }}" data-pq="{{ p.pq | map(attribute="confidence") | unique | join(" ") }}" data-search="{{ ([p.name, p.id, p.upgrade_authority] + (p.primitives + p.pq) | map(attribute="label") | list) | select | join(" ") | lower }}">
 <td>{% if p.name %}{{ p.name }} <span class="muted source">({{ p.name_source }})</span><div class="id"><code>{{ p.id }}</code></div>{% else %}<code>{{ p.id }}</code>{% endif %}</td>
 <td>{% for b in p.primitives %}{{ badge(b, "v") }} {% else %}<span class="muted">—</span>{% endfor %}</td>
 <td>{% for b in p.pq %}{{ badge(b, "pq") }} {% else %}<span class="muted">—</span>{% endfor %}</td>
-<td>{% if p.authority == "key" %}Single key{% elif p.authority == "pda" %}PDA{% elif p.authority == "immutable" %}<strong class="warn">None (immutable)</strong>{% else %}<span class="muted">Not profiled</span>{% endif %}</td>
+<td>{% if p.authority in ["key", "pda"] %}{{ "Key" if p.authority == "key" else "PDA" }}<div class="id"><code>{{ p.upgrade_authority }}</code></div>{% elif p.authority == "immutable" %}<strong class="warn">Immutable</strong>{% else %}<span class="muted">Not profiled</span>{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>

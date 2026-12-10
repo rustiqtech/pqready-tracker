@@ -34,6 +34,7 @@ pub struct ProfileRow {
     pub crypto_roles: String,
     pub upgrade_authority: String,
     pub upgrade_authority_kind: String,
+    pub authority_programs: Option<usize>,
     /// Other pqready columns, by name.
     pub extra: BTreeMap<String, String>,
 }
@@ -120,6 +121,7 @@ fn read_profile(path: &Path) -> Result<Vec<ProfileRow>> {
             crypto_roles: take("crypto_roles"),
             upgrade_authority: take("upgrade_authority"),
             upgrade_authority_kind: take("upgrade_authority_kind"),
+            authority_programs: take("authority_programs").parse().ok(),
             extra: fields,
         });
     }

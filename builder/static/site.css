@@ -125,9 +125,9 @@ tbody th { font-weight: 400; }
 .stack-unknown { background: var(--unknown); }
 .keyed .swatch { width: 14px; height: 14px; border-radius: 3px; }
 
-.table-scroll { overflow-x: auto; }
+.table-scroll { position: relative; overflow-x: auto; }
 .programs { min-width: 860px; }
-.programs tr[hidden] { display: none; }
+.filtered tr[hidden] { display: none; }
 .more { margin-top: 12px; font-size: 14px; }
 .filter { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 12px; font-size: 14px; }
 .filter label { display: flex; align-items: center; gap: 8px; }
@@ -146,3 +146,5 @@ tbody th { font-weight: 400; }
   .page-head h1 { font-size: 26px; }
 }
 .programs .source { font-size: 12px; }
+.authorities { min-width: 560px; }
+.authorities code { font-size: 12.5px; }

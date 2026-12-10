@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Authorities · Solana PQ Readiness Tracker{% endblock %}
+{% block content %}
+<header class="page-head">
+<div>
+<h1>Authorities</h1>
+<p class="lead">The upgrade authorities of the listed programs: who can deploy a migration · snapshot {{ meta.date }}</p>
+</div>
+</header>
+
+<section class="metrics" aria-label="Authority counts">
+<div class="metric"><h2>Authorities</h2><p class="value">{{ counts.authorities | thousands }}</p><p class="note">controlling listed programs</p></div>
+<div class="metric"><h2>Single keys</h2><p class="value">{{ counts.keys | thousands }}</p><p class="note">controlling {{ counts.key_programs | thousands }} listed programs</p></div>
+<div class="metric"><h2>Keys with several programs</h2><p class="value">{{ counts.shared_keys | thousands }}</p><p class="note">controlling {{ counts.shared_key_programs | thousands }} listed programs between them</p></div>
+<div class="metric"><h2>PDAs</h2><p class="value">{{ counts.pdas | thousands }}</p><p class="note">controlling {{ counts.pda_programs | thousands }} listed programs; another program decides</p></div>
+</section>
+
+<section class="panel">
+<form id="filter" class="filter" role="search" hidden>
+<label>Search <input type="search" name="q" placeholder="Authority address" autocomplete="off"></label>
+<label>Kind <select name="kind">
+<option value="any">Any</option>
+<option value="key">Key</option>
+<option value="pda">PDA</option>
+</select></label>
+</form>
+<p class="sub">Most listed programs first · showing <span id="shown">{{ authorities | length | thousands }}</span> of {{ authorities | length | thousands }} · immutable and unprofiled programs have no authority here</p>
+<div class="table-scroll">
+<table class="authorities filtered">
+<thead><tr><th scope="col">Authority</th><th scope="col">Kind</th><th scope="col" class="num">Listed programs</th><th scope="col" class="num">All programs</th></tr></thead>
+<tbody>
+{#- Base58 addresses are URL-safe, so the links need no encoding. #}
+{% for a in authorities %}
+<tr data-kind="{{ a.kind }}" data-search="{{ a.address | lower }}">
+<td><code>{{ a.address }}</code></td>
+<td>{{ "Key" if a.kind == "key" else "PDA" }}</td>
+<td class="num"><a href="{{ root }}programs.html?q={{ a.address }}">{{ a.listed | thousands }}</a></td>
+<td class="num">{% if a.programs is none %}<span class="muted">—</span>{% else %}{{ a.programs | thousands }}{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+<script src="{{ root }}static/filter.js" defer></script>
+{% endblock %}

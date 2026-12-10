@@ -41,6 +41,25 @@ fn overview_page() {
 }
 
 #[test]
+fn authorities_page() {
+    let out = build("authorities");
+    let html = fs::read_to_string(out.join("authorities.html")).unwrap();
+    insta::assert_snapshot!("authorities", html);
+
+    // Each authority links to its own programs on the programs page.
+    let snapshots = site::load_snapshots(&manifest().join("tests/fixtures/data")).unwrap();
+    let authorities = aggregate::authority_summaries(snapshots.last().unwrap());
+    assert_eq!(html.matches("<tr data-kind=").count(), authorities.len());
+    for a in &authorities {
+        assert!(
+            html.contains(&format!(r#"href="programs.html?q={}""#, a.address)),
+            "{} has no link to its programs",
+            a.address
+        );
+    }
+}
+
+#[test]
 fn builds_are_identical() {
     let (a, b) = (build("det-a"), build("det-b"));
     let files = |d: &Path| -> Vec<(PathBuf, Vec<u8>)> {
@@ -98,7 +117,7 @@ fn internal_links_resolve() {
                 let path = page
                     .parent()
                     .unwrap()
-                    .join(target.split('#').next().unwrap());
+                    .join(target.split(['#', '?']).next().unwrap());
                 let path = if path.is_dir() {
                     path.join("index.html")
                 } else {
@@ -283,7 +302,7 @@ fn programs_page() {
     // One row per program the summaries list, not just the overview's first few.
     let snapshots = site::load_snapshots(&manifest().join("tests/fixtures/data")).unwrap();
     let programs = aggregate::program_summaries(snapshots.last().unwrap());
-    assert_eq!(html.matches("<tr data-vulnerable=").count(), programs.len());
+    assert_eq!(html.matches("<tr data-authority=").count(), programs.len());
     for p in &programs {
         assert!(
             html.contains(&format!("<code>{}</code>", p.id)),

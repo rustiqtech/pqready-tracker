@@ -181,3 +181,35 @@ fn program_table_order_and_contents() {
         "weak-only and clean programs are not listed"
     );
 }
+
+#[test]
+fn authorities_of_listed_programs() {
+    let got = authority_summaries(&latest());
+    let rows: Vec<(&str, &str, usize, Option<usize>)> = got
+        .iter()
+        .map(|a| (a.address.as_str(), a.kind.as_str(), a.listed, a.programs))
+        .collect();
+    // Auth02 is a key over P02, P04 and P05 (and two unlisted programs); P03 and P08
+    // are immutable and P10 is not profiled, so they have no authority here. Auth06
+    // leaves its total blank.
+    assert_eq!(
+        rows,
+        [
+            ("Auth02", "key", 3, Some(5)),
+            ("Auth01", "pda", 1, Some(1)),
+            ("Auth06", "pda", 1, None),
+        ]
+    );
+    assert_eq!(
+        authority_counts(&got),
+        AuthorityCounts {
+            authorities: 3,
+            keys: 1,
+            key_programs: 3,
+            pdas: 2,
+            pda_programs: 2,
+            shared_keys: 1,
+            shared_key_programs: 3,
+        }
+    );
+}

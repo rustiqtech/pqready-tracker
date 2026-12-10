@@ -82,10 +82,7 @@ fn nav(root: &str, current: &str) -> Vec<NavItem> {
     vec![
         item("Overview", Some("index.html")),
         item("Programs", Some("programs.html")),
-        item("Authorities", None),
-        item("Post-quantum", None),
-        item("Method", None),
-        item("Changelog", None),
+        item("Authorities", Some("authorities.html")),
     ]
 }
 
@@ -155,6 +152,17 @@ struct ProgramsPage {
     commit_href: Option<String>,
     tracker: Option<Repo>,
     programs: Vec<ProgramSummary>,
+}
+
+#[derive(Debug, Serialize)]
+struct AuthoritiesPage {
+    root: &'static str,
+    nav: Vec<NavItem>,
+    meta: Meta,
+    commit_href: Option<String>,
+    tracker: Option<Repo>,
+    counts: aggregate::AuthorityCounts,
+    authorities: Vec<aggregate::AuthoritySummary>,
 }
 
 /// What a build wrote, relative to the output directory.
@@ -268,6 +276,22 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         .render(minijinja::value::Serde(&page))
         .context("rendering programs.html")?;
     report.write(out, "programs.html", html.as_bytes())?;
+
+    let authorities = aggregate::authority_summaries(latest);
+    let page = AuthoritiesPage {
+        root: "",
+        nav: nav("", "Authorities"),
+        meta: latest.meta.clone(),
+        commit_href: commit_href.clone(),
+        tracker: tracker(),
+        counts: aggregate::authority_counts(&authorities),
+        authorities,
+    };
+    let html = env
+        .get_template("authorities.html")?
+        .render(minijinja::value::Serde(&page))
+        .context("rendering authorities.html")?;
+    report.write(out, "authorities.html", html.as_bytes())?;
 
     let page = IndexPage {
         root: "",

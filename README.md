@@ -26,8 +26,6 @@ cargo run --manifest-path builder/Cargo.toml -- build --data data --out public
 # open public/index.html
 ```
 
-`--pqready-repo <url>` links each snapshot's pqready commit.
-
 ## Testing
 
 ```sh
