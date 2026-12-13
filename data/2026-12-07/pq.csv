@@ -1429,6 +1429,7 @@ CTXDvMJvR5LDzxnR7DWdAjs3pDDAM8PdwFnBZjjWQczy,constant,falcon q,pq_implementation
 CUS3ZFhcYqAj95ZTbjYu1yMT8DLdAQo8kTYova4NJJtr,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 CUrr7CfTWRq96RZoHhsKvEmFerVUx9jpkg2mvhQyUEzK,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 CV2s8jsYhx9th8pyZ4pN7apLELAB42e5j4XqWhqTdWCm,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
+CV2s8jsYhx9th8pyZ4pN7apLELAB42e5j4XqWhqTdWCm,hash_chain,winternitz,pq_implementation,confirmed,sol_keccak256,0x1000306c8,,,,,11
 CVMSSc2XeCUuaqYXq7hVmxr2BK7kTATcrtWmM7CwMYGY,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 CW4T5cpmEWhXBNpByuTFvzmckH2UKNahFWHcE2h4r4D4,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 CXjgE7qSSrs35v2yKLABomUsHLdDdxMmcR7bM79F9VNM,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
