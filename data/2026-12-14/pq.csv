@@ -44,7 +44,6 @@ EoaE8kWvVcWVbkUGCkzPPSJnqrM14YcLQc3rjEDqWgW,constant,ml-kem q,pq_implementation,
 FG31JmkRmtCA8KSFc8oKizaLxX8DTH67L6qpaDzQs3q,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 FRMiX94PWHbndvySq8xyRx185GvPeggUeKaLmZgVdd4,constant,ml-kem qinv (2^16),pq_implementation,weak,,,,,,0xf301,1
 FxMxSuHfxMWGRGL2SV63CDnkKX3XthE4Ti7U5NPmWng,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,4
-FxMxSuHfxMWGRGL2SV63CDnkKX3XthE4Ti7U5NPmWng,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x17278,,,,,1
 G7uXioWanGa5hrT2NLKk23cifdQ1hc8BUhyNcrV4k3g,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 GPyxBr2tMgXy4wQ8gLQsVc7Y8aWGyBWr6e8iqtrNpKD,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 GuJGCgtLSYLHQa7uMWjGFXocGd1nBAbTv6HfpXUr6NM,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
@@ -236,7 +235,6 @@ ZEPHafbzipEd2vkoXTGerce6h6qfQLRB17apsZ7P5tk,constant,ml-kem qinv (2^16),pq_imple
 ZERo82aML4xjvq6ZW3fhpYBDFJSvSjp37ATceAyt2y1,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 ZETAxsqBRek56DhiGXrn75yj2NHU3aYUnxvHXpkf3aD,constant,ml-kem qinv (2^16),pq_implementation,weak,,,,,,0xf301,1
 ZNXsqwVxaSuUPAeHk8GrQxXWzN5kKZB6pDer91U4Fxo,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
-ZPLowzr41tCGkoRXuzEx4Ts98Jjrbfe9rtv7gqdgGkH,hash_chain,winternitz,pq_implementation,review,sol_sha256,0x19de0,,,,,1
 ZPcdjtd77NqUBN3HFTxwDzfmzT3DCRv9bxBrnUxqR32,constant,falcon q,pq_implementation,weak,,,,,,0x3001,2
 ZYNKopsYjG6gaGqdwz8HLAgvCAEFwCET56kRQKkjxfc,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 ZgzEXD5ivewnKRsvkKgJYJrwbYTqVzUZ8WvpFBUeHVL,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
@@ -515,7 +513,6 @@ zoneuqdwPKk6VpmJf3CMZq5AaLHxCatTXKLVo7geBdh,constant,ml-kem q,pq_implementation,
 2VXpSfNH5i3fP9gbvZWCfHSDjRcV13evGXyPEkQfXF2q,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 2ViavcYw1Yy43yAcpdwm85DWBut4jYykmdD4QgzKzk2H,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 2WGUbcJtjwZudhXSgCUCaEhLQJLqnBZkBPK41wAq2tHw,constant,ml-kem qinv (2^16),pq_implementation,weak,,,,,,0xf301,1
-2WXe7PjkTYuebFxVESm5GASzPf8tJ5rFcTZeXfwBnsau,hash_chain,winternitz,pq_implementation,review,sol_sha256,0xc3d8,,,,,1
 2X87d3AxMwijWSXvEQLFkEDEiJfrkhnM3i8Wp6DBMwmK,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 2XioLbgiTL8LmvDkvUecZYposuRuAN22c5PLLjtnBEos,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 2XphWsvbiVL34S9q4ppQSWtZm9gMiUfXXm2aPq1ZcHQW,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
@@ -552,7 +549,6 @@ zoneuqdwPKk6VpmJf3CMZq5AaLHxCatTXKLVo7geBdh,constant,ml-kem q,pq_implementation,
 2qN5iimoMKLa2AEGfrao8M48k9uCNi4UYgbYzahyx11v,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 2r87Z4cGEZPDVSZ4rwYWakD2BFqMsixvnVp1Hs3z6FM3,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 2uNHeSLiNn6dLLtiGrpCd8UZKBfV36kap57eg9kV39Fj,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
-2uUbvYHqBH1HDVzABGPcqrjHodoBVcNkq6Nrv6MABaiv,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x100024a58,,,,,1
 2vBasrwcvbCzQsPsWpXYm1RQUTCcaNgfukx54AeaF246,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 2vVmBsCrg5UoV8wbG7pv6ktyrZHgCv4Ke936Az2Y1K4K,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 2vc989kfDa6G2ZCs4UB9DiKSxbsafhPv6ox9LWmruUB6,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
@@ -656,7 +652,6 @@ zoneuqdwPKk6VpmJf3CMZq5AaLHxCatTXKLVo7geBdh,constant,ml-kem q,pq_implementation,
 3r5gv13FwVHwhSToBmPzowfPnFCG8x8MRb5zJWAQoYAC,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 3rSQn57nTEnpSE8Jgs4gQBboYx2athQdFp24iPZ98NC9,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 3tXwMhnXK5a6B65uNGF1oQddbHgUVeaV5Ywd3PYLYXNa,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
-3vaisnqqw2TJWiXfKmTZUvUH4FALk59czcHL33ZGLp9Y,hash_chain,winternitz,pq_implementation,confirmed,sol_sha256,0x100002148,,,,,1
 3vshVhpvEzBPfU58aDQBcgY7ZYMJy612L576gkoYdZJG,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 3vyr9DRfMZb2KvUQdnps7YG3PY38XdguLBQaJ2DFkSxk,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 3wqCkAuHELBhw7Tv3BcuN6zo3maWZRugmLkL1qK5kAui,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
@@ -773,7 +768,6 @@ zoneuqdwPKk6VpmJf3CMZq5AaLHxCatTXKLVo7geBdh,constant,ml-kem q,pq_implementation,
 5MEJTZtdJctPe5Z8eRCzGdaDLDkxDKdyQfGNaMHJHp5Q,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 5MKvkxTkanfXJLbCrwKAyWmF97UDfLtTD78wEB2yVNQ1,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 5NUrGJvho3cBe3P2uL7SN4xxzhzuXbD8NY1snVKiX1Hj,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
-5QMR8gD2jqeSRKoNG8rCYPJaiDz9ZgaQEuUSuN55eJ1t,hash_chain,winternitz,pq_implementation,review,sol_sha256,0x10006ade8,,,,,1
 5R3iZvpxN7D2ysqruUe22okLHrt9HGXQUQRpP462T2cJ,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 5RXD41G5PXqR3FQNvScFQiHznhgqXRHLkdosithXDHm8,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 5RajnN2f6yv6uiqnLAKUKM4D3oYd6u8dQVDAzdUR4QjY,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
@@ -866,7 +860,6 @@ zoneuqdwPKk6VpmJf3CMZq5AaLHxCatTXKLVo7geBdh,constant,ml-kem q,pq_implementation,
 6Tx7s2UG4maFWakRFVi4GeecXJYyBXQF8f2vJdQShSpV,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 6UeJYTLU1adaoHWeApWsoj1xNEDbWA2RhM2DLc8CrDDi,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 6VTXMPGP43oU9XiM22UZsxzAxvTtFPipvsJNcvJAiNtW,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
-6VhT6ASR4Ytg2AZbrKAcn1YFzRwaUJ2ANiTB9hueVPpr,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x100032ad8,,,,,1
 6W2eQLuC4JLqgudFPs1XZeRVeurL7kDTsqLW4ZNqr8mL,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 6W8DML1uubAPhYakKKhvHCkXVgXBJtqyiAsVpVGdiPxH,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 6WrTsBg1J991jh6iwe7c8CVy7vt9hqJdVATe5XjBwhnL,constant,ml-kem qinv (2^16),pq_implementation,weak,,,,,,0xf301,1
@@ -1162,7 +1155,6 @@ zoneuqdwPKk6VpmJf3CMZq5AaLHxCatTXKLVo7geBdh,constant,ml-kem q,pq_implementation,
 9prX9Jd7KjkGozqpHYMs8R31wpKA4NQdpiwgfTUL63Zd,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 9qANAP4rkXUvnv6Hfzg3X9PhZyzs2PQ5fiX1BviwnVuW,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 9qcH9M3HpbqqDtPuFy8yhKJ1e2swginrUfj79sFUUWVb,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
-9qweRWfHoitB2LNBV1mskusXg9aBjzC3RgrJD8wuSQTB,hash_chain,winternitz,pq_implementation,review,sol_sha256,0x19e68,,,,,1
 9rbxWsArp6wmXqHEv3N6Lu67vRhsqiQEUf2sc5xuuULv,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 9tEu4TtZa8fSSSN49ybsedLkq3BCDD4EU1STwf5ds4tE,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 9tHEqhJnuMrRZHSUTKq1SiTgk8V1az9QK8UJQ5tE8jpP,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
@@ -1283,7 +1275,6 @@ Aw2poifTXbRYqoTisURNE8RSzUWRTmvouX5FyGSmqLiZ,constant,ml-kem q,pq_implementation
 AwvPsjEWoveo4LykD7jzrHLChVsCM8bvDT2FXqyxP8g1,table,falcon,pq_implementation,confirmed,"bitrev,plain,unsigned,4B",0x2fca4,1,3,24,,
 AwvPsjEWoveo4LykD7jzrHLChVsCM8bvDT2FXqyxP8g1,constant,falcon q,pq_implementation,weak,,,,,,0x3001,303
 AwwrEx4rHaHRZXziXMZ1n7MbamXKkMETnX83ycJ1NyQk,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
-AxiFixHfQ3EEyxPhvrMiAfzDqeBfJiwBNUTyvxCj4McX,hash_chain,winternitz,pq_implementation,review,sol_sha256,0xb228,,,,,1
 Az7atXzyvjaZ6wwmrx6F42JmieHPq4KLTmpJXCCuoZxq,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 B1W1g8MGaD6Xyjc1NC4DKrYL1abEbqrVcJ96e2Ze3CFW,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 B1sMvuGcnjy6VBBZLazXh9zLS8N5WqBHSH84mzTto7Yh,constant,goldilocks p,pq_implementation,weak,,,,,,0xffffffff00000001,1
@@ -1332,7 +1323,6 @@ BURNSZMs9SKHsR5mqVDipDDShLXrPeGDXQUBZPJSQ1dg,constant,ml-kem q,pq_implementation
 BUi3oUsRNfzRLn3usy117rWb8J4mYSdp7AyWwdyPDtit,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 BWW1XbrJToK9DmbvTmmYk4BdMwdqwzsAo6ABPgxnrwKh,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 BWWxKscMSWWm4gXboqjzLgjmXRtTuNBRthyAV6z5Jbxn,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
-BWbq7GfmW6C2Sfyxb2TLiTgdZknnopDYCJWEiKivQMV4,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x10000bc28,,,,,1
 BWetQiSiUMy2ScQkbRLdh1wa2mGaBJEeUJP9GehAMB1o,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 BX8FpMj7MgTYr2YBan2kG9KX2UGimtBrECk2DabTYEYP,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 BXpLxLCwAwqP9d273RH9n7GNzsyafrt5wMp658Qg2hcv,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
@@ -1454,7 +1444,6 @@ CTXDvMJvR5LDzxnR7DWdAjs3pDDAM8PdwFnBZjjWQczy,constant,falcon q,pq_implementation
 CUS3ZFhcYqAj95ZTbjYu1yMT8DLdAQo8kTYova4NJJtr,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 CUrr7CfTWRq96RZoHhsKvEmFerVUx9jpkg2mvhQyUEzK,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 CV2s8jsYhx9th8pyZ4pN7apLELAB42e5j4XqWhqTdWCm,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
-CV2s8jsYhx9th8pyZ4pN7apLELAB42e5j4XqWhqTdWCm,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x1000306c8,,,,,1
 CVMSSc2XeCUuaqYXq7hVmxr2BK7kTATcrtWmM7CwMYGY,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 CW4T5cpmEWhXBNpByuTFvzmckH2UKNahFWHcE2h4r4D4,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 CXjgE7qSSrs35v2yKLABomUsHLdDdxMmcR7bM79F9VNM,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
@@ -1580,7 +1569,6 @@ DiqUXZSLqqn2fJiNHptpdheziY1fcLdZcdDH2kmCa3Kp,constant,falcon q,pq_implementation
 DiwhVvMHh3QSGqA8tYFVJSNzBxeJCFhPuRabjBnDYfvv,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 DmnfCzQNbx4ZAWEwBoAKqTALgwuUXwYxZL1dRqXoZ1Md,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,3
 DnR2g6w9gVhqcR68QEpuw7Wm7MuoKxRVEtKZDXGes3Nj,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,3
-DnR2g6w9gVhqcR68QEpuw7Wm7MuoKxRVEtKZDXGes3Nj,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x13030,,,,,1
 DnYwGy7zrppitfEP6ioEK5sv2Q287EFGCQzC78WsAqD5,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 DokdpdsTWfrkfzieboqdjjerTrskCCz5a8gGX9df6ACm,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 Dou1Phg8n1T1UUGV67ba9ZPS17urgtZHZ9UYGmpwv5Mu,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
@@ -1711,10 +1699,8 @@ EvfF21fEfWq8evTNMgteNmDb6w1Aih4ww5WZaQVuwcgi,constant,falcon q,pq_implementation
 EvhgrPhTDt4LcSPS2kfJgH6T6XWZ6wT3X9ncDGLT1vui,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 Evo1ve6p41CUZSdh7WCofrStMdhzUKAVcjWDNhet9Nkp,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 EwUQTgVAPhZGy4Yv6v6CeBbd26mEDU4tnyRqKd4mWYos,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
-ExA6GYhHAeRNMWVNLrDir1SKPJZcZA2oaPq6uriSmxfJ,hash_chain,winternitz,pq_implementation,review,sol_sha256,0xded0,,,,,1
 ExPd3LahYKCpvbEfJxL4LHcjFqRAHPnFRmHvrxwn8CRb,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 ExfiLXYmMdexZeqik1YhrX9YZ7m1uJY8f8A8UmtbzVjQ,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
-ExfiLXYmMdexZeqik1YhrX9YZ7m1uJY8f8A8UmtbzVjQ,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x10002c068,,,,,1
 ExmGHC3qhTHt82xdsZRz7XReUeKKxNfFxStuaeyszgSc,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 ExqqGfwuuQMU96NSnwvxgQrmbmc1r6zL9c6hgPtzxe7c,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 EyQscuZ7F51wuLUSk1Ht64VfAqoF4YY1QqjRx3S1Go2U,hash_chain,winternitz,pq_implementation,confirmed,sol_sha256,0x100003c10,,,,,1
@@ -1755,7 +1741,6 @@ FGAuv5UT1NNeyoeXYoERAot8qHy7dBGNHg4ZUJm4u79N,constant,ml-kem q,pq_implementation
 FH2hm5Fw8TUr97g1zzcA74hRziUVbsxtFVo5va67x5cg,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 FHhydJoVTBqvfiQPbePRJaMLuVWMSVuEgDQVdwpE91rr,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 FKmWqyTjigXye2escSanximyM8N6pm4SPdQCeNi6n9EH,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
-FL1pWWXudHbisKjThA2tEiYYKo12TtU5bFKLiiL3YFSP,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x100008bd8,,,,,1
 FLPRrDPN5tJpLx6wY6FUiGFN5Kws8gHUCYMCcs6Goa9Q,constant,ml-kem qinv (2^16),pq_implementation,weak,,,,,,0xf301,1
 FLUdiAL9qjLk6MycQYYT6CH3eG7XuAY9eBEG43HwGX6A,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
 FLiPyzHWaaiuAYQFxmcVRq4njGeJj81JyiVAxjqLWd4d,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
@@ -1968,7 +1953,6 @@ HCrCy6bzHhZ1b6bXwQAucEFkKXyzYMh3hgAR8UPrYSEP,constant,ml-kem q,pq_implementation
 HDRUTUYUgyYpz49grNwffuTKvJa5vDN94Bd1rHPx1mdA,table,falcon,pq_implementation,confirmed,"bitrev,plain,unsigned,4B",0x4f8,1,3,23,,
 HDRUTUYUgyYpz49grNwffuTKvJa5vDN94Bd1rHPx1mdA,constant,falcon q,pq_implementation,weak,,,,,,0x3001,294
 HDXUGdC2hJNmwDY8DtfuWumnPyd4u2BvHhrvy5or8BZP,constant,ml-kem qinv (2^16),pq_implementation,weak,,,,,,0xf301,1
-HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ,hash_chain,winternitz,pq_implementation,review,sol_keccak256,0x3db70,,,,,1
 HERAoJom4cdwps2zfRfhdmwcP7RzP9kBK1NW5GVn9Anx,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 HGFPeTaz4C3EVz3k4UBAB11g73FxaTAmaKxEQg4SAXpA,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
 HGrL4w9rZ6bNRar5Zrqk3JMtyFWYkowiNZerUuZDvMQh,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
