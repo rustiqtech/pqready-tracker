@@ -3,7 +3,7 @@
 //! so new scanner columns don't break the build.
 
 use anyhow::{Context, Result, bail};
-use pqready_schema::{PqRow, SummaryRow, VulnerableRow};
+use pqready_schema::{CallsRow, PqRow, SummaryRow, VulnerableRow};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -59,13 +59,16 @@ pub struct RawSnapshot {
     pub pq: Vec<PqRow>,
     /// None when profile was not run for this snapshot.
     pub profile: Option<Vec<ProfileRow>>,
+    /// None when the scan wrote no calls.csv: snapshots from before pqready did.
+    pub calls: Option<Vec<CallsRow>>,
 }
 
 /// The CSV files of a snapshot, offered for download.
-pub const SNAPSHOT_FILES: [&str; 5] = [
+pub const SNAPSHOT_FILES: [&str; 6] = [
     "scan_summary.csv",
     "vulnerable.csv",
     "pq.csv",
+    "calls.csv",
     "profile.csv",
     "authorities.csv",
 ];
@@ -144,6 +147,7 @@ pub fn read_snapshot(dir: &Path) -> Result<RawSnapshot> {
         );
     }
     let profile_path = dir.join("profile.csv");
+    let calls_path = dir.join("calls.csv");
     Ok(RawSnapshot {
         dir: dir.to_path_buf(),
         summary: read_rows(&dir.join("scan_summary.csv"))?,
@@ -151,6 +155,11 @@ pub fn read_snapshot(dir: &Path) -> Result<RawSnapshot> {
         pq: read_rows(&dir.join("pq.csv"))?,
         profile: if profile_path.is_file() {
             Some(read_profile(&profile_path)?)
+        } else {
+            None
+        },
+        calls: if calls_path.is_file() {
+            Some(read_rows(&calls_path)?)
         } else {
             None
         },

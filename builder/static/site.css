@@ -151,3 +151,42 @@ a.addr:hover { text-decoration-color: currentColor; }
 .programs .source { font-size: 12px; }
 .authorities { min-width: 560px; }
 .authorities code { font-size: 12.5px; }
+
+/* Site-wide search: the nav's box, and the matches listed under it. */
+.site-search { position: relative; }
+.site-search input { width: min(300px, 80vw); min-height: 36px; padding: 0 10px; font: inherit; font-size: 14px; border: 1px solid #C9CAC4; border-radius: 6px; background: #fff; }
+.quick { position: absolute; right: 0; top: 42px; z-index: 2; width: min(440px, 92vw); margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid #C9CAC4; border-radius: 8px; box-shadow: 0 8px 24px rgba(23, 24, 26, 0.12); }
+.quick[hidden] { display: none; }
+.quick li a { display: flex; flex-direction: column; gap: 2px; min-height: 44px; justify-content: center; padding: 6px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.quick li[aria-selected="true"] a, .quick li a:hover { background: #EEF3FC; }
+.quick .quick-name { font-weight: 600; overflow-wrap: anywhere; }
+.quick .id { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.quick .quick-all { border-top: 1px solid var(--line-2); margin-top: 4px; font-size: 13px; }
+.quick .quick-all a { color: var(--accent); }
+@media (max-width: 600px) {
+  .site-search { order: 2; flex-basis: 100%; }
+  .site-search input { width: 100%; }
+}
+.programs .id, .neighbours .id { font-size: 11.5px; color: var(--muted); }
+
+/* Program pages */
+.program-head { display: flex; flex-direction: column; gap: 8px; }
+.program-head h1 { font-size: 32px; letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere; }
+.program-head h1 .source { font-size: 14px; font-weight: 400; color: var(--muted); }
+.program-head .id-title { font-size: 24px; }
+.program-head .id-title code { font-size: 1em; }
+.program-head .lead { overflow-wrap: anywhere; }
+.crumbs { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.crumbs a { color: var(--muted); }
+.metric .unit { font-size: 15px; font-weight: 400; }
+.metric .note code { overflow-wrap: anywhere; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.neighbours { min-width: 760px; }
+
+/* How a program signs for an invocation: filled, outlined, dashed, so they differ beyond colour. */
+.sg { display: inline-block; margin: 0 4px 4px 0; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.sg-pda { background: #2B2D31; color: #fff; border: 1px solid #2B2D31; }
+.sg-passed { background: var(--surface); color: var(--ink-2); border: 1px solid var(--ink-2); }
+.sg-unknown { background: transparent; color: var(--muted); border: 1px dashed #6E7178; }
+.signing-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 12px 14px; list-style: none; font-size: 13px; color: var(--ink-2); background: #F7F7F4; border-radius: 8px; }
+.signing-legend li { display: flex; gap: 8px; align-items: baseline; flex: 1 1 300px; }

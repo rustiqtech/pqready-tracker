@@ -213,3 +213,128 @@ fn authorities_of_listed_programs() {
         }
     );
 }
+
+const SYSTEM: &str = "11111111111111111111111111111111";
+
+/// A detail's neighbours as (ID, signing classes).
+fn edges(ns: &[Neighbour]) -> Vec<(&str, Vec<&str>)> {
+    ns.iter()
+        .map(|n| (n.id.as_str(), n.signing.iter().map(|g| g.class).collect()))
+        .collect()
+}
+
+#[test]
+fn call_graph_from_calls_csv() {
+    // calls.csv names programs by their rows in scan_summary.csv: P01 invokes P02 signed and
+    // unsigned, P02 invokes P04, P03 invokes P02 signed, P04 invokes the system program, which
+    // was not scanned, and P10 invokes P01.
+    let details = program_details(&snapshots());
+    let detail = |id: &str| details.iter().find(|d| d.id == id).unwrap();
+    assert_eq!(
+        edges(&detail("P01").invokes),
+        [("P02", vec!["pda", "passed"])]
+    );
+    // Named callers first: Alpha, Charlie.
+    assert_eq!(
+        edges(&detail("P02").invoked_by),
+        [("P01", vec!["pda", "passed"]), ("P03", vec!["pda"])]
+    );
+    let counts: Vec<(&str, usize)> = detail("P02")
+        .invoked_by_signing
+        .iter()
+        .map(|c| (c.signing.class, c.programs))
+        .collect();
+    assert_eq!(counts, [("pda", 2), ("passed", 1)]);
+    // P10 reaches P01, P02, P04 and the system program.
+    assert_eq!(detail("P10").reaches, 4);
+    assert_eq!(detail("P05").reaches, 0);
+
+    // The system program has a page of its own, with only what invokes it.
+    let system = detail(SYSTEM);
+    assert!(!system.scanned && system.history.is_empty() && system.invokes.is_empty());
+    assert_eq!(edges(&system.invoked_by), [("P04", vec!["unknown"])]);
+    let callee = &detail("P04").invokes[0];
+    assert!(!callee.scanned);
+    assert_eq!(callee.invoked_by, 1);
+
+    // Every scanned program has a page, then the system program.
+    let ids: Vec<&str> = details.iter().map(|d| d.id.as_str()).collect();
+    assert_eq!(ids.len(), 11);
+    assert_eq!(ids.last(), Some(&SYSTEM));
+}
+
+#[test]
+fn history_shows_invocations_only_where_calls_csv_is() {
+    let details = program_details(&snapshots());
+    let p02 = details.iter().find(|d| d.id == "P02").unwrap();
+    let rows: Vec<(&str, Option<usize>, Option<usize>)> = p02
+        .history
+        .iter()
+        .map(|h| (h.date.as_str(), h.invokes, h.invoked_by))
+        .collect();
+    // 2026-11-01 has no calls.csv.
+    assert_eq!(
+        rows,
+        [("2026-12-01", Some(1), Some(2)), ("2026-11-01", None, None)]
+    );
+}
+
+#[test]
+fn invoked_by_in_the_program_table() {
+    let rows = program_summaries(&latest());
+    let p02 = rows.iter().find(|r| r.id == "P02").unwrap();
+    assert_eq!(p02.invoked_by, Some(2));
+    let older = program_summaries(&snapshots()[0]);
+    assert!(older.iter().all(|r| r.invoked_by.is_none()));
+}
+
+#[test]
+fn search_finds_every_page() {
+    let details = program_details(&snapshots());
+    let index = search_index(&details);
+    assert_eq!(index.len(), details.len());
+    let p02 = index.iter().find(|e| e.0 == "P02").unwrap();
+    assert_eq!(
+        (p02.1.as_str(), p02.2.as_str(), p02.3.as_str(), p02.6, p02.7),
+        ("Bravo", "Auth02", "key", Some(2), true)
+    );
+    let system = index.iter().find(|e| e.0 == SYSTEM).unwrap();
+    assert_eq!((system.6, system.7), (Some(1), false));
+}
+
+/// A calls.csv row outside scan_summary.csv, or naming its invoked program both ways or
+/// neither, is refused: the two files come from one scan and their row orders agree.
+#[test]
+fn calls_csv_must_agree_with_scan_summary() {
+    let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/data/2026-12-01");
+    let cases = [
+        (
+            "0,10,,signed",
+            "names row 10 of scan_summary.csv, which has 10",
+        ),
+        ("0,1,P02,signed", "exactly one of invoked and invoked_key"),
+        ("0,,,signed", "exactly one of invoked and invoked_key"),
+    ];
+    for (case, (rows, refused)) in cases.into_iter().enumerate() {
+        let name = format!("tracker-calls-{}-{case}", std::process::id());
+        let data = std::env::temp_dir().join(name);
+        let dir = data.join("2026-12-01");
+        let _ = std::fs::remove_dir_all(&data);
+        std::fs::create_dir_all(&dir).unwrap();
+        for f in [
+            "snapshot.json",
+            "scan_summary.csv",
+            "vulnerable.csv",
+            "pq.csv",
+        ] {
+            std::fs::copy(fixtures.join(f), dir.join(f)).unwrap();
+        }
+        std::fs::write(
+            dir.join("calls.csv"),
+            format!("program,invoked,invoked_key,signing\n{rows}\n"),
+        )
+        .unwrap();
+        let err = load_snapshots(&data).unwrap_err();
+        assert!(format!("{err:#}").contains(refused), "{rows}: {err:#}");
+    }
+}

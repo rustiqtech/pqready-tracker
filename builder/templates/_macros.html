@@ -1,0 +1,21 @@
+{#- Pieces several pages show. Base58 addresses are URL-safe, so links need no encoding. -#}
+
+{#- One evidence badge: `kind` "v" for quantum-vulnerable, "pq" for post-quantum. -#}
+{%- macro badge(b, kind) -%}
+<span class="ev ev-{{ kind }}{% if b.confidence == "review" %} review{% endif %}">{{ b.label }}{% if b.confidence == "review" %}<span class="visually-hidden"> (review)</span>{% endif %}</span>
+{%- endmacro -%}
+
+{#- How a program signs for an invocation (aggregate::SigningBadge). -#}
+{%- macro signing(g) -%}
+<span class="sg sg-{{ g.class }}">{{ g.label }}</span>
+{%- endmacro -%}
+
+{#- A program, by name where it has one, linked to its page; its ID under the name. -#}
+{%- macro program(root, p) -%}
+{% if p.name %}<a href="{{ root }}programs/{{ p.id }}.html">{{ p.name }}</a> <span class="muted source">({{ p.name_source }})</span><div class="id"><code>{{ p.id }}</code></div>{% else %}<a class="addr" href="{{ root }}programs/{{ p.id }}.html"><code>{{ p.id }}</code></a>{% endif %}
+{%- endmacro -%}
+
+{#- An upgrade authority: its kind, and its address under a key or PDA. -#}
+{%- macro authority(p) -%}
+{% if p.authority in ["key", "pda"] %}{{ "Key" if p.authority == "key" else "PDA" }}<div class="id"><a class="addr" href="{{ explorer }}{{ p.upgrade_authority }}"><code>{{ p.upgrade_authority }}</code></a></div>{% elif p.authority == "immutable" %}<strong class="warn">Immutable</strong>{% else %}<span class="muted">Not profiled</span>{% endif %}
+{%- endmacro -%}

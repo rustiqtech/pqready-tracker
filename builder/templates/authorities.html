@@ -17,14 +17,14 @@
 
 <section class="panel">
 <form id="filter" class="filter" role="search" hidden>
-<label>Search <input type="search" name="q" placeholder="Authority address" autocomplete="off"></label>
+<label>Filter <input type="search" name="q" placeholder="Authority address" autocomplete="off"></label>
 <label>Kind <select name="kind">
 <option value="any">Any</option>
 <option value="key">Key</option>
 <option value="pda">PDA</option>
 </select></label>
 </form>
-<p class="sub">Most listed programs first · showing <span id="shown">{{ authorities | length | thousands }}</span> of {{ authorities | length | thousands }} · immutable and unprofiled programs have no authority here</p>
+<p class="sub">Most listed programs first · showing <span id="shown">{{ authorities | length | thousands }}</span> of {{ authorities | length | thousands }} · immutable and unprofiled programs have no authority here · All programs opens search, which finds programs without evidence too</p>
 <div class="table-scroll">
 <table class="authorities filtered">
 <thead><tr><th scope="col">Authority</th><th scope="col">Kind</th><th scope="col" class="num">Listed programs</th><th scope="col" class="num">All programs</th></tr></thead>
@@ -35,7 +35,7 @@
 <td><a class="addr" href="{{ explorer }}{{ a.address }}"><code>{{ a.address }}</code></a></td>
 <td>{{ "Key" if a.kind == "key" else "PDA" }}</td>
 <td class="num"><a href="{{ root }}programs.html?q={{ a.address }}">{{ a.listed | thousands }}</a></td>
-<td class="num">{% if a.programs is none %}<span class="muted">—</span>{% else %}{{ a.programs | thousands }}{% endif %}</td>
+<td class="num">{% if a.programs is none %}<span class="muted">—</span>{% else %}<a href="{{ root }}search.html?q={{ a.address }}">{{ a.programs | thousands }}</a>{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>

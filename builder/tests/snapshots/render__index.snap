@@ -24,6 +24,10 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <li><a href="authorities.html">Authorities</a></li>
 
 </ul>
+<form class="site-search" role="search" action="search.html">
+<label><span class="visually-hidden">Search all programs</span><input type="search" name="q" placeholder="Search all programs: name, ID or authority" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list"></label>
+<ul id="site-search-list" class="quick" role="listbox" aria-label="Matching programs" hidden></ul>
+</form>
 
 <a class="repo" href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker" aria-label="Source and data on GitHub" title="Source and data on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a>
 
@@ -39,7 +43,7 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <details class="downloads">
 <summary>Snapshot data</summary>
 <ul>
-<li><a href="data&#x2f;2026-12-01&#x2f;snapshot.json">snapshot.json</a></li><li><a href="data&#x2f;2026-12-01&#x2f;scan_summary.csv">scan_summary.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;vulnerable.csv">vulnerable.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;pq.csv">pq.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;profile.csv">profile.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;authorities.csv">authorities.csv</a></li>
+<li><a href="data&#x2f;2026-12-01&#x2f;snapshot.json">snapshot.json</a></li><li><a href="data&#x2f;2026-12-01&#x2f;scan_summary.csv">scan_summary.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;vulnerable.csv">vulnerable.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;pq.csv">pq.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;calls.csv">calls.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;profile.csv">profile.csv</a></li><li><a href="data&#x2f;2026-12-01&#x2f;authorities.csv">authorities.csv</a></li>
 <li><a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker&#x2f;tree&#x2f;HEAD&#x2f;data&#x2f;2026-12-01">All files for this snapshot on GitHub</a></li>
 </ul>
 </details>
@@ -181,63 +185,71 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 <p class="sub legend">Evidence: <span class="ev ev-key">confirmed</span> <span class="ev ev-key review">review</span></p>
 <div class="table-scroll">
 <table class="programs filtered">
-<thead><tr><th scope="col">Program</th><th scope="col">Quantum-vulnerable</th><th scope="col">Post-quantum</th><th scope="col">Upgrade authority</th></tr></thead>
+<thead><tr><th scope="col">Program</th><th scope="col">Quantum-vulnerable</th><th scope="col">Post-quantum</th><th scope="col">Upgrade authority</th><th scope="col" class="num">Invoked by</th></tr></thead>
 <tbody>
 
 <tr data-authority="pda" data-vulnerable="confirmed" data-pq="" data-search="alpha p01 auth01 alt_bn128">
-<td>Alpha <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P01"><code>P01</code></a></div></td>
+<td><a href="programs/P01.html">Alpha</a> <span class="muted source">(security.txt)</span><div class="id"><code>P01</code></div></td>
 <td><span class="ev ev-v">alt_bn128</span> </td>
 <td><span class="muted">—</span></td>
 <td>PDA<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth01"><code>Auth01</code></a></div></td>
+<td class="num"><a href="programs/P01.html#invoked-by">1</a></td>
 </tr>
 
 <tr data-authority="key" data-vulnerable="confirmed" data-pq="review" data-search="bravo p02 auth02 secp256k1_recover winternitz">
-<td>Bravo <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P02"><code>P02</code></a></div></td>
+<td><a href="programs/P02.html">Bravo</a> <span class="muted source">(security.txt)</span><div class="id"><code>P02</code></div></td>
 <td><span class="ev ev-v">secp256k1_recover</span> </td>
 <td><span class="ev ev-pq review">winternitz<span class="visually-hidden"> (review)</span></span> </td>
 <td>Key<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth02"><code>Auth02</code></a></div></td>
+<td class="num"><a href="programs/P02.html#invoked-by">2</a></td>
 </tr>
 
 <tr data-authority="immutable" data-vulnerable="confirmed" data-pq="" data-search="charlie p03 ed25519 precompile">
-<td>Charlie <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P03"><code>P03</code></a></div></td>
+<td><a href="programs/P03.html">Charlie</a> <span class="muted source">(security.txt)</span><div class="id"><code>P03</code></div></td>
 <td><span class="ev ev-v">Ed25519 precompile</span> </td>
 <td><span class="muted">—</span></td>
 <td><strong class="warn">Immutable</strong></td>
+<td class="num">0</td>
 </tr>
 
 <tr data-authority="key" data-vulnerable="confirmed" data-pq="confirmed" data-search="p04 auth02 secp256r1 precompile ml-dsa">
-<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P04"><code>P04</code></a></td>
+<td><a class="addr" href="programs/P04.html"><code>P04</code></a></td>
 <td><span class="ev ev-v">secp256r1 precompile</span> </td>
 <td><span class="ev ev-pq">ml-dsa</span> </td>
 <td>Key<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth02"><code>Auth02</code></a></div></td>
+<td class="num"><a href="programs/P04.html#invoked-by">1</a></td>
 </tr>
 
 <tr data-authority="unknown" data-vulnerable="confirmed" data-pq="" data-search="p10 curve syscalls">
-<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P10"><code>P10</code></a></td>
+<td><a class="addr" href="programs/P10.html"><code>P10</code></a></td>
 <td><span class="ev ev-v">curve syscalls</span> </td>
 <td><span class="muted">—</span></td>
 <td><span class="muted">Not profiled</span></td>
+<td class="num">0</td>
 </tr>
 
 <tr data-authority="key" data-vulnerable="review" data-pq="" data-search="echo p05 auth02 ed25519 precompile">
-<td>Echo <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P05"><code>P05</code></a></div></td>
+<td><a href="programs/P05.html">Echo</a> <span class="muted source">(security.txt)</span><div class="id"><code>P05</code></div></td>
 <td><span class="ev ev-v review">Ed25519 precompile<span class="visually-hidden"> (review)</span></span> </td>
 <td><span class="muted">—</span></td>
 <td>Key<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth02"><code>Auth02</code></a></div></td>
+<td class="num">0</td>
 </tr>
 
 <tr data-authority="pda" data-vulnerable="" data-pq="confirmed" data-search="foxtrot p06 auth06 ml-kem">
-<td>Foxtrot <span class="muted source">(security.txt)</span><div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P06"><code>P06</code></a></div></td>
+<td><a href="programs/P06.html">Foxtrot</a> <span class="muted source">(security.txt)</span><div class="id"><code>P06</code></div></td>
 <td><span class="muted">—</span></td>
 <td><span class="ev ev-pq">ml-kem</span> </td>
 <td>PDA<div class="id"><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;Auth06"><code>Auth06</code></a></div></td>
+<td class="num">0</td>
 </tr>
 
 <tr data-authority="immutable" data-vulnerable="" data-pq="confirmed" data-search="p08 winternitz">
-<td><a class="addr" href="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;P08"><code>P08</code></a></td>
+<td><a class="addr" href="programs/P08.html"><code>P08</code></a></td>
 <td><span class="muted">—</span></td>
 <td><span class="ev ev-pq">winternitz</span> </td>
 <td><strong class="warn">Immutable</strong></td>
+<td class="num">0</td>
 </tr>
 
 </tbody>
@@ -254,5 +266,6 @@ expression: "fs::read_to_string(out.join(\"index.html\")).unwrap()"
 
 </footer>
 </div>
+<script src="static/search.js" data-root="" data-explorer="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;" defer></script>
 </body>
 </html>

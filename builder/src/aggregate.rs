@@ -2,9 +2,9 @@
 //! everything here is tested on the fixture snapshots.
 
 use crate::model::{Program, Snapshot};
-use pqready_schema::{Class, Confidence, PqKind, VulnerableKind};
+use pqready_schema::{Class, Confidence, PqKind, Signing, VulnerableKind};
 use serde::Serialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// The overview's headline counts. All counts are programs.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -322,6 +322,41 @@ pub struct ProgramSummary {
     pub authority: String,
     /// The upgrade authority's address; empty when immutable or not profiled.
     pub upgrade_authority: String,
+    /// How many programs invoke it; None when the snapshot has no calls.csv.
+    pub invoked_by: Option<usize>,
+}
+
+/// The program's own name and where pqready found it: "security.txt" or "IDL"; both empty
+/// when it declares none.
+fn name_of(p: &Program) -> (String, &'static str) {
+    let profile = p.profile.as_ref();
+    let name = profile.map(|r| r.name.clone()).unwrap_or_default();
+    let source = match profile.map(|r| r.name_source.as_str()) {
+        Some("security_txt") => "security.txt",
+        Some("anchor_idl_account" | "program_metadata") => "IDL",
+        _ => "",
+    };
+    (name, source)
+}
+
+/// The upgrade authority's address; empty when immutable or not profiled.
+fn upgrade_authority(p: &Program) -> String {
+    p.profile
+        .as_ref()
+        .map(|r| r.upgrade_authority.clone())
+        .unwrap_or_default()
+}
+
+/// How many programs invoke the program `id`; None when the snapshot has no calls.csv.
+fn invoked_by_count(s: &Snapshot, id: &str) -> Option<usize> {
+    let calls = s.calls.as_ref()?;
+    Some(calls.invoked_by.get(id).map_or(0, BTreeMap::len))
+}
+
+/// How many programs the program `id` invokes; None when the snapshot has no calls.csv.
+fn invokes_count(s: &Snapshot, id: &str) -> Option<usize> {
+    let calls = s.calls.as_ref()?;
+    Some(calls.invokes.get(id).map_or(0, BTreeMap::len))
 }
 
 /// Programs with confirmed or review evidence.
@@ -335,26 +370,16 @@ pub fn program_summaries(s: &Snapshot) -> Vec<ProgramSummary> {
             if primitives.is_empty() && pq.is_empty() {
                 return None;
             }
+            let (name, name_source) = name_of(p);
             Some(ProgramSummary {
                 id: p.id.clone(),
-                name: p
-                    .profile
-                    .as_ref()
-                    .map(|r| r.name.clone())
-                    .unwrap_or_default(),
-                name_source: match p.profile.as_ref().map(|r| r.name_source.as_str()) {
-                    Some("security_txt") => "security.txt",
-                    Some("anchor_idl_account" | "program_metadata") => "IDL",
-                    _ => "",
-                },
+                name,
+                name_source,
                 primitives,
                 pq,
                 authority: p.authority().to_string(),
-                upgrade_authority: p
-                    .profile
-                    .as_ref()
-                    .map(|r| r.upgrade_authority.clone())
-                    .unwrap_or_default(),
+                upgrade_authority: upgrade_authority(p),
+                invoked_by: invoked_by_count(s, &p.id),
             })
         })
         .collect();
@@ -445,4 +470,307 @@ pub fn authority_counts(authorities: &[AuthoritySummary]) -> AuthorityCounts {
         shared_keys: shared().count(),
         shared_key_programs: shared().map(|a| a.listed).sum(),
     }
+}
+
+/// How a program signs for an invocation, as the pages show pqready's `signing`: by the
+/// authority that signs. `class` names its style and its filter value; `phrase` is `label`
+/// within a sentence.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+pub struct SigningBadge {
+    pub class: &'static str,
+    pub label: &'static str,
+    pub phrase: &'static str,
+}
+
+pub fn signing_badge(s: Signing) -> SigningBadge {
+    let (class, label, phrase) = match s {
+        Signing::Signed => ("pda", "PDA signs", "PDA signs"),
+        Signing::Unsigned => ("passed", "Signers passed on", "signers passed on"),
+        Signing::Unknown => ("unknown", "Signing unknown", "signing unknown"),
+    };
+    SigningBadge {
+        class,
+        label,
+        phrase,
+    }
+}
+
+/// A program on the other end of a program's invocations.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Neighbour {
+    pub id: String,
+    pub name: String,
+    pub name_source: &'static str,
+    /// It has a row in scan_summary.csv.
+    pub scanned: bool,
+    /// How the invoking program signs for its invocations, in `Signing`'s order.
+    pub signing: Vec<SigningBadge>,
+    pub primitives: Vec<Badge>,
+    pub authority: String,
+    pub upgrade_authority: String,
+    /// How many programs invoke it.
+    pub invoked_by: usize,
+}
+
+/// One quantum-vulnerable primitive or post-quantum scheme pqready found in a program, from
+/// one row of vulnerable.csv or pq.csv. Weak rows are left out, as from the badges.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Finding {
+    pub label: String,
+    /// "Quantum-vulnerable" or "Post-quantum".
+    pub class: &'static str,
+    pub confidence: Confidence,
+    /// pqready's evidence, as it wrote it.
+    pub evidence: String,
+}
+
+/// A program in one snapshot.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct HistoryRow {
+    pub date: String,
+    pub primitives: Vec<Badge>,
+    pub pq: Vec<Badge>,
+    pub authority: String,
+    /// None when that snapshot has no calls.csv.
+    pub invokes: Option<usize>,
+    pub invoked_by: Option<usize>,
+}
+
+/// How many neighbours a program has with each signing, in `Signing`'s order; signings no
+/// neighbour has are left out.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct SigningCount {
+    pub signing: SigningBadge,
+    pub programs: usize,
+}
+
+/// Everything a program's page shows: one in the latest snapshot's scan_summary.csv, or one
+/// that was not scanned but that scanned programs invoke.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct ProgramDetail {
+    pub id: String,
+    pub name: String,
+    pub name_source: &'static str,
+    pub scanned: bool,
+    /// "v3" and so on; empty when not scanned.
+    pub loader: String,
+    pub upgradeable: bool,
+    pub primitives: Vec<Badge>,
+    pub pq: Vec<Badge>,
+    pub findings: Vec<Finding>,
+    pub authority: String,
+    pub upgrade_authority: String,
+    /// Every program the upgrade authority controls; None when profile.csv leaves it blank.
+    pub authority_programs: Option<usize>,
+    /// Of those, how many the programs page lists.
+    pub authority_listed: usize,
+    /// The snapshot has calls.csv.
+    pub calls: bool,
+    /// The programs it invokes: those it signs for as its PDAs first, then by name and ID.
+    pub invokes: Vec<Neighbour>,
+    pub invokes_signing: Vec<SigningCount>,
+    /// The programs that invoke it: named ones first, then by ID.
+    pub invoked_by: Vec<Neighbour>,
+    pub invoked_by_signing: Vec<SigningCount>,
+    /// How many programs it reaches through invocations, one after another: a lower bound,
+    /// as only invocations whose program ID pqready reads are known.
+    pub reaches: usize,
+    /// The program in each snapshot that has it, newest first.
+    pub history: Vec<HistoryRow>,
+}
+
+/// The program `id`'s neighbours `edges` in snapshot `s`, each with how it is signed for.
+fn neighbours(s: &Snapshot, edges: Option<&BTreeMap<String, BTreeSet<Signing>>>) -> Vec<Neighbour> {
+    let Some(edges) = edges else {
+        return Vec::new();
+    };
+    edges
+        .iter()
+        .map(|(id, signing)| {
+            let program = s.programs.get(id);
+            let (name, name_source) = program.map(name_of).unwrap_or_default();
+            Neighbour {
+                id: id.clone(),
+                name,
+                name_source,
+                scanned: program.is_some(),
+                signing: signing.iter().map(|&g| signing_badge(g)).collect(),
+                primitives: program.map(vulnerable_badges).unwrap_or_default(),
+                authority: program.map_or("", Program::authority).to_string(),
+                upgrade_authority: program.map(upgrade_authority).unwrap_or_default(),
+                invoked_by: invoked_by_count(s, id).unwrap_or(0),
+            }
+        })
+        .collect()
+}
+
+/// For each signing, how many of `ns` have it.
+fn signing_counts(ns: &[Neighbour]) -> Vec<SigningCount> {
+    [Signing::Signed, Signing::Unsigned, Signing::Unknown]
+        .into_iter()
+        .map(signing_badge)
+        .map(|signing| SigningCount {
+            signing,
+            programs: ns.iter().filter(|n| n.signing.contains(&signing)).count(),
+        })
+        .filter(|c| c.programs > 0)
+        .collect()
+}
+
+/// How many programs `id` reaches through `s`'s invocations, itself left out.
+fn reaches(s: &Snapshot, id: &str) -> usize {
+    let Some(calls) = &s.calls else {
+        return 0;
+    };
+    let mut seen: BTreeSet<&str> = BTreeSet::new();
+    let mut next = vec![id];
+    while let Some(at) = next.pop() {
+        for to in calls.invokes.get(at).into_iter().flat_map(BTreeMap::keys) {
+            if to != id && seen.insert(to) {
+                next.push(to);
+            }
+        }
+    }
+    seen.len()
+}
+
+/// The program's findings: its vulnerable rows, then its PQ rows, each without weak ones.
+fn findings(p: &Program) -> Vec<Finding> {
+    let vulnerable = p
+        .vulnerable_rows
+        .iter()
+        .filter(|r| r.class == Class::QuantumVulnerable && r.confidence != Confidence::Weak)
+        .map(|r| Finding {
+            label: primitive(r.kind, &r.name).map_or_else(|| r.name.clone(), str::to_string),
+            class: "Quantum-vulnerable",
+            confidence: r.confidence,
+            evidence: r.evidence.clone(),
+        });
+    let pq = p
+        .pq_rows
+        .iter()
+        .filter(|r| r.class == Class::PqImplementation && r.confidence != Confidence::Weak)
+        .map(|r| Finding {
+            label: pq_scheme(r.kind, &r.scheme).map_or_else(|| r.scheme.clone(), str::to_string),
+            class: "Post-quantum",
+            confidence: r.confidence,
+            evidence: match &r.form {
+                Some(form) => format!("{} {form}", r.kind),
+                None => r.kind.to_string(),
+            },
+        });
+    vulnerable.chain(pq).collect()
+}
+
+/// The page of every program in the latest of `snapshots`, and of every program its
+/// invocations name that was not scanned. `snapshots` must be in date order.
+pub fn program_details(snapshots: &[Snapshot]) -> Vec<ProgramDetail> {
+    let Some(latest) = snapshots.last() else {
+        return Vec::new();
+    };
+    let listed: BTreeMap<String, usize> = authority_summaries(latest)
+        .into_iter()
+        .map(|a| (a.address, a.listed))
+        .collect();
+    let calls = latest.calls.as_ref();
+    let unscanned = calls
+        .into_iter()
+        .flat_map(|c| c.invoked_by.keys())
+        .filter(|id| !latest.programs.contains_key(*id));
+    let ids: Vec<&String> = latest.programs.keys().chain(unscanned).collect();
+    ids.into_iter()
+        .map(|id| {
+            let program = latest.programs.get(id);
+            let (name, name_source) = program.map(name_of).unwrap_or_default();
+            let mut invokes = neighbours(latest, calls.and_then(|c| c.invokes.get(id)));
+            invokes.sort_by(|a, b| {
+                let key = |n: &Neighbour| {
+                    let first = n.signing.first().map(|g| g.class != "pda");
+                    (first, n.name.is_empty(), n.name.clone(), n.id.clone())
+                };
+                key(a).cmp(&key(b))
+            });
+            let mut callers = neighbours(latest, calls.and_then(|c| c.invoked_by.get(id)));
+            callers.sort_by(|a, b| {
+                let key = |n: &Neighbour| (n.name.is_empty(), n.name.clone(), n.id.clone());
+                key(a).cmp(&key(b))
+            });
+            let authority_address = program.map(upgrade_authority).unwrap_or_default();
+            let history = snapshots
+                .iter()
+                .rev()
+                .filter_map(|s| {
+                    let p = s.programs.get(id)?;
+                    Some(HistoryRow {
+                        date: s.meta.date.clone(),
+                        primitives: vulnerable_badges(p),
+                        pq: pq_badges(p),
+                        authority: p.authority().to_string(),
+                        invokes: invokes_count(s, id),
+                        invoked_by: invoked_by_count(s, id),
+                    })
+                })
+                .collect();
+            ProgramDetail {
+                id: id.clone(),
+                name,
+                name_source,
+                scanned: program.is_some(),
+                loader: program.map(|p| p.loader.to_string()).unwrap_or_default(),
+                upgradeable: program.is_some_and(|p| p.upgradeable),
+                primitives: program.map(vulnerable_badges).unwrap_or_default(),
+                pq: program.map(pq_badges).unwrap_or_default(),
+                findings: program.map(findings).unwrap_or_default(),
+                authority: program.map_or("", Program::authority).to_string(),
+                authority_programs: program
+                    .and_then(|p| p.profile.as_ref())
+                    .and_then(|r| r.authority_programs),
+                authority_listed: listed.get(&authority_address).copied().unwrap_or(0),
+                upgrade_authority: authority_address,
+                calls: calls.is_some(),
+                invokes_signing: signing_counts(&invokes),
+                invokes,
+                invoked_by_signing: signing_counts(&callers),
+                invoked_by: callers,
+                reaches: reaches(latest, id),
+                history,
+            }
+        })
+        .collect()
+}
+
+/// One program as search finds it: a JSON array, to keep search.json small. In order: its
+/// ID, name, upgrade authority's address, authority kind, quantum-vulnerable and post-quantum
+/// badges as [label, confidence] pairs, how many programs invoke it (null without calls.csv),
+/// and whether it was scanned.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct SearchEntry(
+    pub String,
+    pub String,
+    pub String,
+    pub String,
+    pub Vec<(String, Confidence)>,
+    pub Vec<(String, Confidence)>,
+    pub Option<usize>,
+    pub bool,
+);
+
+/// Every program with a page, as search finds it, in the order of `details`.
+pub fn search_index(details: &[ProgramDetail]) -> Vec<SearchEntry> {
+    let pairs = |b: &[Badge]| b.iter().map(|b| (b.label.clone(), b.confidence)).collect();
+    details
+        .iter()
+        .map(|d| {
+            SearchEntry(
+                d.id.clone(),
+                d.name.clone(),
+                d.upgrade_authority.clone(),
+                d.authority.clone(),
+                pairs(&d.primitives),
+                pairs(&d.pq),
+                d.calls.then_some(d.invoked_by.len()),
+                d.scanned,
+            )
+        })
+        .collect()
 }

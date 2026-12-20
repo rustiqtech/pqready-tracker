@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{#- One program's page: `program` (aggregate::ProgramDetail). A program that was not scanned has
+    only the programs that invoke it. -#}
+{% block title %}{% if program.name %}{{ program.name }} · {% endif %}{{ program.id }} · Solana PQ Readiness Tracker{% endblock %}
+{% block content %}
+{%- import "_macros.html" as m -%}
+{%- set p = program -%}
+{%- macro neighbours(rows, filtered) -%}
+<div class="table-scroll">
+<table class="neighbours{% if filtered %} filtered{% endif %}">
+<thead><tr><th scope="col">Program</th><th scope="col">Signing</th><th scope="col">Upgrade authority</th><th scope="col">Quantum-vulnerable</th></tr></thead>
+<tbody>
+{% for n in rows %}
+<tr data-signing="{{ n.signing | map(attribute="class") | join(" ") }}" data-vulnerable="{{ n.primitives | map(attribute="confidence") | unique | join(" ") }}" data-authority="{{ n.authority if n.scanned else "unscanned" }}" data-search="{{ [n.name, n.id, n.upgrade_authority] | select | join(" ") | lower }}">
+<td>{{ m.program(root, n) }}{% if not n.scanned %}<div class="id">not scanned · invoked by {{ n.invoked_by | thousands }} program{{ "s" if n.invoked_by != 1 }}</div>{% endif %}</td>
+<td>{% for g in n.signing %}{{ m.signing(g) }} {% endfor %}</td>
+<td>{% if n.scanned %}{{ m.authority(n) }}{% else %}<span class="muted">—</span>{% endif %}</td>
+<td>{% for b in n.primitives %}{{ m.badge(b, "v") }} {% else %}<span class="muted">—</span>{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{%- endmacro -%}
+{%- macro counts(cs) -%}
+{% for c in cs %} · {{ c.programs | thousands }} {{ c.signing.phrase }}{% endfor %}
+{%- endmacro -%}
+
+<header class="program-head">
+<p class="crumbs"><a href="{{ root }}programs.html">Programs</a> / <code>{{ p.id }}</code></p>
+{% if p.name %}<h1>{{ p.name }} <span class="source">({{ p.name_source }})</span></h1>{% else %}<h1 class="id-title"><code>{{ p.id }}</code></h1>{% endif %}
+<p class="lead">{% if p.name %}<code>{{ p.id }}</code> · {% endif %}<a href="{{ explorer }}{{ p.id }}">Explorer</a>{% if p.scanned %} · loader {{ p.loader }}, {{ "upgradeable" if p.upgradeable else "not upgradeable" }}{% else %} · not scanned in this snapshot: a built-in, a closed program, or a key never deployed{% endif %} · snapshot {{ meta.date }}</p>
+</header>
+
+{% if p.scanned %}
+<section class="metrics" aria-label="Program at a glance">
+<div class="metric"><h2>Quantum-vulnerable</h2>{% if p.primitives %}<div>{% for b in p.primitives %}{{ m.badge(b, "v") }} {% endfor %}</div>{% else %}<p class="value">None found</p>{% endif %}<p class="note">post-quantum: {% if p.pq %}{% for b in p.pq %}{{ m.badge(b, "pq") }} {% endfor %}{% else %}none found{% endif %}</p></div>
+<div class="metric"><h2>Upgrade authority</h2>{% if p.authority in ["key", "pda"] %}<p class="value">{{ "Key" if p.authority == "key" else "PDA" }}</p><p class="note"><a class="addr" href="{{ explorer }}{{ p.upgrade_authority }}"><code>{{ p.upgrade_authority }}</code></a>{% if p.authority_programs is not none %} · controls <a href="{{ root }}search.html?q={{ p.upgrade_authority }}">{{ p.authority_programs | thousands }} program{{ "s" if p.authority_programs != 1 }}</a>, {{ p.authority_listed | thousands }} listed{% endif %}</p>{% elif p.authority == "immutable" %}<p class="value value-warn">Immutable</p><p class="note">can only migrate by redeploying</p>{% else %}<p class="value">Not profiled</p><p class="note">upgradeable; its authority is not in this snapshot</p>{% endif %}</div>
+<div class="metric"><h2>Invokes</h2>{% if p.calls %}<p class="value">{{ p.invokes | length | thousands }} <span class="unit">program{{ "s" if p.invokes | length != 1 }}</span></p><p class="note">reaches {{ p.reaches | thousands }} in all, a lower bound</p>{% else %}<p class="value">—</p><p class="note">no invocations in this snapshot</p>{% endif %}</div>
+<div class="metric"><h2>Invoked by</h2>{% if p.calls %}<p class="value">{{ p.invoked_by | length | thousands }} <span class="unit">program{{ "s" if p.invoked_by | length != 1 }}</span></p><p class="note">scanned programs whose invocation of it pqready reads</p>{% else %}<p class="value">—</p><p class="note">no invocations in this snapshot</p>{% endif %}</div>
+</section>
+
+<section class="panel">
+<h2>Cryptography</h2>
+<p class="sub">What pqready found in the program's own code. Every account and upgrade authority is also an Ed25519 key, which is not listed.</p>
+{% if p.findings %}
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Primitive or scheme</th><th scope="col">Class</th><th scope="col">Confidence</th><th scope="col">Evidence</th></tr></thead>
+<tbody>
+{% for f in p.findings %}
+<tr><td><code>{{ f.label }}</code></td><td>{{ f.class }}</td><td>{{ f.confidence | capitalize }}</td><td><code>{{ f.evidence }}</code></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p>No quantum-vulnerable or post-quantum evidence.</p>
+{% endif %}
+</section>
+
+<section class="panel" id="invokes">
+<div class="panel-head"><h2>Invokes</h2>{% if p.calls %}<p class="sub">{{ p.invokes | length | thousands }} program{{ "s" if p.invokes | length != 1 }}{{ counts(p.invokes_signing) }}</p>{% endif %}</div>
+<ul class="signing-legend" aria-label="Signing">
+<li><span class="sg sg-pda">PDA signs</span><span>The invoking program signs as one or more of its program-derived addresses: the invoked program acts with its authority.</span></li>
+<li><span class="sg sg-passed">Signers passed on</span><span>It adds no signer: the invoked program gets the signers it has, the transaction's keys or PDAs its own callers signed as.</span></li>
+<li><span class="sg sg-unknown">Signing unknown</span><span>pqready could not tell.</span></li>
+</ul>
+{% if not p.calls %}<p>This snapshot has no calls.csv.</p>{% elif p.invokes %}{{ neighbours(p.invokes, false) }}{% else %}<p>No invocation whose program ID pqready reads.</p>{% endif %}
+</section>
+{% endif %}
+
+<section class="panel" id="invoked-by">
+<div class="panel-head"><h2>Invoked by</h2>{% if p.calls %}<p class="sub">{{ p.invoked_by | length | thousands }} program{{ "s" if p.invoked_by | length != 1 }}{{ counts(p.invoked_by_signing) }}</p>{% endif %}</div>
+{% if not p.calls %}<p>This snapshot has no calls.csv.</p>{% elif p.invoked_by %}
+<form id="filter" class="filter" role="search" hidden>
+<label>Filter <input type="search" name="q" placeholder="Name, program ID or authority" autocomplete="off"></label>
+<label>Signing <select name="signing">
+<option value="any">Any</option>
+<option value="pda">PDA signs</option>
+<option value="passed">Signers passed on</option>
+<option value="unknown">Signing unknown</option>
+</select></label>
+<label>Quantum-vulnerable <select name="vulnerable">
+<option value="any">Any</option>
+<option value="confirmed">Confirmed</option>
+<option value="review">Review</option>
+<option value="">None found</option>
+</select></label>
+<label>Upgrade authority <select name="authority">
+<option value="any">Any</option>
+<option value="key">Key</option>
+<option value="pda">PDA</option>
+<option value="immutable">Immutable</option>
+<option value="unknown">Not profiled</option>
+</select></label>
+</form>
+<p class="sub">Named programs first, then by program ID · showing <span id="shown">{{ p.invoked_by | length | thousands }}</span> of {{ p.invoked_by | length | thousands }}</p>
+{{ neighbours(p.invoked_by, true) }}
+{% else %}<p>No scanned program's invocation of it that pqready reads.</p>{% endif %}
+</section>
+
+{% if p.history %}
+<section class="panel">
+<h2>History</h2>
+<p class="sub">One row per snapshot with the program, newest first. Invocations appear from the first snapshot with calls.csv.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Snapshot</th><th scope="col">Quantum-vulnerable</th><th scope="col">Post-quantum</th><th scope="col">Upgrade authority</th><th scope="col" class="num">Invokes</th><th scope="col" class="num">Invoked by</th></tr></thead>
+<tbody>
+{% for h in p.history %}
+<tr><td>{{ h.date }}</td><td>{% for b in h.primitives %}{{ m.badge(b, "v") }} {% else %}<span class="muted">—</span>{% endfor %}</td><td>{% for b in h.pq %}{{ m.badge(b, "pq") }} {% else %}<span class="muted">—</span>{% endfor %}</td><td>{{ {"key": "Key", "pda": "PDA", "immutable": "Immutable", "unknown": "Not profiled"}[h.authority] }}</td><td class="num">{% if h.invokes is none %}<span class="muted">—</span>{% else %}{{ h.invokes | thousands }}{% endif %}</td><td class="num">{% if h.invoked_by is none %}<span class="muted">—</span>{% else %}{{ h.invoked_by | thousands }}{% endif %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endif %}
+{% if p.calls and p.invoked_by %}<script src="{{ root }}static/filter.js" defer></script>{% endif %}
+{% endblock %}

@@ -310,9 +310,55 @@ fn programs_page() {
     assert_eq!(html.matches("<tr data-authority=").count(), programs.len());
     for p in &programs {
         assert!(
-            unescape(&html).contains(&format!(r#"href="{}{}""#, site::EXPLORER, p.id)),
-            "{} missing, or not linked to the explorer",
+            unescape(&html).contains(&format!(r#"href="programs/{}.html""#, p.id)),
+            "{} missing, or not linked to its page",
             p.id
         );
     }
+}
+
+/// Every program scanned, and every one invoked but not scanned, has a page named by its ID,
+/// linked to the explorer; search's index lists them all.
+#[test]
+fn program_pages() {
+    let out = build("program-pages");
+    let snapshots = site::load_snapshots(&manifest().join("tests/fixtures/data")).unwrap();
+    let details = aggregate::program_details(&snapshots);
+    for d in &details {
+        let html = fs::read_to_string(out.join(format!("programs/{}.html", d.id))).unwrap();
+        let html = unescape(&html);
+        assert!(
+            html.contains(&format!(r#"href="{}{}""#, site::EXPLORER, d.id)),
+            "{}",
+            d.id
+        );
+        let title = &html[html.find("<title>").unwrap()..html.find("</title>").unwrap()];
+        assert!(title.contains(&d.id), "{}: the title names its ID", d.id);
+    }
+    let p02 = unescape(&fs::read_to_string(out.join("programs/P02.html")).unwrap());
+    for text in [
+        "Bravo",
+        "PDA signs",
+        "Signers passed on",
+        r#"href="../programs/P01.html""#,
+        r#"href="../programs/P04.html""#,
+    ] {
+        assert!(p02.contains(text), "P02's page lacks {text}");
+    }
+    let system =
+        fs::read_to_string(out.join("programs/11111111111111111111111111111111.html")).unwrap();
+    assert!(system.contains("not scanned in this snapshot") && system.contains("P04.html"));
+
+    let index: serde_json::Value =
+        serde_json::from_slice(&fs::read(out.join("search.json")).unwrap()).unwrap();
+    assert_eq!(index.as_array().unwrap().len(), details.len());
+    assert!(out.join("search.html").is_file());
+}
+
+/// Each authority's count of all its programs opens search for it.
+#[test]
+fn authorities_link_to_search() {
+    let out = build("authorities-search");
+    let html = unescape(&fs::read_to_string(out.join("authorities.html")).unwrap());
+    assert!(html.contains(r#"href="search.html?q=Auth02""#));
 }

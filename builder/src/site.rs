@@ -1,7 +1,9 @@
 //! Writing the site: page contexts, rendering with minijinja, static files and
 //! the latest snapshot's CSVs for download.
 
-use crate::aggregate::{self, AuthoritySplit, Headline, PqSchemeCount, ProgramSummary, TrendPoint};
+use crate::aggregate::{
+    self, AuthoritySplit, Headline, PqSchemeCount, ProgramDetail, ProgramSummary, TrendPoint,
+};
 use crate::chart::{self, TrendChart};
 use crate::model::Snapshot;
 use crate::snapshot::{self, Meta};
@@ -120,6 +122,8 @@ struct IndexPage {
     trend_points: Vec<TrendPoint>,
     programs: Vec<ProgramSummary>,
     programs_total: usize,
+    /// The snapshot has calls.csv.
+    calls: bool,
     downloads: Vec<Download>,
 }
 
@@ -156,6 +160,30 @@ struct ProgramsPage {
     commit_href: Option<String>,
     tracker: Option<Repo>,
     programs: Vec<ProgramSummary>,
+    calls: bool,
+    /// How many programs the snapshot scanned, all of which search finds.
+    scanned: usize,
+}
+
+/// One program's page, under `programs/`.
+#[derive(Debug, Serialize)]
+struct ProgramPage<'a> {
+    root: &'static str,
+    nav: Vec<NavItem>,
+    meta: Meta,
+    commit_href: Option<String>,
+    tracker: Option<Repo>,
+    program: &'a ProgramDetail,
+}
+
+#[derive(Debug, Serialize)]
+struct SearchPage {
+    root: &'static str,
+    nav: Vec<NavItem>,
+    meta: Meta,
+    commit_href: Option<String>,
+    tracker: Option<Repo>,
+    scanned: usize,
 }
 
 #[derive(Debug, Serialize)]
@@ -274,6 +302,8 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         commit_href: commit_href.clone(),
         tracker: tracker(),
         programs: all_programs.clone(),
+        calls: latest.calls.is_some(),
+        scanned: latest.programs.len(),
     };
     let html = env
         .get_template("programs.html")?
@@ -300,7 +330,7 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
     let page = IndexPage {
         root: "",
         nav: nav("", "Overview"),
-        commit_href,
+        commit_href: commit_href.clone(),
         tracker: tracker(),
         meta: latest.meta.clone(),
         headline,
@@ -311,6 +341,7 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         trend_points,
         programs_total: all_programs.len(),
         programs: all_programs.into_iter().take(OVERVIEW_PROGRAMS).collect(),
+        calls: latest.calls.is_some(),
         downloads,
     };
     let html = env
@@ -318,6 +349,45 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         .render(minijinja::value::Serde(&page))
         .context("rendering index.html")?;
     report.write(out, "index.html", html.as_bytes())?;
+
+    // A page for every program scanned, and for every one invoked but not scanned, named by
+    // its ID: names need not be unique.
+    let details = aggregate::program_details(&snapshots);
+    let template = env.get_template("program.html")?;
+    for program in &details {
+        let page = ProgramPage {
+            root: "../",
+            nav: nav("../", "Programs"),
+            meta: latest.meta.clone(),
+            commit_href: commit_href.clone(),
+            tracker: tracker(),
+            program,
+        };
+        let html = template
+            .render(minijinja::value::Serde(&page))
+            .with_context(|| format!("rendering the page of {}", program.id))?;
+        report.write(
+            out,
+            &format!("programs/{}.html", program.id),
+            html.as_bytes(),
+        )?;
+    }
+
+    let index = serde_json::to_vec(&aggregate::search_index(&details))?;
+    report.write(out, "search.json", &index)?;
+    let page = SearchPage {
+        root: "",
+        nav: nav("", ""),
+        meta: latest.meta.clone(),
+        commit_href: commit_href.clone(),
+        tracker: tracker(),
+        scanned: latest.programs.len(),
+    };
+    let html = env
+        .get_template("search.html")?
+        .render(minijinja::value::Serde(&page))
+        .context("rendering search.html")?;
+    report.write(out, "search.html", html.as_bytes())?;
 
     // Static files: a flat directory, copied as is.
     let mut statics: Vec<PathBuf> = fs::read_dir(&config.static_dir)

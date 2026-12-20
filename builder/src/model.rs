@@ -2,9 +2,9 @@
 
 use crate::snapshot::{Meta, ProfileRow, RawSnapshot};
 use anyhow::{Result, bail};
-use pqready_schema::{Confidence, LoaderVersion, PqRow, VulnerableRow};
-use std::collections::BTreeMap;
-use std::path::PathBuf;
+use pqready_schema::{CallsRow, Confidence, LoaderVersion, PqRow, Signing, VulnerableRow};
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
 
 #[derive(Debug, Clone)]
 pub struct Program {
@@ -45,6 +45,58 @@ pub struct Snapshot {
     pub meta: Meta,
     pub programs: BTreeMap<String, Program>,
     pub has_profile: bool,
+    /// None when the snapshot has no calls.csv.
+    pub calls: Option<Calls>,
+}
+
+/// Each program, by ID, with the programs on the other end of its invocations and how each
+/// invocation is signed for, from calls.csv.
+pub type Edges = BTreeMap<String, BTreeMap<String, BTreeSet<Signing>>>;
+
+/// The call graph of a snapshot, from calls.csv: what pqready says each program invokes.
+#[derive(Debug, Clone, Default)]
+pub struct Calls {
+    /// For each invoking program, each program it invokes.
+    pub invokes: Edges,
+    /// For each invoked program, scanned or not, each program that invokes it.
+    pub invoked_by: Edges,
+}
+
+impl Calls {
+    /// The call graph from calls.csv's `rows`, whose programs are rows of scan_summary.csv:
+    /// `order`, its program IDs in its order. A row number outside it, or a row naming its
+    /// invoked program both ways or neither, is an error: the files come from one scan, and
+    /// their row orders agree.
+    fn from_rows(rows: Vec<CallsRow>, order: &[String], dir: &Path) -> Result<Calls> {
+        let id = |line: usize, row: usize| {
+            order.get(row).cloned().ok_or_else(|| {
+                anyhow::anyhow!(
+                    "{}: calls.csv row {line} names row {row} of scan_summary.csv, which has {}",
+                    dir.display(),
+                    order.len()
+                )
+            })
+        };
+        let mut calls = Calls::default();
+        for (i, r) in rows.into_iter().enumerate() {
+            let line = i + 1;
+            let program = id(line, r.program)?;
+            let invoked = match (r.invoked, r.invoked_key) {
+                (Some(row), None) => id(line, row)?,
+                (None, Some(key)) => key,
+                _ => bail!(
+                    "{}: calls.csv row {line} must name its invoked program by exactly one of \
+                     invoked and invoked_key",
+                    dir.display()
+                ),
+            };
+            let by = calls.invoked_by.entry(invoked.clone()).or_default();
+            by.entry(program.clone()).or_default().insert(r.signing);
+            let to = calls.invokes.entry(program).or_default();
+            to.entry(invoked).or_default().insert(r.signing);
+        }
+        Ok(calls)
+    }
 }
 
 impl Snapshot {
@@ -52,6 +104,7 @@ impl Snapshot {
     /// from scan_summary.csv are an error: the files come from one scan.
     pub fn from_raw(raw: RawSnapshot) -> Result<Self> {
         let mut programs: BTreeMap<String, Program> = BTreeMap::new();
+        let order: Vec<String> = raw.summary.iter().map(|s| s.program_id.clone()).collect();
         for s in raw.summary {
             let id = s.program_id.clone();
             let p = Program {
@@ -102,11 +155,16 @@ impl Snapshot {
                 .ok_or_else(|| missing("profile.csv", &id))?
                 .profile = Some(r);
         }
+        let calls = match raw.calls {
+            Some(rows) => Some(Calls::from_rows(rows, &order, &raw.dir)?),
+            None => None,
+        };
         Ok(Snapshot {
             dir: raw.dir,
             meta: raw.meta,
             programs,
             has_profile,
+            calls,
         })
     }
 }

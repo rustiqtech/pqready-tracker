@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{#- Search over every program with a page, from search.json: `scanned`, how many programs the
+    latest snapshot scanned. The results are built by static/search.js. -#}
+{% block title %}Search · Solana PQ Readiness Tracker{% endblock %}
+{% block content %}
+<header class="page-head">
+<div>
+<h1>Search</h1>
+<p class="lead">All {{ scanned | thousands }} programs in snapshot {{ meta.date }}, by name, program ID or upgrade authority, and the programs they invoke that were not scanned</p>
+</div>
+</header>
+
+<section class="panel">
+<form id="search" class="filter" role="search" action="search.html">
+<label>Search <input type="search" name="q" placeholder="Name, program ID or authority" autocomplete="off"></label>
+</form>
+<p class="sub" id="search-status" aria-live="polite">Search needs JavaScript to read the index of programs.</p>
+<div class="table-scroll">
+<table class="programs" id="search-results" hidden>
+<thead><tr><th scope="col">Program</th><th scope="col">Quantum-vulnerable</th><th scope="col">Post-quantum</th><th scope="col">Upgrade authority</th><th scope="col" class="num">Invoked by</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+{% endblock %}
