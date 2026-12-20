@@ -349,8 +349,12 @@ fn program_pages() {
         fs::read_to_string(out.join("programs/11111111111111111111111111111111.html")).unwrap();
     assert!(system.contains("not scanned in this snapshot") && system.contains("P04.html"));
 
-    let index: serde_json::Value =
-        serde_json::from_slice(&fs::read(out.join("search.json")).unwrap()).unwrap();
+    let script = fs::read_to_string(out.join("search-index.js")).unwrap();
+    let json = script
+        .strip_prefix("pqreadySearchIndex(")
+        .and_then(|s| s.strip_suffix(");\n"))
+        .unwrap();
+    let index: serde_json::Value = serde_json::from_str(json).unwrap();
     assert_eq!(index.as_array().unwrap().len(), details.len());
     assert!(out.join("search.html").is_file());
 }

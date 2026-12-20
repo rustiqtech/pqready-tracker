@@ -373,8 +373,10 @@ pub fn build(data: &Path, out: &Path, config: &Config) -> Result<Report> {
         )?;
     }
 
-    let index = serde_json::to_vec(&aggregate::search_index(&details))?;
-    report.write(out, "search.json", &index)?;
+    // The index as a script, which loads from a site opened from disk too (static/search.js).
+    let index = serde_json::to_string(&aggregate::search_index(&details))?;
+    let script = format!("pqreadySearchIndex({index});\n");
+    report.write(out, "search-index.js", script.as_bytes())?;
     let page = SearchPage {
         root: "",
         nav: nav("", ""),

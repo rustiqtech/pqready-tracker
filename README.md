@@ -22,7 +22,7 @@ Snapshots of [pqready](https://github.com/rustiqtech/pqready) scans and the stat
 - `builder/`: the site builder (Rust, minijinja templates). Reads every snapshot, writes the site: the
   overview, programs and authorities pages; a page per program under `programs/<program ID>.html`,
   for every program the latest snapshot scanned and every one its programs invoke that was not
-  scanned; and a search page over all of them, from `search.json`.
+  scanned; and a search page over all of them, from `search-index.js`.
 - `.github/workflows/publish.yml`: tests the builder, builds the site, deploys to GitHub Pages.
 
 ## Building locally

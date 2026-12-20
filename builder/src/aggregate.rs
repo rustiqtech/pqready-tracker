@@ -739,7 +739,7 @@ pub fn program_details(snapshots: &[Snapshot]) -> Vec<ProgramDetail> {
         .collect()
 }
 
-/// One program as search finds it: a JSON array, to keep search.json small. In order: its
+/// One program as search finds it: a JSON array, to keep search-index.js small. In order: its
 /// ID, name, upgrade authority's address, authority kind, quantum-vulnerable and post-quantum
 /// badges as [label, confidence] pairs, how many programs invoke it (null without calls.csv),
 /// and whether it was scanned.

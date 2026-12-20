@@ -1,15 +1,30 @@
-// Search over every program with a page, from search.json (aggregate::SearchEntry): the nav's box
-// on every page lists the best matches as one types, and the search page shows them all. Text from
-// the index is set as text, never as markup.
+// Search over every program with a page, from search-index.js (aggregate::SearchEntry): the nav's
+// box on every page lists the best matches as one types, and the search page shows them all. Text
+// from the index is set as text, never as markup. The index is a script rather than JSON so that
+// it loads from a site opened from disk too, where browsers refuse fetch. All of it is scoped to
+// this function, as other scripts on the page share the global scope.
+(() => {
 const script = document.currentScript;
 const root = script.dataset.root;
 const explorer = script.dataset.explorer;
 const SUGGESTIONS = 8;
 const RESULTS = 500;
 
+// The index, loaded once by a script that calls pqreadySearchIndex with it. A failed load is
+// forgotten, so the next search tries again.
 let index = null;
 function load() {
-  index ??= fetch(root + "search.json").then((r) => r.json());
+  index ??= new Promise((resolve, reject) => {
+    window.pqreadySearchIndex = resolve;
+    const loader = document.createElement("script");
+    loader.src = root + "search-index.js";
+    loader.onerror = () => {
+      index = null;
+      loader.remove();
+      reject(new Error("could not load " + loader.src));
+    };
+    document.head.append(loader);
+  });
   return index;
 }
 
@@ -77,7 +92,12 @@ function close() {
 
 async function suggest() {
   const text = box.value;
-  const found = await search(text);
+  let found;
+  try {
+    found = await search(text);
+  } catch {
+    return close();
+  }
   if (box.value !== text) return;
   list.replaceChildren(
     ...found.slice(0, SUGGESTIONS).map((e, i) => {
@@ -97,7 +117,7 @@ async function suggest() {
   setActive(-1);
 }
 
-box.addEventListener("focus", load, { once: true });
+box.addEventListener("focus", () => load().catch(() => {}), { once: true });
 box.addEventListener("input", suggest);
 box.addEventListener("keydown", (e) => {
   if (list.hidden) return;
@@ -143,13 +163,22 @@ if (results) {
 
   async function show() {
     const text = pageForm.elements.q.value;
-    const found = await search(text);
+    let found;
+    try {
+      found = await search(text);
+    } catch {
+      status.textContent = "The index of programs could not be loaded. Reload the page to try again.";
+      return;
+    }
     if (pageForm.elements.q.value !== text) return;
     results.tBodies[0].replaceChildren(...found.slice(0, RESULTS).map(row));
     results.hidden = found.length === 0;
     const q = text.trim();
     status.textContent = q === "" ? "Type a name, program ID or upgrade authority." : found.length === 0 ? `Nothing matches “${q}”.` : `${found.length.toLocaleString("en")} match “${q}”` + (found.length > RESULTS ? ` · showing the first ${RESULTS}` : "");
-    history.replaceState(null, "", q === "" ? location.pathname : "?q=" + encodeURIComponent(q));
+    // Keep the query in the address, where the browser allows it: not on a page opened from disk.
+    try {
+      history.replaceState(null, "", q === "" ? location.pathname : "?q=" + encodeURIComponent(q));
+    } catch {}
   }
 
   pageForm.elements.q.value = new URLSearchParams(location.search).get("q") ?? "";
@@ -158,3 +187,4 @@ if (results) {
   status.textContent = "Loading the index…";
   show();
 }
+})();
