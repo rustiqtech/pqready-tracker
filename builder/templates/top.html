@@ -1,0 +1,23 @@
+<!doctype html>
+{#- The site's top page: it leads to the first cluster's overview, and links every cluster for a
+    browser that does not follow the refresh. `clusters`: in the clusters file's order. -#}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url={{ clusters[0].id }}/index.html">
+<title>Solana PQ Readiness Tracker</title>
+<link rel="stylesheet" href="{{ clusters[0].id }}/static/site.css">
+<link rel="icon" href="{{ clusters[0].id }}/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="page">
+<main>
+<h1>Solana PQ Readiness Tracker</h1>
+<ul>
+{% for c in clusters %}<li><a href="{{ c.id }}/index.html">{{ c.name }}</a></li>
+{% endfor %}</ul>
+</main>
+</div>
+</body>
+</html>

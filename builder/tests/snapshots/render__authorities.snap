@@ -7,14 +7,17 @@ expression: html
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Authorities · Solana PQ Readiness Tracker</title>
+<title>Mainnet · Authorities · Solana PQ Readiness Tracker</title>
 <link rel="stylesheet" href="static/site.css">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="page">
 <nav class="site-nav" aria-label="Site">
+<div class="site-id">
 <a class="brand" href="index.html">pqready</a>
+<div class="clusters" role="group" aria-label="Cluster"><a href="..&#x2f;mainnet&#x2f;authorities.html" aria-current="true">Mainnet</a><a href="..&#x2f;edgenet&#x2f;authorities.html">Edgenet</a></div>
+</div>
 <ul>
 
 <li><a href="index.html">Overview</a></li>
@@ -25,7 +28,7 @@ expression: html
 
 </ul>
 <form class="site-search" role="search" action="search.html">
-<label><span class="visually-hidden">Search all programs</span><input type="search" name="q" placeholder="Search all programs: name, ID or authority" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list"></label>
+<label><span class="visually-hidden">Search all Mainnet programs</span><input type="search" name="q" placeholder="Search programs: name, ID or authority" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list"></label>
 <ul id="site-search-list" class="quick" role="listbox" aria-label="Matching programs" hidden></ul>
 </form>
 
@@ -92,13 +95,13 @@ expression: html
 
 </main>
 <footer class="site-footer">
-<p>Snapshot 2026-12-01 · pqready <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready&#x2f;tree&#x2f;bbbb222"><code>bbbb222</code></a> · slot 433,000,000</p>
+<p>Mainnet snapshot 2026-12-01 · pqready <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready&#x2f;tree&#x2f;bbbb222"><code>bbbb222</code></a> · slot 433,000,000</p>
 <p>Exposure, not exploitability: nothing listed here is attackable today.</p>
 
 <p>Source and data: <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker">OWNER&#x2f;pqready-tracker</a> · code <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker/blob/HEAD/LICENSE-APACHE">Apache-2.0</a> · data <a href="https:&#x2f;&#x2f;github.com&#x2f;OWNER&#x2f;pqready-tracker/blob/HEAD/LICENSE-CC">CC BY 4.0</a></p>
 
 </footer>
 </div>
-<script src="static/search.js" data-root="" data-explorer="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;" defer></script>
+<script src="static/search.js" data-root="" data-explorer="https:&#x2f;&#x2f;solscan.io&#x2f;account&#x2f;{address}" defer></script>
 </body>
 </html>

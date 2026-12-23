@@ -17,5 +17,5 @@
 
 {#- An upgrade authority: its kind, and its address under a key or PDA. -#}
 {%- macro authority(p) -%}
-{% if p.authority in ["key", "pda"] %}{{ "Key" if p.authority == "key" else "PDA" }}<div class="id"><a class="addr" href="{{ explorer }}{{ p.upgrade_authority }}"><code>{{ p.upgrade_authority }}</code></a></div>{% elif p.authority == "immutable" %}<strong class="warn">Immutable</strong>{% else %}<span class="muted">Not profiled</span>{% endif %}
+{% if p.authority in ["key", "pda"] %}{{ "Key" if p.authority == "key" else "PDA" }}<div class="id"><a class="addr" href="{{ p.upgrade_authority | explorer }}"><code>{{ p.upgrade_authority }}</code></a></div>{% elif p.authority == "immutable" %}<strong class="warn">Immutable</strong>{% else %}<span class="muted">Not profiled</span>{% endif %}
 {%- endmacro -%}

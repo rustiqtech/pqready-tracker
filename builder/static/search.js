@@ -6,7 +6,8 @@
 (() => {
 const script = document.currentScript;
 const root = script.dataset.root;
-const explorer = script.dataset.explorer;
+// The cluster's explorer page for an address: its URL holds {address} where the address goes.
+const explorer = (address) => script.dataset.explorer.replace("{address}", address);
 const SUGGESTIONS = 8;
 const RESULTS = 500;
 
@@ -154,7 +155,7 @@ if (results) {
       : [el("a", { className: "addr", href: page(id) }, el("code", { textContent: id }))];
     let who;
     if (!scanned) who = [el("span", { className: "muted", textContent: "Not scanned" })];
-    else if (AUTHORITY[kind]) who = [AUTHORITY[kind], el("div", { className: "id" }, el("a", { className: "addr", href: explorer + authority }, el("code", { textContent: authority })))];
+    else if (AUTHORITY[kind]) who = [AUTHORITY[kind], el("div", { className: "id" }, el("a", { className: "addr", href: explorer(authority) }, el("code", { textContent: authority })))];
     else if (kind === "immutable") who = [el("strong", { className: "warn", textContent: "Immutable" })];
     else who = [el("span", { className: "muted", textContent: "Not profiled" })];
     const callers = invokedBy === null ? el("span", { className: "muted", textContent: "—" }) : invokedBy > 0 ? el("a", { href: page(id) + "#invoked-by", textContent: invokedBy.toLocaleString("en") }) : "0";

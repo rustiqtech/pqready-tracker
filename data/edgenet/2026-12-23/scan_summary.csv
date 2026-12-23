@@ -1,0 +1,153 @@
+program_id,loader,upgradeable,e_machine,e_flags,parse_ok,error,parse_note,vulnerable,post_quantum,instructions_sysvar_compared,precompile_ids_unused,keccak_table,keccak_constants_inline,pda_off_curve_checks,unresolved_static_hashes,indirect_calls,roots_found,unknown_imports,addressing,allocator,summaries,summaries_writing_unknown,ceiling_joins
+134vdrN9E5mseEyUX3fojtCAWRbGYgXpde5N3DyFwnAu,v3,true,247,3,true,,,confirmed,,true,,false,0,0,0,20,true,,within_block,not_modelled: cursor stored above what it held at 0x100003e50,41,19,14
+14rRE8vcSwmxpunSfC64uuiTUW9AEWEV6qGViTtGX5jW,v3,false,247,3,true,,,,,false,,false,0,0,0,74,true,,within_block,bump_down at 0x300000000,123,68,788
+24NFe1yqfouGJXoA9U5AwwCtDbfh5gpm71JfBVzsnibN,v3,true,247,3,true,,,confirmed,,false,,false,0,0,0,0,true,,within_block,no_cursor,6,3,9
+2A3so8UgwB5TRcW6ZfC3w3E4tEx7ok7w5qFtD8yH3dCe,v3,true,247,3,true,,,,weak,false,,false,0,0,0,0,true,,within_block,no_cursor,71,11,560
+2LZp5PM1hi4bMRvKwuMRjMiErzn2cgnyzNGjjJXhGViM,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,bump_down at 0x300000000,82,41,129
+2uZvq8AibVpeonjR8kyfPA1d6XWE2RWETFKWBki58zSx,v3,true,247,3,true,,,review,,false,,false,0,0,0,8,true,,within_block,bump_down at 0x300000000,8,3,41
+2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG,v3,true,247,3,true,,,,,false,,false,1,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x10000d980,125,59,323
+36pYa6HG4U4GL6F1LRyU9nWwRYtiTTkBJXMrwEyqAhs3,v3,false,247,3,true,,,,review,false,,false,1,0,0,32,true,,within_block,bump_down at 0x300000000,268,127,1578
+38oq5EJiD8rkjzNpbtFeU3pozEbMpgDAeqRY8NUpRddv,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+39T8ZkNDccJhoY5iBSRfZ4iQpwFNSRwkn13RTj9bG6uK,v3,true,247,3,true,,,,,false,,false,0,0,0,72,true,,within_block,not_modelled: cursor stored above what it held at 0x10000ae38,74,42,1057
+3JyqScqfsTjPD7jGiBh2P9fquePCtGjTHzNZgGQTnvFM,v3,false,247,3,true,,,,,false,,false,0,0,0,20,true,,within_block,bump_down at 0x300000000,37,18,30
+3XA8daVjhxD6VARsjvsMAeAvZExcx5A398FkA8Cr676u,v3,true,247,3,true,,,,confirmed,false,,true,1,0,0,13,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x100007ff0,22,11,574
+3ezX8h9TWsLA9SjtueFsrYc9bvPTsFXKj3vMLawmgFQk,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,12,9,0
+3gUHpg8UgWjadEfjEA6dj6DLt5tA2eNxTxx8PqgaGzJB,v3,true,247,3,true,,,,confirmed,false,,true,0,0,0,13,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x100007cc0,22,11,570
+3rrDDckahtMZXiEruMXfEzAUzuTZ4zwToVMGkuKrrXRJ,v3,true,247,3,true,,,confirmed,,true,,false,1,0,0,99,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x10000e368,361,298,1057
+3tdkD7PwFnHv5fqd59xYuNpFUWnD5PPvFKRxHtiVigmL,v3,true,247,3,true,,,confirmed,,false,,false,0,0,0,66,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x1000065f0,169,110,97
+49GhMDTgkTmWUBMQPq3NCMtHGqEmXKvBxZxafYmgFHNd,v3,true,247,3,true,,,confirmed,,false,,false,0,0,0,0,true,,within_block,no_cursor,30,12,54
+4CekFMuJ4EPvL2fNAtspx7udg52mskPawzeABrxjWAnb,v3,true,247,3,true,,,,weak,false,,true,0,0,0,187,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x1000acc50,162,105,17323
+4DEGDrKJWAptTqWTeYvG2TBba5De1vkWyLvnVoqLVqVY,v3,true,247,3,true,,,,,false,,false,0,0,0,62,true,,within_block,not_modelled: cursor stored above what it held at 0x100008380,405,235,334
+4HukJYCBFPNHr1uvdPogLqo83e7X24fmDP7sSj9aj89G,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+4TvxbVZ8LK1kXCqZHM8penVFwNocJVcpbDHxpifWGCJs,v3,true,247,3,true,,,,confirmed,false,,true,1,0,0,13,true,,within_block,no_cursor,24,7,625
+4pSnMsRBvR9TmUbA4C49rVViVrD8U9iRzxzPLfShApo3,v3,true,247,3,true,,,,,false,,false,0,0,0,8,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x100000478,88,59,22
+4y3GedtT2dARUaTNMD5XDetmuABZp3yks2mPgPYiXGSK,v3,true,247,3,true,,,,confirmed,false,,false,1,0,0,8,true,,within_block,no_cursor,24,7,55
+56Jtv4y8irdzg3KzfmWzH2krRHnRkJgaBZ4JbQ9T539s,v3,true,247,3,true,,,,,false,,false,0,0,0,72,true,,within_block,not_modelled: cursor stored above what it held at 0x10000cd00,75,42,961
+59yXGoEFHu2MuAnGhK9BHDBcTEgo9K6DYQbUTp5rcxfL,v3,true,247,3,true,,,,,false,,false,0,0,0,181,true,,within_block,not_modelled: cursor stored above what it held at 0x100049378,806,584,1348
+5JK7rX1gxtQsB3f3QEYUFVWFf2f1etZQf5S8xJvRU2Ho,v3,true,247,3,true,,,,weak,false,,false,17,0,0,87,true,,within_block,not_modelled: cursor stored above what it held at 0x100016928,229,155,773
+5nb2GLDGT5xeyLtRZYtTDfTduNLV7txWji4nQf3SK2Y7,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+5rLJuqnocLK4pFWLNK75ujD84QvMj8UMjzZC5neEbMPf,v3,true,247,3,true,,,confirmed,weak,true,,false,16,0,0,8,true,,within_block,no_cursor,100,52,499
+5vNvSmYCwiHyWRzp7Dno1CJZ1BrM5PLrHSfrfoKV7VPF,v3,true,247,3,true,,,confirmed,,true,,false,0,0,0,98,true,,within_block,not_modelled: cursor stored above what it held at 0x100022da8,284,184,628
+5voxUji6ULmdAXMiPHxtAaRr8TEKLGLGhdVexS182nNr,v3,true,247,3,true,,,,,false,,false,0,0,0,20,true,,within_block,bump_down at 0x300000000,37,18,30
+5w5fRwF47hr19FwNpidHeTSc7n4h925rLXw8oRZVrjzd,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+5yQXoCg2JBvPBYbbtWozf7gigCRXj7CBbXmPxHJneXJ5,v3,true,247,3,true,,,confirmed,weak,false,,false,16,0,0,12,true,,within_block,no_cursor,38,15,288
+62vD7rf8fwFjzJs4YU1QRpPBoavLdQe9yDD6Z2qDoFnf,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+678bTbvbirVyS7wgcpARR2jkMN4B2bjoBPujw6MoVgLe,v3,true,247,3,true,,,weak,confirmed,true,,false,16,0,0,79,true,,within_block,not_modelled: cursor stored above what it held at 0x1000105a0,262,132,519
+6A9UiJMhPwRq1fJVo3hmfXzfmynRbT1AZkbxfZiiTVWw,v3,true,247,3,true,,,confirmed,,true,,false,1,0,0,95,true,,within_block,not_modelled: cursor stored above what it held at 0x100010a80,341,244,1164
+6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh,v3,true,247,3,true,,,,weak,false,,false,16,0,0,8,true,,within_block,no_cursor,28,12,264
+6SnaJuD3Tj3udLrG7GHjgFMMiWYWYMHJfWdAxLCJn56N,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,20,3,7
+6f5LnCKFbMRp9TjC6ydVWpNcMpKbZv4ctvpAHQQLwGUA,v3,true,247,3,true,,,confirmed,weak,false,,false,16,0,0,12,true,,within_block,no_cursor,38,15,288
+6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x100007590,88,38,70
+6wX7iorxHrJQWCJeBysxdu8tssuTyigZFMsJu8hn9LpY,v3,true,247,3,true,,,weak,weak,true,,false,1,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x10001f400,290,140,257
+7AmUP9NpxCfdxAbtG8shPNQNitHj2A8juXoyFyPA143L,v3,true,247,3,true,,,,,false,,false,0,0,0,16,true,,within_block,not_modelled: heap address passed to a call writing through it at 0x100002ba8,18,11,32
+7DxPg2n5Sn4sd2QtKfgQPpjLRDdGfsPUQ5xM7mvq25Cq,v3,true,247,3,true,,,,confirmed,false,,true,1,0,0,13,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x100007ff0,22,11,574
+7HpZYXNdcjPp7zQ3u3evHtXx5kphnd4XhyzoQRHreCHQ,v3,true,247,3,true,,,,,false,,false,0,0,0,74,true,,within_block,bump_down at 0x300000000,123,68,788
+7Lk1SAcwamUtzAeCXDZzc8hfUey1dJwd5PUuf7nqUZjj,v3,true,247,3,true,,,,,false,,false,0,0,0,62,true,,within_block,not_modelled: cursor stored above what it held at 0x100002340,96,51,107
+7ZUr714ALDawD4y36FkBxR6JRyRzctE8qCHgzYSd67bs,v3,true,247,3,true,,,,,false,,false,0,0,0,65,true,,within_block,bump_down at 0x300000000,64,31,167
+7fAqQn6AK7UCbLP3dKF2sTQ1kKZFLHtUpuXsoRaiiLMe,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+7uk7Y6RjeMLZGYGUEZW8DCzoDZJLnHtTmbB8evrGpg6C,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,4,3,7
+7v9FqAs6c9qeobG8tPzUo8RnqbYHFmN1DoZ8TM8rZrhD,v3,true,247,3,true,,,confirmed,weak,false,,false,16,0,0,8,true,,within_block,no_cursor,93,50,499
+86Jpbm6rokbTR2Rrmfqx6kz374GqywaqDmSuDyf9y3CL,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,20,3,7
+8KCBFakSpMzKHjpEoWkz2595q8X53UoiwiueagYvHFGB,v3,true,247,3,true,,,,,false,,false,0,0,0,63,true,,within_block,bump_down at 0x300000000,76,33,177
+8ULWnKryb5mmV1RJbaBje9ctzszmHeWYKzignqBZud85,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,bump_down at 0x300000000,82,41,129
+8XU41dLAdEoVKf9Wr2wbd8y9dqJqAreYigN6ZUJYM1Ke,v3,true,247,3,true,,,,,false,,false,0,0,0,18,true,,within_block,no_cursor,46,26,11
+8Xdcfgvi1S4hKeEe16VBbMEHqiC2hpNYSsDuh8TRJKaG,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+8d13R8XRXPS2xLUDxngSPrPDWRyM12LRrKMJES46d6iH,v3,true,247,3,true,,,,,false,,false,1,0,0,62,true,,within_block,bump_down at 0x300000000,113,65,104
+8g1iFffdk1rijdWT6dCTbnAdzB3FSc3bzeLAiUKcTrEp,v3,true,247,3,true,,,,confirmed,false,,false,0,0,0,8,true,,within_block,no_cursor,15,7,7
+8idzNFsgMoQX2L67NhisaMjHUgKsdWKcgMyL9pvMGSQ6,v3,true,247,3,true,,,,confirmed,false,,true,1,0,0,13,true,,within_block,no_cursor,24,7,625
+8mCqLSwvvwAhbe3rYFkU92EjS192jdbnnKw5nku6Biya,v3,true,247,3,true,,,,weak,false,,false,17,0,0,0,true,,within_block,no_cursor,31,15,576
+9Hr6KemkELSABD1cGdjTzu45xRYwwuoavA5goHx17yMA,v3,true,247,3,true,,,confirmed,weak,false,,false,16,0,0,12,true,,within_block,no_cursor,38,15,288
+9SMPv4bwWquo7yKKoRV6cKNqPkD3D985tMYMH2MGRw6m,v3,true,247,3,true,,,,,false,,false,0,0,0,62,true,,within_block,bump_down at 0x300000000,117,64,104
+9XQgDaPMvn4CES2eRPKBggufz9jX5UARYwCoB87dHDzH,v3,true,247,3,true,,,,confirmed,false,,false,16,0,0,8,true,,within_block,no_cursor,14,8,186
+9qw32LYHTmRJLAymXmwPnj4FrZJpWzU7RrAUwQf5NWoc,v3,false,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,bump_down at 0x300000000,60,25,80
+9w8fFQzcphStcjbwiBTcJRksQVB8Eps64uoBYeoMJyFM,v3,true,247,3,true,,,,weak,false,,true,0,0,0,187,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x1000acc50,162,105,17323
+9yVCRB3YaUsS8QFcDSZfozU3WJg1FTufWT5L55e8tvsm,v3,true,247,3,true,,,,weak,false,,false,0,0,0,8,true,,within_block,no_cursor,30,9,23
+A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x100010dd0,126,59,325
+A558ALJknQXBrbUX39gbS1gE5ZmcekJyJSddoe3fsbP4,v3,true,247,3,true,,,,,false,,false,0,0,0,72,true,,within_block,not_modelled: cursor stored above what it held at 0x10000c970,75,42,961
+AD9moLNqUE2f1UAHuC6X9Vrdgd92FRvUVHQKfqau5fn2,v3,true,247,3,true,,,,,false,,false,0,0,0,62,true,,within_block,not_modelled: cursor stored above what it held at 0x100008358,404,235,334
+AHEJaNSLAnqKmhNGGz4fQ4bYeMWQbf1yG3hWiudk7656,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,bump_down at 0x300000000,82,38,89
+AUhLVmKtV89wJABvDJgSHALepcW292o6vXBWDXo1Vv9c,v3,true,247,3,true,,,,review,false,,false,1,0,0,32,true,,within_block,bump_down at 0x300000000,268,127,1578
+AXB6bAkW4VaAyGcMXMP5ocyCNxGmsXVpbQoapR6Q8Mcm,v3,true,247,3,true,,,weak,,true,,false,0,0,0,31,true,,within_block,bump_down at 0x300000000,47,27,12
+AaxpyF3tCcP9bnkwKgJDndzRQWuiUmZrNbGg1FMJLmeJ,v3,true,247,3,true,,,,confirmed,false,,false,0,0,0,0,true,,within_block,no_cursor,13,2,7
+AddressLookupTab1e1111111111111111111111111,v3,true,247,0,true,,,,,false,,false,0,0,0,89,true,,within_block,bump_down at 0x300000000,194,128,767
+AmJPMQRfgeuVnGvpsXrPMNP5uTQHH2cyHyBfgS9cvfCT,v3,true,247,3,true,,,,confirmed,false,,true,1,0,0,13,true,,within_block,no_cursor,24,8,625
+B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x100008aa0,86,40,67
+B7cwD2AkYVxD9uAuMxQSFJHCHo8ztFbszF9BpGGq7QQM,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,4,3,7
+BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x100003de0,76,35,66
+BEo5KjLskjcXJMNvrXpwHdz4iNnaFPDve6Fe3JMDpgJm,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+BJ8HeM1689FaUhsTXdx4ARPDvJwLBVj6K6vZk4DspN4H,v3,true,247,3,true,,,review,,false,,false,0,0,0,8,true,,within_block,bump_down at 0x300000000,8,3,41
+BWcVYDMp5eqkNFBfD4BdAPTvouGPPiFRZWbtb6h5sgoe,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+BXp3wzTtNoZ5etgpJqZKJCsg7BPpVXxxTpEJ6HfvUQ84,v3,true,247,3,true,,,,confirmed,false,,false,16,0,0,0,true,,within_block,no_cursor,38,22,639
+BYNvZCX1rmtg63PMYX385VZfugAVEPFGdW7Rcr6YEAi5,v3,true,247,3,true,,,,,false,,false,1,0,0,63,true,,within_block,bump_down at 0x300000000,88,44,44
+BaBGKiGZxNxfSfeRTFHyYWh15m11bqEj4Dj6eRhhFqfU,v3,true,247,3,true,,,,confirmed,false,,false,16,0,0,8,true,,within_block,no_cursor,11,7,184
+BnkAG2HW5RBQvjqZwXtnuTeCsDvt8sFoAubpAG7Eg3D9,v3,true,247,3,true,,,,,false,,false,0,0,0,100,true,,within_block,not_modelled: cursor stored above what it held at 0x100023810,380,272,778
+BnkCcqcTkuyKCRmxX4YmjAh5JYddVGz8iR5DLFURaPBj,v3,true,247,3,true,,,,,false,,false,0,0,0,8,true,,within_block,no_cursor,60,32,29
+BnkGG11nrHy2B12wVQeFGZmcddsFvFravRCKQ1oiRAYG,v3,true,247,3,true,,,,,false,,false,1,0,0,8,true,,within_block,no_cursor,20,13,7
+BnkHubTviXP313NBdhRuV9KNwUMGbHNwf56LKZYnDKS4,v3,true,247,3,true,,,,,false,,false,1,0,0,0,true,,within_block,no_cursor,4,2,7
+BnkNmYgsU7DtGXLX5Yc4pmRBsqGLZt2cik7dcYUg5q4E,v3,true,247,3,true,,,,,false,,false,1,0,0,8,true,,within_block,no_cursor,17,10,7
+BnkRiay13MKxbuCpeungrzzrCX3FS3gnpnHhbj67KvB3,v3,true,247,3,true,,,,,false,,false,1,0,0,8,true,,within_block,no_cursor,18,13,7
+BnkoCSMs88xMgAsSadGLLtuHpD9kVZ2GYzh2vAAHsYEf,v3,true,247,3,true,,,,,false,,false,1,0,0,8,true,,within_block,no_cursor,19,14,7
+BqtcDdRuXQ9cGxqEZL9YTSwMXLqRELHostV7rvbnf8y5,v3,true,247,3,true,,,,confirmed,false,,false,0,0,0,8,true,,within_block,no_cursor,24,6,7
+CSQxrzRePVGfqwj2GHUPG47UdWCU5mVzFwMQGsWLH5Pm,v3,true,247,3,true,,,,,false,,false,0,0,0,62,true,,within_block,not_modelled: cursor stored above what it held at 0x1000024e0,96,51,107
+CV6eQx6vqekX8jtnojtiXKWDQJ6iCu5iFLeCpkQTzKG3,v3,true,247,3,true,,,,weak,false,,false,16,0,0,8,true,,within_block,no_cursor,30,12,266
+CWSpjDVMTpnnxadpt99jxDML7zKN2CNP4fKpBNt4Rbug,v3,true,247,3,true,,,weak,,true,,false,0,0,0,8,true,,within_block,no_cursor,29,19,107
+Cef1EUTwqNzVMbRUn49wC2ZdJyjFLJedBCy9Tqjfj6Mq,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x100004d40,80,34,67
+CnXvDg8GbXtS9FtpLEuJmnHBP7aNEqgt45GAWCPpmNMJ,v3,true,247,3,true,,,review,,false,,false,0,0,0,8,true,,within_block,bump_down at 0x300000000,8,3,41
+Config1111111111111111111111111111111111111,v3,true,247,0,true,,,,,false,,false,0,0,0,80,true,,within_block,not_modelled: cursor stored above what it held at 0xa48,163,108,1258
+Csshk87YJRBVVn5v6Zt3jrL26SJyP3WqrhSkSi8hs4BP,v3,true,247,3,true,,,,confirmed,false,,false,16,0,0,0,true,,within_block,no_cursor,38,22,639
+CzxBxTxhhiuQG9LKu4yrV6tZ371UWGRFZg9m2RZAXoZ4,v3,true,247,3,true,,,,,false,,false,0,0,0,62,true,,within_block,bump_down at 0x300000000,117,64,104
+D4a4AEBgg3v6yYJVWS7c5wLiz4R3pAtufEuB6xjBoGg1,v3,true,247,3,true,,,,,false,,false,0,0,0,63,true,,within_block,bump_down at 0x300000000,75,33,177
+D6xQFYG6NXYwh5C3J7HfoQrezBbfe867PZivQHgPmGgW,v3,true,247,3,true,,,,,false,,false,16,0,0,15,true,,within_block,no_cursor,34,22,112
+DCHSF47df9XJrRTNiXpPvE8iLGuWQjQZvUJkv5JLUQRG,v3,true,247,3,true,,,weak,weak,true,,false,1,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x10001f400,290,140,257
+DLSGZXT4NpT1SWVp7579VxQFSiw2bwDRhV9QPtH8T8zV,v3,true,247,3,true,,,,confirmed,false,,false,1,0,0,0,true,,within_block,no_cursor,1,1,1
+DPFp295YMGy8LkXRhNDSW74RQj4DVYKYkiVhcVrQkjDD,v3,false,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,bump_down at 0x300000000,55,24,80
+DWuJW7V1xfDGYWmSHLuiCCxaL2Hux4ScUs8fizn9KMV7,v3,true,247,3,true,,,confirmed,,true,,false,0,0,0,20,true,,within_block,not_modelled: cursor stored above what it held at 0x100003e18,41,19,12
+DY8fjGtcbjPP7FnPxDVcMD64QaxcfzTZi5zt993pzjUP,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+DbtwJUKgyCDmYds6k1137Pq28hX9g12LtfCWLkDHAzib,v3,true,247,3,true,,,weak,,true,,false,0,0,0,8,true,,within_block,no_cursor,21,13,53
+DpSi83GEsZ7yuDPajX7s7GxHyPihvJDyvtfQ6jC9NFMD,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+EmUC5LgbaeVRd8H5Zav3jcR2UAPfdcTZM9tYgwREiBx3,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+Embz4b5WmQkmKQyp34mh5MX9Px3YJ4owFzEr3Pkfh1Un,v3,true,247,3,true,,,,,false,,false,0,0,0,16,true,,within_block,not_modelled: heap address passed to a call writing through it at 0x100002be0,17,10,23
+EqZwWGsch3HjrA3MbibDVaVY8zNwJwdcXKQjgzSStP64,v3,true,247,3,true,,,,confirmed,false,,true,0,0,0,23,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x100009a40,26,15,1470
+EseGqLrZMDvX447UtqN1BWdvEBABbqhxA5EEempEHcwg,v3,true,247,3,true,,,,,false,,false,0,0,0,72,true,,within_block,not_modelled: cursor stored above what it held at 0x100010d30,80,46,323
+Ew8wdBjVctCHTZLZ5GCQKMV2L86ikjNS1Nr9QMWuf2r6,v3,true,247,3,true,,,,,false,,false,0,0,0,408,true,,within_block,not_modelled: heap address passed to a call writing through it at 0x1000dc820,219,151,1163
+F4Q1i1KdXiiPnUx6i1F4HYawwwKLrsvwzN4t2FZVDMjQ,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,4,3,7
+F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,bump_down at 0x300000000,81,33,69
+F9CYwgmhpu8RFvsjmodxhUm1ELpdCsPmojHYttwnhQRM,v3,true,247,3,true,,,,,false,,false,0,0,0,12,true,,within_block,no_cursor,150,66,12
+FcSXVKRrNtx9VNKjUrk8JtFxLQGwqSnTFT74KTiEUAPq,v3,true,247,3,true,,,,,false,,false,16,0,0,15,true,,within_block,no_cursor,31,21,110
+Feature111111111111111111111111111111111111,v3,true,247,0,true,,,,,false,,false,0,0,0,66,true,,within_block,bump_down at 0x300000000,106,71,60
+FehmMuUKhvKzrnv3UqERrh1hfKb9KTKwRCLCgxey6SPJ,v3,true,247,3,true,,,,confirmed,false,,true,1,0,0,13,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x1000080d8,21,10,594
+FicArz8pWhsCGQJTVnZB8ewxpxvYKnWj9KjaMcng89xs,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+FoQ2tiLb5hLQ46LQUoJexjYATzG9bnBiJMrZmLADhBq8,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+G1AfX8LeDmURfjxSiJGxVo9ctYELKDpwT5houDsrpAAZ,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+G1CQ74Pi9iP8LXQ1MSVBUK5vqkZ6tbWWbaqaD6Q4y8t8,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r,v3,true,247,3,true,,,,,false,,false,0,0,0,64,true,,within_block,not_modelled: cursor stored above what it held at 0x100009ee8,90,40,67
+GYyCLjZg18mn5uSZSQjbagZyBBx4jGjRnvA2NSo51wJB,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+GhbFsGz7iUPY6zNfYFsJbhvwF2gNns5Un8PNv2KRGwav,v3,true,247,3,true,,,,confirmed,false,,false,0,0,0,8,true,,within_block,no_cursor,18,8,12
+Gs1LC2bDTkpRYeNhCqk5igZnSL4BNocuiStAr5A7BHVA,v3,true,247,3,true,,,,,false,,false,0,0,0,20,true,,within_block,bump_down at 0x300000000,26,15,5
+GzSjPJD9P76nafHiuCgG2zyjdRSRaFtxo9Dq93uiG9dK,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+H1os6Kd9Jyk7y8hcr7qfTwWh6GcKLS4ip2YpL5Z8bj46,v3,true,247,3,true,,,,,false,,false,2,0,0,0,true,,within_block,no_cursor,1,1,1
+H6mpxYJ8neJVDgANajj94TRssbaybkcTCMbug7a7Wdbq,v3,true,247,3,true,,,,,false,,false,0,0,0,20,true,,within_block,bump_down at 0x300000000,26,15,5
+H7xGPRQYdDiYVSSHncD28rmw6dmuzd76hmZVkaYLsLGY,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+HC9kmfzbpfeUySZZxc713xyYnSfDxMbyk8f6UYb2jj7v,v3,true,247,3,true,,,,,false,,false,0,0,0,73,true,,within_block,not_modelled: cursor stored above what it held at 0x100005158,202,126,81
+HDNyTFV8Z7UKeyDiYbPGtcZu6GcpnXyhVvgDJ3tdvnEM,v3,true,247,3,true,,,confirmed,,false,,false,0,0,0,0,true,,within_block,no_cursor,3,2,0
+HE1QAM64pHZLbXC51SZv6anrFdCRGLzQ3QFshELgBK2U,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+HV8CEQdKuawp3wTGuQUj6UYVcjFoxSZb7vkyFqkT5VJW,v3,true,247,3,true,,,,,false,,false,1,0,0,126,true,,within_block,not_modelled: cursor stored above what it held at 0x1000528f0,768,577,1084
+HfRMxNzQhhm36DwTScz5uGteYNAm9wemZDwkURjKTRqj,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+HfpqtsMrhkqjkhMWwuYUNFrSvRDvRsZxEgGH7FByKz8q,v3,true,247,3,true,,,confirmed,,true,,false,0,0,0,96,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x1000123c8,141,75,231
+HmG7PP338D3NUQJ2oZkiGgtdH6onGAZgxoEFadWBT8up,v3,true,247,3,true,,,,confirmed,false,,false,1,0,0,0,true,,within_block,no_cursor,1,1,1
+HpJKHWtFLa7qc1j84RJfH6T7py2SpwqThmvPaitghCna,v3,true,247,3,true,,,,confirmed,false,,true,0,0,0,18,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x100008338,24,13,1020
+J1mHw5Tda7FrrtUeyte9bhgtRyYMWnNmy4X2Vn7JcbF6,v3,true,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,2,0,0
+Memo4c2pN8afCj432Lb7RMVKi9PbQnnW7ewFFaV3oAH,v3,true,263,0,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,2,0,0
+N5iZ8x8TfwcWTwvnLWDXqgysc4bWm5LgDsAZH7dspmY,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+Pomf7RXgyL15WVZnutXwgTMe4UeHACT41fyPwiZCYWN,v3,true,247,3,true,,,,,false,,false,0,0,0,20,true,,within_block,bump_down at 0x300000000,37,18,30
+Sc4biotXbfF45wN3Ep7eUr2qxguGcuw3WgCzp8Trs9j,v3,true,247,3,true,,,,weak,false,,true,0,0,0,187,true,,within_block,not_modelled: cursor stored below the heap's blocks at 0x1000acc50,162,105,17323
+Stake11111111111111111111111111111111111111,v3,true,263,0,true,,,,,false,,false,0,0,0,44,true,,within_block,bump_down at 0x300000000,189,105,880
+TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA,v3,true,263,0,true,,,,,false,,false,0,0,0,8,true,,within_block,no_cursor,23,7,114
+TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb,v3,true,263,0,true,,,confirmed,,true,,false,0,0,0,74,true,,within_block,bump_down at 0x300000000,510,227,1674
+adrvz4eRMTmWVHZZunayhAnuF8nWJtMi93T9sftn4zc,v3,true,247,3,true,,,,weak,false,,false,1,0,0,62,true,,within_block,bump_down at 0x300000000,113,65,104
+sWigdQSyRgvCwQ4RbWyA82CzWVNENPbk4GXNNvkmpoj,v3,true,247,3,true,,,confirmed,confirmed,true,,false,0,0,0,55,true,,within_block,bump_down at 0x300000000,316,125,3341
+wM3iuhuva1jNWsFobAShShkLwV8YzVeZXY2WefrAKdH,v3,false,247,3,true,,,,,false,,false,0,0,0,0,true,,within_block,no_cursor,1,0,0
+Memo1UhkJRfHyvLMcVucJwxXeuD728EqVDDwQDxFMNo,v1,false,247,0,true,,dynamic tables outside loaded segments; read from section headers,,,false,,false,0,0,0,9,true,,within_block,no_cursor,57,21,34
+ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL,v2,false,247,0,true,,,,,false,,false,0,0,0,35,true,,within_block,not_modelled: heap address passed to a call writing through it at 0x13008,139,64,47
+Feat1YXHhH6t1juaWF74WLcfv4XoNocjXA6sPWHNgAse,v2,false,247,0,true,,dynamic tables outside loaded segments; read from section headers,,,false,,false,0,0,0,44,true,,within_block,not_modelled: cursor address in read-only data at 0x285a0,484,193,91
+MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr,v2,false,247,0,true,,dynamic tables outside loaded segments; read from section headers,,,false,,false,0,0,0,37,true,,within_block,not_modelled: cursor address in read-only data at 0xe390,235,96,111

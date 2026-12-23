@@ -1,4 +1,4 @@
-//! The numbers the overview shows, on the fixture snapshots in tests/fixtures/data.
+//! The numbers the overview shows, on the fixture snapshots in tests/fixtures/data/mainnet.
 //! Each fixture program covers one case; the comments say which.
 
 use pqready_schema::{Confidence, PqKind};
@@ -8,7 +8,8 @@ use pqready_tracker_builder::site::load_snapshots;
 use std::path::Path;
 
 fn snapshots() -> Vec<Snapshot> {
-    load_snapshots(&Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/data")).unwrap()
+    load_snapshots(&Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/data/mainnet"))
+        .unwrap()
 }
 
 fn latest() -> Snapshot {
@@ -306,7 +307,8 @@ fn search_finds_every_page() {
 /// neither, is refused: the two files come from one scan and their row orders agree.
 #[test]
 fn calls_csv_must_agree_with_scan_summary() {
-    let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/data/2026-12-01");
+    let fixtures =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/data/mainnet/2026-12-01");
     let cases = [
         (
             "0,10,,signed",

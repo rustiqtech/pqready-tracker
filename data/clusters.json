@@ -1,0 +1,4 @@
+[
+  {"id": "mainnet", "name": "Mainnet", "explorer": "https://solscan.io/account/{address}"},
+  {"id": "edgenet", "name": "Edgenet", "explorer": "https://explorer.solana.com/address/{address}?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com"}
+]

@@ -32,6 +32,13 @@ h1, h2, p { margin: 0; }
 
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .site-nav .brand { font-weight: 700; font-size: 16px; color: var(--ink); text-decoration: none; }
+.site-nav .site-id { display: flex; align-items: center; gap: 12px; }
+/* The cluster switch: the same page on each cluster, the current one filled. */
+.site-nav .clusters { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 13px; }
+.site-nav .clusters a { min-height: 32px; padding: 0 10px; }
+.site-nav .clusters a + a { border-left: 1px solid var(--line); }
+.site-nav .clusters a:hover { color: var(--ink); background: var(--line-2); }
+.site-nav .clusters a[aria-current="true"] { background: var(--ink); color: var(--surface); font-weight: 600; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
 .site-nav a, .site-nav .pending { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: var(--ink-2); }
 .site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--ink); }

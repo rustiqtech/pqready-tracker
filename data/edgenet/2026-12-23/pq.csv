@@ -1,0 +1,76 @@
+program_id,kind,scheme,class,confidence,form,address,windows_matched,windows_tried,code_refs,matched,count
+2A3so8UgwB5TRcW6ZfC3w3E4tEx7ok7w5qFtD8yH3dCe,constant,babybear p,pq_implementation,weak,,,,,,0x78000001,1597
+36pYa6HG4U4GL6F1LRyU9nWwRYtiTTkBJXMrwEyqAhs3,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
+36pYa6HG4U4GL6F1LRyU9nWwRYtiTTkBJXMrwEyqAhs3,hash_chain,winternitz,pq_implementation,review,sol_sha256,0x10001f400,,,,,1
+3XA8daVjhxD6VARsjvsMAeAvZExcx5A398FkA8Cr676u,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x1c0,3,3,10,,
+3XA8daVjhxD6VARsjvsMAeAvZExcx5A398FkA8Cr676u,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,6
+3gUHpg8UgWjadEfjEA6dj6DLt5tA2eNxTxx8PqgaGzJB,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x1b0,3,3,11,,
+3gUHpg8UgWjadEfjEA6dj6DLt5tA2eNxTxx8PqgaGzJB,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,6
+4CekFMuJ4EPvL2fNAtspx7udg52mskPawzeABrxjWAnb,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
+4TvxbVZ8LK1kXCqZHM8penVFwNocJVcpbDHxpifWGCJs,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x1c0,3,3,3,,
+4TvxbVZ8LK1kXCqZHM8penVFwNocJVcpbDHxpifWGCJs,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,5
+4y3GedtT2dARUaTNMD5XDetmuABZp3yks2mPgPYiXGSK,hash_chain,winternitz,pq_implementation,confirmed,sol_sha256,0x100006828,,,,,1
+5JK7rX1gxtQsB3f3QEYUFVWFf2f1etZQf5S8xJvRU2Ho,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2066
+5JK7rX1gxtQsB3f3QEYUFVWFf2f1etZQf5S8xJvRU2Ho,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,4
+5rLJuqnocLK4pFWLNK75ujD84QvMj8UMjzZC5neEbMPf,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2066
+5rLJuqnocLK4pFWLNK75ujD84QvMj8UMjzZC5neEbMPf,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,4
+5yQXoCg2JBvPBYbbtWozf7gigCRXj7CBbXmPxHJneXJ5,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2062
+5yQXoCg2JBvPBYbbtWozf7gigCRXj7CBbXmPxHJneXJ5,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,1
+678bTbvbirVyS7wgcpARR2jkMN4B2bjoBPujw6MoVgLe,table,falcon,pq_implementation,confirmed,"bitrev,plain,unsigned,2B",0x1ae8,1,3,52,,
+678bTbvbirVyS7wgcpARR2jkMN4B2bjoBPujw6MoVgLe,constant,falcon q,pq_implementation,weak,,,,,,0x3001,23
+6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2066
+6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,4
+6f5LnCKFbMRp9TjC6ydVWpNcMpKbZv4ctvpAHQQLwGUA,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2062
+6f5LnCKFbMRp9TjC6ydVWpNcMpKbZv4ctvpAHQQLwGUA,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,1
+6wX7iorxHrJQWCJeBysxdu8tssuTyigZFMsJu8hn9LpY,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
+7DxPg2n5Sn4sd2QtKfgQPpjLRDdGfsPUQ5xM7mvq25Cq,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x1c0,3,3,10,,
+7DxPg2n5Sn4sd2QtKfgQPpjLRDdGfsPUQ5xM7mvq25Cq,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,6
+7v9FqAs6c9qeobG8tPzUo8RnqbYHFmN1DoZ8TM8rZrhD,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2066
+7v9FqAs6c9qeobG8tPzUo8RnqbYHFmN1DoZ8TM8rZrhD,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,4
+8g1iFffdk1rijdWT6dCTbnAdzB3FSc3bzeLAiUKcTrEp,hash_chain,winternitz,pq_implementation,confirmed,sol_keccak256,0x100001aa8,,,,,1
+8idzNFsgMoQX2L67NhisaMjHUgKsdWKcgMyL9pvMGSQ6,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x2e0,3,3,3,,
+8idzNFsgMoQX2L67NhisaMjHUgKsdWKcgMyL9pvMGSQ6,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,5
+8mCqLSwvvwAhbe3rYFkU92EjS192jdbnnKw5nku6Biya,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2068
+8mCqLSwvvwAhbe3rYFkU92EjS192jdbnnKw5nku6Biya,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,5
+9Hr6KemkELSABD1cGdjTzu45xRYwwuoavA5goHx17yMA,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2062
+9Hr6KemkELSABD1cGdjTzu45xRYwwuoavA5goHx17yMA,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,1
+9XQgDaPMvn4CES2eRPKBggufz9jX5UARYwCoB87dHDzH,table,falcon,pq_implementation,confirmed,"bitrev,plain,unsigned,4B",0x68,1,3,15,,
+9XQgDaPMvn4CES2eRPKBggufz9jX5UARYwCoB87dHDzH,constant,falcon q,pq_implementation,weak,,,,,,0x3001,172
+9w8fFQzcphStcjbwiBTcJRksQVB8Eps64uoBYeoMJyFM,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
+9yVCRB3YaUsS8QFcDSZfozU3WJg1FTufWT5L55e8tvsm,constant,babybear p,pq_implementation,weak,,,,,,0x78000001,37
+AUhLVmKtV89wJABvDJgSHALepcW292o6vXBWDXo1Vv9c,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
+AUhLVmKtV89wJABvDJgSHALepcW292o6vXBWDXo1Vv9c,hash_chain,winternitz,pq_implementation,review,sol_sha256,0x10001f400,,,,,1
+AaxpyF3tCcP9bnkwKgJDndzRQWuiUmZrNbGg1FMJLmeJ,hash_chain,winternitz,pq_implementation,confirmed,sol_sha256,0x100003cb0,,,,,1
+AmJPMQRfgeuVnGvpsXrPMNP5uTQHH2cyHyBfgS9cvfCT,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x2e0,3,3,3,,
+AmJPMQRfgeuVnGvpsXrPMNP5uTQHH2cyHyBfgS9cvfCT,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,5
+BXp3wzTtNoZ5etgpJqZKJCsg7BPpVXxxTpEJ6HfvUQ84,table,falcon,pq_implementation,confirmed,"bitrev,plain,unsigned,4B",0x8,1,3,23,,
+BXp3wzTtNoZ5etgpJqZKJCsg7BPpVXxxTpEJ6HfvUQ84,constant,falcon q,pq_implementation,weak,,,,,,0x3001,295
+BXp3wzTtNoZ5etgpJqZKJCsg7BPpVXxxTpEJ6HfvUQ84,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2068
+BXp3wzTtNoZ5etgpJqZKJCsg7BPpVXxxTpEJ6HfvUQ84,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,5
+BaBGKiGZxNxfSfeRTFHyYWh15m11bqEj4Dj6eRhhFqfU,table,falcon,pq_implementation,confirmed,"bitrev,plain,unsigned,4B",0x68,1,3,15,,
+BaBGKiGZxNxfSfeRTFHyYWh15m11bqEj4Dj6eRhhFqfU,constant,falcon q,pq_implementation,weak,,,,,,0x3001,172
+BqtcDdRuXQ9cGxqEZL9YTSwMXLqRELHostV7rvbnf8y5,hash_chain,winternitz,pq_implementation,confirmed,sol_sha256,0x1000059e0,,,,,1
+CV6eQx6vqekX8jtnojtiXKWDQJ6iCu5iFLeCpkQTzKG3,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2070
+CV6eQx6vqekX8jtnojtiXKWDQJ6iCu5iFLeCpkQTzKG3,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,4
+Csshk87YJRBVVn5v6Zt3jrL26SJyP3WqrhSkSi8hs4BP,table,falcon,pq_implementation,confirmed,"bitrev,plain,unsigned,4B",0x8,1,3,23,,
+Csshk87YJRBVVn5v6Zt3jrL26SJyP3WqrhSkSi8hs4BP,constant,falcon q,pq_implementation,weak,,,,,,0x3001,295
+Csshk87YJRBVVn5v6Zt3jrL26SJyP3WqrhSkSi8hs4BP,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2068
+Csshk87YJRBVVn5v6Zt3jrL26SJyP3WqrhSkSi8hs4BP,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,5
+DCHSF47df9XJrRTNiXpPvE8iLGuWQjQZvUJkv5JLUQRG,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
+DLSGZXT4NpT1SWVp7579VxQFSiw2bwDRhV9QPtH8T8zV,hash_chain,winternitz,pq_implementation,confirmed,sol_sha256,0x100002bd0,,,,,34
+EqZwWGsch3HjrA3MbibDVaVY8zNwJwdcXKQjgzSStP64,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x1b0,3,3,13,,
+EqZwWGsch3HjrA3MbibDVaVY8zNwJwdcXKQjgzSStP64,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,14
+EqZwWGsch3HjrA3MbibDVaVY8zNwJwdcXKQjgzSStP64,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
+FehmMuUKhvKzrnv3UqERrh1hfKb9KTKwRCLCgxey6SPJ,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x1c0,3,3,10,,
+FehmMuUKhvKzrnv3UqERrh1hfKb9KTKwRCLCgxey6SPJ,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,5
+GhbFsGz7iUPY6zNfYFsJbhvwF2gNns5Un8PNv2KRGwav,hash_chain,winternitz,pq_implementation,confirmed,sol_keccak256,0x1000016a0,,,,,1
+HmG7PP338D3NUQJ2oZkiGgtdH6onGAZgxoEFadWBT8up,hash_chain,winternitz,pq_implementation,confirmed,sol_sha256,0x100002610,,,,,34
+HpJKHWtFLa7qc1j84RJfH6T7py2SpwqThmvPaitghCna,table,ml-dsa,pq_implementation,confirmed,"bitrev,mont32,centred,4B",0x1b0,3,3,12,,
+HpJKHWtFLa7qc1j84RJfH6T7py2SpwqThmvPaitghCna,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,10
+Sc4biotXbfF45wN3Ep7eUr2qxguGcuw3WgCzp8Trs9j,constant,falcon q,pq_implementation,weak,,,,,,0x3001,1
+adrvz4eRMTmWVHZZunayhAnuF8nWJtMi93T9sftn4zc,constant,ml-kem q,pq_implementation,weak,,,,,,0xd01,1
+sWigdQSyRgvCwQ4RbWyA82CzWVNENPbk4GXNNvkmpoj,table,falcon,pq_implementation,confirmed,"bitrev,plain,unsigned,4B",0x1ac0,1,3,9,,
+sWigdQSyRgvCwQ4RbWyA82CzWVNENPbk4GXNNvkmpoj,constant,falcon q,pq_implementation,weak,,,,,,0x3001,294
+sWigdQSyRgvCwQ4RbWyA82CzWVNENPbk4GXNNvkmpoj,constant,goldilocks p,pq_implementation,weak,,,,,,0xffffffff00000001,21
+sWigdQSyRgvCwQ4RbWyA82CzWVNENPbk4GXNNvkmpoj,constant,ml-dsa q,pq_implementation,weak,,,,,,0x7fe001,2062
+sWigdQSyRgvCwQ4RbWyA82CzWVNENPbk4GXNNvkmpoj,constant,ml-dsa qinv (2^32),pq_implementation,weak,,,,,,0x3802001,1

@@ -12,9 +12,9 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Render the site from data/<date>/ snapshots into an output directory.
+    /// Render the site from the data/<cluster>/<date>/ snapshots into an output directory.
     Build {
-        /// Directory holding one subdirectory per snapshot.
+        /// Directory holding clusters.json and one subdirectory of snapshots per cluster.
         #[arg(long, default_value = "data")]
         data: PathBuf,
         #[arg(long, default_value = "public")]

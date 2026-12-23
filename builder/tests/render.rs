@@ -1,5 +1,6 @@
-//! The built site, from the fixture snapshots: the rendered overview and programs pages (as golden
-//! files), determinism, internal links, and template strictness.
+//! The built site, from the fixture clusters and snapshots: the rendered overview and programs
+//! pages (as golden files), the cluster switch, determinism, internal links, and template
+//! strictness.
 
 use pqready_tracker_builder::aggregate;
 use pqready_tracker_builder::site::{self, Config};
@@ -9,6 +10,16 @@ use std::path::{Path, PathBuf};
 
 fn manifest() -> &'static Path {
     Path::new(env!("CARGO_MANIFEST_DIR"))
+}
+
+/// The fixtures' data directory: the clusters file, and a directory of snapshots per cluster.
+fn fixtures() -> PathBuf {
+    manifest().join("tests/fixtures/data")
+}
+
+/// The first cluster of the fixtures, whose pages most tests read.
+fn mainnet() -> site::Cluster {
+    site::load_clusters(&fixtures()).unwrap().remove(0)
 }
 
 fn config() -> Config {
@@ -28,10 +39,16 @@ fn scratch(name: &str) -> PathBuf {
     dir
 }
 
-fn build(name: &str) -> PathBuf {
+/// Build the fixtures' site; the whole site, under the returned directory.
+fn build_site(name: &str) -> PathBuf {
     let out = scratch(name);
-    site::build(&manifest().join("tests/fixtures/data"), &out, &config()).unwrap();
+    site::build(&fixtures(), &out, &config()).unwrap();
     out
+}
+
+/// Build the fixtures' site; the first cluster's pages, under the returned directory.
+fn build(name: &str) -> PathBuf {
+    build_site(name).join(mainnet().id)
 }
 
 #[test]
@@ -47,7 +64,7 @@ fn authorities_page() {
     insta::assert_snapshot!("authorities", html);
 
     // Each authority links to its own programs on the programs page.
-    let snapshots = site::load_snapshots(&manifest().join("tests/fixtures/data")).unwrap();
+    let snapshots = site::load_snapshots(&fixtures().join(mainnet().id)).unwrap();
     let authorities = aggregate::authority_summaries(snapshots.last().unwrap());
     assert_eq!(html.matches("<tr data-kind=").count(), authorities.len());
     for a in &authorities {
@@ -57,7 +74,10 @@ fn authorities_page() {
             a.address
         );
         assert!(
-            unescape(&html).contains(&format!(r#"href="{}{}""#, site::EXPLORER, a.address)),
+            unescape(&html).contains(&format!(
+                r#"href="{}""#,
+                mainnet().explorer_href(&a.address)
+            )),
             "{} has no explorer link",
             a.address
         );
@@ -66,7 +86,7 @@ fn authorities_page() {
 
 #[test]
 fn builds_are_identical() {
-    let (a, b) = (build("det-a"), build("det-b"));
+    let (a, b) = (build_site("det-a"), build_site("det-b"));
     let files = |d: &Path| -> Vec<(PathBuf, Vec<u8>)> {
         let mut v: Vec<_> = walk(d)
             .into_iter()
@@ -99,7 +119,7 @@ fn walk(dir: &Path) -> Vec<PathBuf> {
 /// Every href and src in every page that points inside the site resolves to a file.
 #[test]
 fn internal_links_resolve() {
-    let out = build("links");
+    let out = build_site("links");
     let mut checked = 0;
     for page in walk(&out)
         .into_iter()
@@ -165,23 +185,36 @@ fn missing_values_are_errors() {
     assert!(err.is_err());
 }
 
+/// A data directory of one cluster, `mainnet`, with no snapshots yet; its snapshot directory.
+fn one_cluster(data: &Path) -> PathBuf {
+    fs::write(
+        data.join(site::CLUSTERS_FILE),
+        r#"[{"id": "mainnet", "name": "Mainnet", "explorer": "https://example.org/{address}"}]"#,
+    )
+    .unwrap();
+    let dir = data.join("mainnet");
+    fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
 /// A snapshot without profile.csv still builds; authorities are then unknown.
 #[test]
 fn snapshot_without_profile() {
     let data = scratch("noprofile-data");
-    let src = manifest().join("tests/fixtures/data/2026-12-01");
-    fs::create_dir_all(data.join("2026-12-01")).unwrap();
+    let snapshots = one_cluster(&data);
+    let src = fixtures().join("mainnet/2026-12-01");
+    fs::create_dir_all(snapshots.join("2026-12-01")).unwrap();
     for f in [
         "snapshot.json",
         "scan_summary.csv",
         "vulnerable.csv",
         "pq.csv",
     ] {
-        fs::copy(src.join(f), data.join("2026-12-01").join(f)).unwrap();
+        fs::copy(src.join(f), snapshots.join("2026-12-01").join(f)).unwrap();
     }
     let out = scratch("noprofile-out");
     site::build(&data, &out, &config()).unwrap();
-    let snaps = site::load_snapshots(&data).unwrap();
+    let snaps = site::load_snapshots(&snapshots).unwrap();
     assert!(!snaps[0].has_profile);
     let split = pqready_tracker_builder::aggregate::authority_split(&snaps[0]);
     assert_eq!(
@@ -189,7 +222,7 @@ fn snapshot_without_profile() {
         (0, 0, 1, 4)
     );
     assert!(
-        !out.join("data/2026-12-01/profile.csv").exists(),
+        !out.join("mainnet/data/2026-12-01/profile.csv").exists(),
         "only files that exist are offered"
     );
 }
@@ -227,7 +260,7 @@ fn hand_made_columns_are_not_published() {
         "pqready's own columns are kept"
     );
     // Files without such columns are published byte for byte.
-    let src = manifest().join("tests/fixtures/data/2026-12-01/vulnerable.csv");
+    let src = fixtures().join("mainnet/2026-12-01/vulnerable.csv");
     assert_eq!(
         fs::read(out.join("data/2026-12-01/vulnerable.csv")).unwrap(),
         fs::read(src).unwrap()
@@ -282,7 +315,7 @@ fn repository_links() {
         repo.to_string(),
         format!("{repo}/blob/HEAD/LICENSE-APACHE"),
         format!("{repo}/blob/HEAD/LICENSE-CC"),
-        format!("{repo}/tree/HEAD/data/2026-12-01"),
+        format!("{repo}/tree/HEAD/data/mainnet/2026-12-01"),
     ] {
         assert!(links.contains(&target), "no link to {target}");
     }
@@ -293,8 +326,8 @@ fn repository_links() {
         tracker_repo: None,
         ..config()
     };
-    site::build(&manifest().join("tests/fixtures/data"), &out, &config).unwrap();
-    let links_without = hrefs(&fs::read_to_string(out.join("index.html")).unwrap());
+    site::build(&fixtures(), &out, &config).unwrap();
+    let links_without = hrefs(&fs::read_to_string(out.join("mainnet/index.html")).unwrap());
     assert!(links_without.iter().all(|l| !l.starts_with(repo)));
 }
 
@@ -305,7 +338,7 @@ fn programs_page() {
     insta::assert_snapshot!("programs", html);
 
     // One row per program the summaries list, not just the overview's first few.
-    let snapshots = site::load_snapshots(&manifest().join("tests/fixtures/data")).unwrap();
+    let snapshots = site::load_snapshots(&fixtures().join(mainnet().id)).unwrap();
     let programs = aggregate::program_summaries(snapshots.last().unwrap());
     assert_eq!(html.matches("<tr data-authority=").count(), programs.len());
     for p in &programs {
@@ -322,13 +355,13 @@ fn programs_page() {
 #[test]
 fn program_pages() {
     let out = build("program-pages");
-    let snapshots = site::load_snapshots(&manifest().join("tests/fixtures/data")).unwrap();
+    let snapshots = site::load_snapshots(&fixtures().join(mainnet().id)).unwrap();
     let details = aggregate::program_details(&snapshots);
     for d in &details {
         let html = fs::read_to_string(out.join(format!("programs/{}.html", d.id))).unwrap();
         let html = unescape(&html);
         assert!(
-            html.contains(&format!(r#"href="{}{}""#, site::EXPLORER, d.id)),
+            html.contains(&format!(r#"href="{}""#, mainnet().explorer_href(&d.id))),
             "{}",
             d.id
         );
@@ -365,4 +398,73 @@ fn authorities_link_to_search() {
     let out = build("authorities-search");
     let html = unescape(&fs::read_to_string(out.join("authorities.html")).unwrap());
     assert!(html.contains(r#"href="search.html?q=Auth02""#));
+}
+
+/// Each page's switch leads to the same page on every cluster; a program's page, to that
+/// cluster's page of the program if it has one, and otherwise to its search for the ID.
+#[test]
+fn cluster_switch() {
+    let out = build_site("switch");
+    let clusters = site::load_clusters(&fixtures()).unwrap();
+    let ids: Vec<&str> = clusters.iter().map(|c| c.id.as_str()).collect();
+    assert_eq!(ids, ["mainnet", "edgenet"], "the clusters file's order");
+
+    let page = |path: &str| unescape(&fs::read_to_string(out.join(path)).unwrap());
+    let programs = page("edgenet/programs.html");
+    for link in [
+        r#"<a href="../mainnet/programs.html">Mainnet</a>"#,
+        r#"<a href="../edgenet/programs.html" aria-current="true">Edgenet</a>"#,
+    ] {
+        assert!(
+            programs.contains(link),
+            "edgenet's programs page lacks {link}"
+        );
+    }
+    assert!(programs.contains("<title>Edgenet · Programs"));
+
+    // P02 is on both clusters; P04 only on mainnet.
+    let p02 = page("mainnet/programs/P02.html");
+    assert!(p02.contains(r#"<a href="../../edgenet/programs/P02.html">Edgenet</a>"#));
+    let p04 = page("mainnet/programs/P04.html");
+    assert!(p04.contains(r#"<a href="../../edgenet/search.html?q=P04">Edgenet</a>"#));
+    assert!(!out.join("edgenet/programs/P04.html").exists());
+
+    // Each cluster's pages link its own explorer.
+    let edgenet_p02 = page("edgenet/programs/P02.html");
+    assert!(edgenet_p02.contains(&format!(r#"href="{}""#, clusters[1].explorer_href("P02"))));
+    assert!(!edgenet_p02.contains(&clusters[0].explorer_href("P02")));
+
+    // The top page leads to the first cluster.
+    let top = page("index.html");
+    assert!(top.contains(r#"content="0; url=mainnet/index.html""#));
+    assert!(top.contains(r#"<a href="edgenet/index.html">Edgenet</a>"#));
+}
+
+/// The clusters file and the directories under the data directory agree, both ways.
+#[test]
+fn clusters_file_and_directories_agree() {
+    let data = scratch("clusters-unlisted");
+    one_cluster(&data);
+    fs::create_dir_all(data.join("edgenet")).unwrap();
+    let err = site::load_clusters(&data).unwrap_err().to_string();
+    assert!(
+        err.contains("edgenet") && err.contains("is not a cluster"),
+        "{err}"
+    );
+
+    let data = scratch("clusters-missing");
+    one_cluster(&data);
+    fs::remove_dir(data.join("mainnet")).unwrap();
+    let err = site::load_clusters(&data).unwrap_err().to_string();
+    assert!(err.contains("there is no"), "{err}");
+
+    let data = scratch("clusters-explorer");
+    fs::write(
+        data.join(site::CLUSTERS_FILE),
+        r#"[{"id": "mainnet", "name": "Mainnet", "explorer": "https://example.org/"}]"#,
+    )
+    .unwrap();
+    fs::create_dir_all(data.join("mainnet")).unwrap();
+    let err = site::load_clusters(&data).unwrap_err().to_string();
+    assert!(err.contains("{address}"), "{err}");
 }

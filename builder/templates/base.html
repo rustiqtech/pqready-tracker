@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Solana PQ Readiness Tracker{% endblock %}</title>
+<title>{{ cluster.name }} · {% block title %}Solana PQ Readiness Tracker{% endblock %}</title>
 <link rel="stylesheet" href="{{ root }}static/site.css">
 <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="page">
 <nav class="site-nav" aria-label="Site">
+<div class="site-id">
 <a class="brand" href="{{ root }}index.html">pqready</a>
+<div class="clusters" role="group" aria-label="Cluster">{% for c in clusters %}<a href="{{ c.href }}"{% if c.current %} aria-current="true"{% endif %}>{{ c.name }}</a>{% endfor %}</div>
+</div>
 <ul>
 {% for item in nav %}
 <li>{% if item.href %}<a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% else %}<span class="pending">{{ item.label }}</span>{% endif %}</li>
 {% endfor %}
 </ul>
 <form class="site-search" role="search" action="{{ root }}search.html">
-<label><span class="visually-hidden">Search all programs</span><input type="search" name="q" placeholder="Search all programs: name, ID or authority" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list"></label>
+<label><span class="visually-hidden">Search all {{ cluster.name }} programs</span><input type="search" name="q" placeholder="Search programs: name, ID or authority" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list"></label>
 <ul id="site-search-list" class="quick" role="listbox" aria-label="Matching programs" hidden></ul>
 </form>
 {% if tracker %}
@@ -29,13 +32,13 @@
 {% block content %}{% endblock %}
 </main>
 <footer class="site-footer">
-<p>Snapshot {{ meta.date }} · pqready {% if commit_href %}<a href="{{ commit_href }}"><code>{{ meta.pqready_commit[:7] }}</code></a>{% else %}<code>{{ meta.pqready_commit[:7] }}</code>{% endif %} · slot {{ meta.slot | thousands }}</p>
+<p>{{ cluster.name }} snapshot {{ meta.date }} · pqready {% if commit_href %}<a href="{{ commit_href }}"><code>{{ meta.pqready_commit[:7] }}</code></a>{% else %}<code>{{ meta.pqready_commit[:7] }}</code>{% endif %} · slot {{ meta.slot | thousands }}</p>
 <p>Exposure, not exploitability: nothing listed here is attackable today.</p>
 {% if tracker %}
 <p>Source and data: <a href="{{ tracker.href }}">{{ tracker.name }}</a> · code <a href="{{ tracker.href }}/blob/HEAD/LICENSE-APACHE">Apache-2.0</a> · data <a href="{{ tracker.href }}/blob/HEAD/LICENSE-CC">CC BY 4.0</a></p>
 {% endif %}
 </footer>
 </div>
-<script src="{{ root }}static/search.js" data-root="{{ root }}" data-explorer="{{ explorer }}" defer></script>
+<script src="{{ root }}static/search.js" data-root="{{ root }}" data-explorer="{{ cluster.explorer }}" defer></script>
 </body>
 </html>
